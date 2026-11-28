@@ -1,3 +1,4 @@
-# Built zips are redundant with the files themselves — use GitHub's
-# "Download ZIP" button, or rebuild them from arcade/.
+# Built artifacts — reproducible from the sources next to them.
+# Zips: rebuild from arcade/. One-file build: python3 arcade/make-one-file.py
 neon-arcade*.zip
+arcade/neon-arcade-ONE-FILE.html
