@@ -1,7 +1,8 @@
 # The Rocket That Couldn't Count That High
 
 Cartoon 3D short (skill: `cartoon-3d-short`). Vertical 1080x1920 (final 1440x2560), target ~70 s.
-Status: written by the daily scheduled run (2026-11-30).
+Status: script written by the daily scheduled run (2026-11-30). The ElevenLabs voice take FAILED: account out of credits
+(quota 34,800, 0 remaining, take needed 1,361). Generation YQ8l1WDU6sFCGrFLfvvY, flow 8uy3CFYr3P5ROI6DZ3Tn. Not retried.
 
 ## Facts and sources
 | Fact used | Source |
