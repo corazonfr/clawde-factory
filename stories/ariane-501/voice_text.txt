@@ -1,0 +1,15 @@
+In 1996, Europe's brand-new rocket blew itself up less than a minute into its first flight. Because one number was too big for its box.
+
+Kourou, French Guiana. The fourth of June. Ariane 5, carrying four science satellites.
+
+Lift-off was perfect. The new rocket climbed faster, and leaned over harder, than the old Ariane 4 ever had. Inside, a navigation computer tried to store a number tied to how fast it was moving sideways. The number didn't fit. The computer crashed.
+
+With no idea which way was up, the rocket swung its nozzles all the way over, and turned sideways into the wind. The boosters began tearing off. Then it blew itself up.
+
+Luckily, there was a backup computer. Unluckily, it was an exact copy, running the exact same code. It had crashed first.
+
+Here's why. Picture an old car's mileage counter with five digits. Drive past ninety-nine thousand, nine hundred and ninety-nine miles, and it can't show a hundred thousand. The rocket's box held numbers up to about thirty-two thousand. Ariane 5 blew straight past it.
+
+The code had been copied from Ariane 4, which never moved sideways fast enough to fill the box. And nobody had tested it on Ariane 5's flight path.
+
+And the part of the program that crashed? It was only needed before lift-off. After launch, it served no purpose at all. It was just left running, because Ariane 4 needed it.
