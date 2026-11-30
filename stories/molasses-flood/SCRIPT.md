@@ -1,7 +1,8 @@
 # The Wave That Was Made of Molasses
 
 Cartoon 3D short (skill: `cartoon-3d-short`). Vertical 1080x1920 (final 1440x2560), target ~70 s.
-Status: script written by the daily afternoon scheduled run (2026-11-30).
+Status: script written by the daily afternoon scheduled run (2026-11-30). The ElevenLabs voice take FAILED
+(status "failed", no reason returned; this morning's run failed for 0 credits remaining, quoted cost 1,423). Generation JyRhYV5DBq9EJwDh4EPN, flow 6EYNlhfZt5QYPETUKgL2. Not retried.
 
 ## Facts and sources
 | Fact used | Source |
