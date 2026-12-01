@@ -1,7 +1,9 @@
 # The Skyscraper Fixed in Secret at Night
 
 Cartoon 3D short (skill: `cartoon-3d-short`). Vertical 1080x1920 (final 1440x2560), target ~70 s.
-Status: script written by the daily afternoon scheduled run (2026-12-01).
+Status: script written by the daily afternoon scheduled run (2026-12-01). The ElevenLabs voice take FAILED:
+"This request exceeds your quota of 34800. You have 0 credits remaining, while 1304 credits are required for this request."
+Generation RwFCut62QkAq2R0RHRZn, flow qFuEjZoJ8Cih3amMrnsh. Not retried.
 
 ## Facts and sources
 | Fact used | Source |
