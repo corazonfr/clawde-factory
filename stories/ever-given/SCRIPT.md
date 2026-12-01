@@ -1,7 +1,9 @@
 # The Ship That Parked Across the Suez Canal
 
 Cartoon 3D short (skill: `cartoon-3d-short`). Vertical 1080x1920 (final 1440x2560), target ~70 s.
-Status: script written by the daily morning scheduled run (2026-12-01).
+Status: script written by the daily morning scheduled run (2026-12-01). The ElevenLabs voice take FAILED:
+"This request exceeds your quota of 34800. You have 0 credits remaining, while 1224 credits are required."
+Generation hpCJNrEkEoYQHo7Uxtim, flow MaHIHw9haIXqJYoqyqaL. Not retried.
 
 ## Facts and sources
 | Fact used | Source |
