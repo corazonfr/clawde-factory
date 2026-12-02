@@ -39,3 +39,12 @@ stories/gimli-glider/render/
 stories/hubble-glasses/render/
 stories/vasa-warship/render/
 stories/lake-peigneur/render/
+# In This Town (Blender) work files
+town/out/
+town/stories/*/render/
+town/stories/*/voice/raw.*
+town/stories/*/voice/capped.wav
+town/stories/*/voice/marcus/
+town/stories/*/render.log
+town/engine/__pycache__/
+town/tools/__pycache__/
