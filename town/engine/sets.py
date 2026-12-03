@@ -283,3 +283,166 @@ def homework(name, x, y, z):
         block(f"{name}_line{k}", (0.22, 0.012, 0.002), (0, -0.14 + k * 0.06, 0.007), 0.0, mat("ink", "#3a4a8a", 0.6), root, c)
     block(f"{name}_mush", (0.34, 0.36, 0.05), (0, 0, 0.02), 0.025, mat("mush", "#7f8c9a", 0.15), root, c).hide_render = True
     return root
+
+# ---------------- thank-you-hair: growable hair, street props, parade ----------------
+def hair_rig(name, neck, colour):
+    """a mane hanging down the back of a character's head. Parent: the character's neck empty. Scale the returned
+    pivot's z to set the length in the character's own units (0.85 ~ mid back, 1.92 ~ the floor). Side locks: f"{name}_sides"."""
+    c = col("Props")
+    hm = mat(f"hair_{colour}", colour, 0.6)
+    dk = mat(f"hairDark_{colour}", "#" + "".join(f"{int(int(colour[i:i + 2], 16) * 0.7):02x}" for i in (1, 3, 5)), 0.6)
+    piv = empty(name, (0, 0.24, 0.5), parent=neck, coll=c)
+    block(f"{name}_mane", (0.62, 0.16, 1.0), (0, 0.03, -0.5), 0.05, hm, piv, c)
+    for k, x in enumerate((-0.18, -0.06, 0.06, 0.18)):
+        block(f"{name}_strand{k}", (0.03, 0.02, 0.96), (x, 0.115, -0.5), 0.008, dk, piv, c)
+    sides = empty(f"{name}_sides", (0, 0, 0.42), parent=neck, coll=c)
+    for sx in (-1, 1):
+        block(f"{name}_side{sx}", (0.08, 0.36, 1.0), (sx * 0.25, 0.03, -0.5), 0.03, hm, sides, c)
+    front = empty(f"{name}_front", (0, 0, 0.04), parent=neck, coll=c)  # locks draped over the shoulders, down the chest
+    for sx in (-1, 1):
+        block(f"{name}_lock{sx}", (0.13, 0.07, 1.0), (sx * 0.21, -0.2, -0.5), 0.03, hm, front, c)
+    piv.scale = (1, 1, 0.001); sides.scale = (1, 1, 0.001); front.scale = (1, 1, 0.001)
+    return piv
+
+def hair_trail(name, colour):
+    """a carpet of hair on the ground: root at the start, runs along local +y. Scale y = length (m), x = width factor."""
+    c = col("Props")
+    hm = mat(f"hair_{colour}", colour, 0.6)
+    dk = mat(f"hairDark_{colour}", "#" + "".join(f"{int(int(colour[i:i + 2], 16) * 0.7):02x}" for i in (1, 3, 5)), 0.6)
+    root = empty(name, (0, -500, -60), coll=c)
+    block(f"{name}_mat", (0.62, 1.0, 0.12), (0, 0.5, 0.06), 0.02, hm, root, c)
+    for k, x in enumerate((-0.22, -0.11, 0.0, 0.11, 0.22)):
+        block(f"{name}_strand{k}", (0.035, 1.0, 0.02), (x, 0.5, 0.125), 0.005, dk, root, c)
+    roll = empty(f"{name}Roll", (0, -500, -60), coll=c)  # the rolling front edge
+    block(f"{name}Roll_body", (0.8, 0.45, 0.42), (0, 0, 0.21), 0.2, hm, roll, c, segs=4)
+    return root
+
+def hair_mound(name, colour):
+    """the hairy mountain: big rounded lumps, root at the ground centre; scale it"""
+    c = col("Props")
+    hm = mat(f"hair_{colour}", colour, 0.6)
+    dk = mat(f"hairDark_{colour}", "#" + "".join(f"{int(int(colour[i:i + 2], 16) * 0.7):02x}" for i in (1, 3, 5)), 0.6)
+    root = empty(name, (0, -500, -60), coll=c)
+    for k, (dx, dy, dz, r) in enumerate(((0, 0, 0.9, 1.6), (1.3, 0.3, 0.6, 1.1), (-1.3, -0.2, 0.6, 1.2), (0.4, -0.9, 0.45, 0.9),
+                                         (-0.5, 0.9, 0.55, 1.0), (0.2, 0.1, 1.9, 0.9), (1.9, -0.6, 0.35, 0.7), (-2.0, 0.6, 0.35, 0.7))):
+        block(f"{name}_lump{k}", (r * 1.4, r * 1.3, r * 1.15), (dx, dy, dz), r * 0.45, hm if k % 3 else dk, root, c, segs=4)
+    return root
+
+def hair_loop(name, colour):
+    """a ring of hair wrapped round a waist (tangled drummer); root at the ring centre"""
+    c = col("Props")
+    hm = mat(f"hair_{colour}", colour, 0.6)
+    root = empty(name, (0, -500, -60), coll=c)
+    for k, (x, y, sx, sy) in enumerate(((0, -0.34, 0.86, 0.12), (0, 0.34, 0.86, 0.12), (-0.43, 0, 0.12, 0.8), (0.43, 0, 0.12, 0.8))):
+        block(f"{name}_b{k}", (sx, sy, 0.14), (x, y, 0), 0.05, hm, root, c)
+        block(f"{name}_c{k}", (sx, sy, 0.12), (x, y, 0.32), 0.05, hm, root, c).rotation_euler[1] = 0.12 * (1 - 2 * (k % 2))
+    return root
+
+def ice_cart(name, x, y, rot=0.0):
+    c = col("Props")
+    root = empty(name, (x, y, 0), coll=c); root.rotation_euler[2] = rot
+    wm, pk = mat("cartWhite", "#f7f4ee", 0.4), mat("cartPink", "#f48fb1", 0.45)
+    block(f"{name}_box", (1.7, 0.9, 0.9), (0, 0, 0.75), 0.06, wm, root, c)
+    block(f"{name}_stripe", (1.72, 0.92, 0.16), (0, 0, 0.85), 0.03, pk, root, c)
+    block(f"{name}_lid", (1.76, 0.96, 0.08), (0, 0, 1.24), 0.03, pk, root, c)
+    for sx in (-1, 1):
+        block(f"{name}_wheel{sx}", (0.08, 0.5, 0.5), (sx * 0.62, 0, 0.27), 0.2, mat("tyre", "#2a2a2e", 0.7), root, c, segs=4)
+        block(f"{name}_pole{sx}", (0.05, 0.05, 1.2), (sx * 0.78, 0.38, 1.85), 0.01, mat("metalGrey", "#8d949c", 0.25), root, c)
+    for k in range(5):
+        block(f"{name}_awn{k}", (0.4, 1.3, 0.1), (-0.8 + k * 0.4, 0.2, 2.5), 0.03, pk if k % 2 else wm, root, c)
+    for k, colr in enumerate(("#f48fb1", "#f7e38a", "#8a5a34")):
+        block(f"{name}_scoop{k}", (0.22, 0.22, 0.2), (-0.4 + k * 0.4, 0, 1.38), 0.09, mat(f"scoop{k}", colr, 0.4), root, c, segs=4)
+    return root
+
+def cone(name):
+    """an ice cream cone; local +z is up the cone"""
+    c = col("Props")
+    root = empty(name, coll=c)
+    block(f"{name}_wafer", (0.09, 0.09, 0.18), (0, 0, 0.09), 0.02, mat("wafer", "#d9a35a", 0.6), root, c)
+    block(f"{name}_scoop", (0.15, 0.15, 0.13), (0, 0, 0.23), 0.06, mat("scoop0", "#f48fb1", 0.4), root, c, segs=4)
+    return root
+
+def car(name, colour="#3f9fd5"):
+    """a blocky car, ~3.8 m long along local +y (the front)"""
+    c = col("Props")
+    root = empty(name, (0, -500, -60), coll=c)
+    body = mat(f"car_{colour}", colour, 0.35)
+    block(f"{name}_body", (1.8, 3.8, 0.7), (0, 0, 0.6), 0.12, body, root, c)
+    block(f"{name}_cabin", (1.6, 2.0, 0.65), (0, -0.25, 1.25), 0.12, body, root, c)
+    gl = mat("carGlass", "#2f3f5a", 0.1, spec=0.8)
+    block(f"{name}_wind", (1.5, 0.05, 0.5), (0, 0.77, 1.27), 0.03, gl, root, c).rotation_euler[0] = -0.35
+    for sx in (-1, 1):
+        block(f"{name}_sideWin{sx}", (0.04, 1.7, 0.45), (sx * 0.8, -0.25, 1.28), 0.02, gl, root, c)
+        block(f"{name}_light{sx}", (0.3, 0.05, 0.16), (sx * 0.6, 1.9, 0.7), 0.03, mat("headlight", "#fff6c8", 0.2, emit=1.5), root, c)
+        for sy in (-1, 1):
+            block(f"{name}_wheel{sx}{sy}", (0.3, 0.66, 0.66), (sx * 0.82, sy * 1.2, 0.33), 0.25, mat("tyre", "#2a2a2e", 0.7), root, c, segs=4)
+    block(f"{name}_grill", (1.0, 0.05, 0.22), (0, 1.91, 0.5), 0.03, mat("metalGrey", "#8d949c", 0.25), root, c)
+    return root
+
+def dog(name):
+    """a blocky brown-and-white dog, faces local -y, ~0.45 m tall"""
+    c = col("Props")
+    root = empty(name, (0, -500, -60), coll=c)
+    fur, wh = mat("dogFur", "#a8703a", 0.85), mat("dogWhite", "#f4f1ea", 0.85)
+    block(f"{name}_body", (0.28, 0.55, 0.26), (0, 0.05, 0.3), 0.09, fur, root, c)
+    block(f"{name}_head", (0.26, 0.24, 0.24), (0, -0.3, 0.48), 0.08, fur, root, c)
+    block(f"{name}_snout", (0.14, 0.14, 0.11), (0, -0.46, 0.43), 0.04, wh, root, c)
+    block(f"{name}_nose", (0.06, 0.03, 0.05), (0, -0.535, 0.47), 0.015, mat("dogNose", "#1d1a1a", 0.3), root, c)
+    for sx in (-1, 1):
+        block(f"{name}_ear{sx}", (0.05, 0.1, 0.18), (sx * 0.15, -0.28, 0.46), 0.02, mat("dogEar", "#6a4226", 0.85), root, c)
+        block(f"{name}_eye{sx}", (0.04, 0.01, 0.05), (sx * 0.06, -0.425, 0.53), 0.01, mat("catEye", "#2a2a1a", 0.2), root, c)
+    for k, (dx, dy) in enumerate(((-0.09, -0.15), (0.09, -0.15), (-0.09, 0.24), (0.09, 0.24))):
+        block(f"{name}_leg{k}", (0.08, 0.08, 0.2), (dx, dy, 0.1), 0.02, wh, root, c)
+    block(f"{name}_tail", (0.05, 0.05, 0.24), (0, 0.36, 0.45), 0.02, fur, root, c).rotation_euler[0] = 0.6
+    return root
+
+def parade_float(name):
+    """a parade float on a skirted platform, ~5 m long along local x; root on the ground"""
+    c = col("Props")
+    root = empty(name, (0, -500, -60), coll=c)
+    block(f"{name}_deck", (5.0, 2.8, 0.25), (0, 0, 0.95), 0.05, mat("floatDeck", "#f2cf4a", 0.5), root, c)
+    cols = ["#e2453c", "#f2cf4a", "#3f9fd5", "#5dbf8a", "#9a6ad5"]
+    for k in range(10):
+        block(f"{name}_skirt{k}", (0.5, 2.9, 0.82), (-2.25 + k * 0.5, 0, 0.42), 0.02, mat(f"skirt{k % 5}", cols[k % 5], 0.7), root, c)
+    star = block(f"{name}_star", (1.8, 0.4, 1.8), (0, 0, 2.6), 0.12, mat("floatStar", "#ffd23f", 0.35, emit=0.15), root, c)
+    star.rotation_euler[1] = math.radians(45)
+    block(f"{name}_star2", (1.8, 0.38, 1.8), (0, 0, 2.6), 0.12, mat("floatStar", "#ffd23f", 0.35, emit=0.15), root, c)
+    block(f"{name}_post", (0.25, 0.25, 1.4), (0, 0, 1.6), 0.03, mat("floatPost", "#f4f1ea", 0.5), root, c)
+    for k, x in enumerate((-2.0, -1.2, 1.2, 2.0)):
+        block(f"{name}_flower{k}", (0.4, 0.4, 0.4), (x, -0.9, 1.3), 0.17, mat(f"skirt{(k + 2) % 5}", cols[(k + 2) % 5], 0.7), root, c, segs=4)
+    return root
+
+def balloon(name, colour):
+    """a balloon on a 1.3 m string; root at the bottom of the string"""
+    c = col("Props")
+    root = empty(name, (0, -500, -60), coll=c)
+    block(f"{name}_body", (0.42, 0.42, 0.52), (0, 0, 1.55), 0.19, mat(f"balloon_{colour}", colour, 0.25), root, c, segs=4)
+    block(f"{name}_string", (0.012, 0.012, 1.3), (0, 0, 0.65), 0.004, mat("trim_#ffffff", "#ffffff", 0.5), root, c, segs=1)
+    return root
+
+def drum(name):
+    c = col("Props")
+    root = empty(name, coll=c)
+    block(f"{name}_shell", (0.55, 0.55, 0.36), (0, 0, 0), 0.2, mat("drumRed", "#d4302c", 0.4), root, c, segs=4)
+    for z in (-0.18, 0.18):
+        block(f"{name}_rim{z}", (0.57, 0.57, 0.05), (0, 0, z), 0.2, mat("trim_#ffffff", "#ffffff", 0.5), root, c, segs=4)
+    return root
+
+def hand_prop(name, kind):
+    """small things held in a hand; local +z points along the forearm's grip"""
+    c = col("Props")
+    root = empty(name, coll=c)
+    if kind == "jug":
+        block(f"{name}_body", (0.16, 0.14, 0.26), (0, -0.08, 0.0), 0.03, mat("jugGlass", "#cfe8f0", 0.1), root, c)
+        block(f"{name}_juice", (0.15, 0.13, 0.16), (0, -0.08, -0.04), 0.03, mat("juice", "#f39a2c", 0.2), root, c)
+    elif kind == "glass":
+        block(f"{name}_body", (0.08, 0.08, 0.14), (0, -0.06, 0.0), 0.02, mat("juice", "#f39a2c", 0.2), root, c)
+    elif kind == "pencil":
+        block(f"{name}_body", (0.025, 0.025, 0.2), (0, -0.06, 0.0), 0.006, mat("pencil", "#f2c12e", 0.5), root, c)
+        block(f"{name}_tip", (0.018, 0.018, 0.04), (0, -0.06, 0.12), 0.006, mat("wafer", "#d9a35a", 0.6), root, c)
+        block(f"{name}_rub", (0.026, 0.026, 0.03), (0, -0.06, -0.11), 0.006, mat("scoop0", "#f48fb1", 0.4), root, c)
+    elif kind == "comb":
+        block(f"{name}_spine", (0.04, 0.02, 0.2), (0, -0.07, 0.0), 0.006, mat("comb", "#3fc1b0", 0.3), root, c)
+        for k in range(7):
+            block(f"{name}_tooth{k}", (0.05, 0.012, 0.012), (0.04, -0.07, -0.08 + k * 0.027), 0.002, mat("comb", "#3fc1b0", 0.3), root, c, segs=1)
+    return root
