@@ -168,3 +168,118 @@ def auditorium(x0):
     beam.visible_shadow = False
     con = so.constraints.new("TRACK_TO"); con.target = tgt; con.track_axis = "TRACK_NEGATIVE_Z"; con.up_axis = "UP_Y"
     return c
+
+# ---------------- kitchen (complain-cloud) ----------------
+def kitchen(x0):
+    c = room("kit", x0, 7, 6, 3.0, wall="#f6e3b4", floor="#d8c6a8")
+    bpy.data.objects["kit_lamp"].data.energy = 380
+    block("kit_counter", (5.0, 0.7, 0.9), (x0 + 0.6, 2.6, 0.45), 0.04, mat("counter", "#5d9a8a", 0.5), coll=c)
+    block("kit_counterTop", (5.1, 0.75, 0.06), (x0 + 0.6, 2.6, 0.93), 0.02, mat("trim_#ffffff", "#ffffff", 0.5), coll=c)
+    block("kit_fridge", (1.0, 0.8, 2.1), (x0 - 2.6, 2.5, 1.05), 0.06, mat("fridge", "#eef1f4", 0.3), coll=c)
+    block("kit_fridgeH", (0.05, 0.06, 0.5), (x0 - 2.25, 2.08, 1.3), 0.02, mat("metalGrey", "#8d949c", 0.25), coll=c)
+    block("kit_cupboard", (3.4, 0.4, 0.8), (x0 + 1.2, 2.75, 2.2), 0.04, mat("counter", "#5d9a8a", 0.5), coll=c)
+    window("kit_win", x0 + 0.4, 3.0, 1.55, 1.3, 0.9)
+    block("kit_table", (1.8, 1.1, 0.07), (x0, 0.6, 0.74), 0.03, mat("wood", "#8a5a34", 0.6), coll=c)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            block(f"kit_tleg{sx}{sy}", (0.07, 0.07, 0.72), (x0 + sx * 0.8, 0.6 + sy * 0.45, 0.36), 0.01, mat("wood", "#8a5a34", 0.6), coll=c)
+    block("kit_cloth", (1.0, 0.7, 0.01), (x0 + 0.3, 0.8, 0.78), 0.0, mat("check", "#e2453c", 0.8), coll=c)
+    block("kit_plate", (0.34, 0.34, 0.025), (x0 + 0.3, 0.85, 0.8), 0.012, mat("porcelain", "#f7f7f5", 0.2), coll=c)
+    for k in range(3):
+        block(f"kit_pancake{k}", (0.24, 0.24, 0.03), (x0 + 0.3, 0.85, 0.83 + k * 0.032), 0.012, mat("pancake", "#d9a35a", 0.6), coll=c)
+    block("kit_butter", (0.06, 0.06, 0.03), (x0 + 0.3, 0.85, 0.94), 0.01, mat("butter", "#f7e38a", 0.4), coll=c)
+    block("kit_juice", (0.08, 0.08, 0.16), (x0 - 0.2, 0.8, 0.86), 0.02, mat("juice", "#f39a2c", 0.2), coll=c)
+    return c
+
+def fork_pancake(name):
+    """a fork with a floppy pancake drooping off it; local +z is the fork's length"""
+    c = col("Props")
+    root = empty(name, coll=c)
+    block(f"{name}_handle", (0.02, 0.008, 0.18), (0, 0, 0.09), 0.004, mat("metalGrey", "#8d949c", 0.25), root, c)
+    block(f"{name}_tines", (0.035, 0.008, 0.06), (0, 0, 0.2), 0.004, mat("metalGrey", "#8d949c", 0.25), root, c)
+    pm = mat("pancake", "#d9a35a", 0.6)
+    block(f"{name}_pcTop", (0.16, 0.12, 0.025), (0, 0, 0.24), 0.01, pm, root, c)
+    for sx in (-1, 1):
+        f = block(f"{name}_pcFlap{sx}", (0.1, 0.12, 0.025), (sx * 0.1, 0, 0.2), 0.01, pm, root, c)
+        f.rotation_euler[1] = sx * math.radians(70)
+    return root
+
+# ---------------- park (complain-cloud picnic) ----------------
+def park(x0):
+    c = col("Set")
+    block("park_grass", (80, 60, 0.2), (x0, 10, -0.1), 0, mat("grass", "#6cbf4f", 0.9), coll=c)
+    block("park_path", (2.2, 40, 0.03), (x0 + 6, 10, 0.01), 0.01, mat("walk", "#c9c4ba", 0.8), coll=c)
+    from blocky import house, tree
+    for i, x in enumerate(range(-24, 25, 8)):
+        house(c, x0 + x, 26, 6, 5, 4.4 + (i % 3) * 0.7, ["#f2d27a", "#9fc6e8", "#f4a3a3", "#c7e3a6", "#f4f1ea", "#e8b98a", "#b9a6e0"][i % 7], ["#a8453a", "#4a5a7a"][i % 2], face=-1)
+    for (x, y, s) in ((-9, 12, 1.2), (-5, 16, 1.0), (4, 15, 1.1), (10, 11, 1.3), (-12, 4, 1.0), (13, 3, 1.1), (0, 19, 1.0)):
+        tree(c, x0 + x, y, s)
+    cols = ["#e2453c", "#3f9fd5", "#f2cf4a", "#9a6ad5", "#5dbf8a"]
+    for k, (x, y) in enumerate(((-4.0, 3.0), (-1.2, 5.2), (2.4, 3.4), (5.0, 6.2), (-5.5, 7.4))):
+        block(f"park_blanket{k}", (2.0, 1.6, 0.02), (x0 + x, y, 0.02), 0.01, mat(f"blanket{k}", cols[k], 0.85), coll=c)
+        for j in range(3):  # stripes
+            block(f"park_bstripe{k}{j}", (2.0, 0.16, 0.025), (x0 + x, y - 0.5 + j * 0.5, 0.025), 0.0, mat("trim_#ffffff", "#ffffff", 0.5), coll=c)
+        block(f"park_basket{k}", (0.4, 0.3, 0.26), (x0 + x + 0.6, y + 0.4, 0.15), 0.04, mat("wicker", "#b07a3a", 0.8), coll=c)
+    # the cake on the middle blanket
+    cr = empty("Cake", (x0 - 1.2, 5.0, 0.03), coll=c)
+    block("cake_base", (0.5, 0.5, 0.2), (0, 0, 0.1), 0.05, mat("sponge", "#f4d9a6", 0.6), cr, c)
+    block("cake_icing", (0.52, 0.52, 0.06), (0, 0, 0.22), 0.04, mat("icing", "#f4a3c4", 0.4), cr, c)
+    block("cake_top", (0.32, 0.32, 0.14), (0, 0, 0.31), 0.04, mat("sponge", "#f4d9a6", 0.6), cr, c)
+    block("cake_icing2", (0.34, 0.34, 0.05), (0, 0, 0.39), 0.03, mat("icing", "#f4a3c4", 0.4), cr, c)
+    block("cake_cherry", (0.07, 0.07, 0.07), (0, 0, 0.45), 0.03, mat("apple", "#d4302c", 0.3), cr, c)
+    block("cake_mush", (0.7, 0.7, 0.12), (0, 0, 0.06), 0.06, mat("icingWet", "#e9b6c6", 0.15), cr, c).hide_render = True
+    # kites
+    for k, (x, z, colr) in enumerate(((-3.5, 7.5, "#e2453c"), (1.5, 9.0, "#f2cf4a"), (5.5, 7.0, "#3f9fd5"))):
+        kr = empty(f"Kite{k}", (x0 + x, 9.0, z), coll=c)
+        d = block(f"kite{k}_body", (0.9, 0.05, 0.9), (0, 0, 0), 0.02, mat(f"kite{k}", colr, 0.5), kr, c); d.rotation_euler[1] = math.radians(45)
+        block(f"kite{k}_cross", (0.05, 0.06, 1.25), (0, -0.02, 0), 0.01, mat("trim_#ffffff", "#ffffff", 0.5), kr, c)
+        for j in range(4):
+            b = block(f"kite{k}_bow{j}", (0.12, 0.03, 0.08), (0.05 * (j % 2), 0, -0.75 - j * 0.28), 0.01, mat("trim_#ffffff", "#ffffff", 0.5), kr, c)
+    return c
+
+def raincloud(name="Cloud", drops=140):
+    """Rosie's cloud: rounded puffs under a root empty (scale it), one shared material (recolour per frame),
+    plus loose rain-drop streaks the story moves every frame"""
+    c = col("Props")
+    root = empty(name, coll=c)
+    m = mat("cloudMat", "#f4f6fa", 0.9)
+    for k, (dx, dy, dz, r) in enumerate(((0, 0, 0, 0.55), (0.38, 0.05, -0.06, 0.42), (-0.4, 0.02, -0.05, 0.44), (0.15, 0.1, 0.18, 0.4),
+                                         (-0.18, -0.05, 0.14, 0.38), (0.62, 0, -0.12, 0.3), (-0.64, 0, -0.1, 0.3))):
+        block(f"{name}_puff{k}", (r * 1.3, r * 1.1, r), (dx, dy, dz), r * 0.45, m, root, c, segs=4).visible_shadow = False
+    dm = mat("rainDrop", "#9fd2f5", 0.2, emit=0.7)
+    for i in range(drops):
+        o = block(f"{name}_drop{i}", (0.014, 0.014, 0.14), (0, -500, -60), 0.006, dm, None, c, segs=1)
+        o.visible_shadow = False
+    bm_ = mat("boltMat", "#fff27a", 0.3, emit=12.0)
+    br = empty(f"{name}_bolt", coll=c)
+    pts = [(0, 0), (0.18, -0.25), (-0.06, -0.42), (0.16, -0.7), (-0.02, -1.0)]
+    for k in range(4):
+        (x1, z1), (x2, z2) = pts[k], pts[k + 1]
+        L = math.hypot(x2 - x1, z2 - z1)
+        o = block(f"{name}_bolt{k}", (0.07, 0.07, L), ((x1 + x2) / 2, 0, (z1 + z2) / 2), 0.02, bm_, br, c, segs=1)
+        o.rotation_euler[1] = math.atan2(x2 - x1, z2 - z1)
+        o.visible_shadow = False
+    return root
+
+def umbrella(name="Umbrella"):
+    import bmesh
+    c = col("Props")
+    root = empty(name, coll=c)
+    me = bpy.data.meshes.new(f"{name}_canM"); bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=8, radius1=0.75, radius2=0.04, depth=0.32)
+    bm.to_mesh(me); bm.free()
+    can = bpy.data.objects.new(f"{name}_canopy", me); c.objects.link(can); can.parent = root
+    can.location = (0, 0, 1.0); can.data.materials.append(mat("umbrella", "#f2cf4a", 0.5))
+    block(f"{name}_pole", (0.03, 0.03, 1.05), (0, 0, 0.5), 0.01, mat("metalDark", "#2a2a2e", 0.3), root, c)
+    block(f"{name}_tip", (0.04, 0.04, 0.1), (0, 0, 1.2), 0.015, mat("metalDark", "#2a2a2e", 0.3), root, c)
+    block(f"{name}_handle", (0.06, 0.06, 0.14), (0, 0, 0.02), 0.025, mat("woodDark", "#6a4226", 0.6), root, c)
+    return root
+
+def homework(name, x, y, z):
+    c = col("Props")
+    root = empty(name, (x, y, z), coll=c)
+    block(f"{name}_sheet", (0.3, 0.4, 0.006), (0, 0, 0.003), 0.0, mat("paper", "#fbfbf6", 0.7), root, c)
+    for k in range(5):
+        block(f"{name}_line{k}", (0.22, 0.012, 0.002), (0, -0.14 + k * 0.06, 0.007), 0.0, mat("ink", "#3a4a8a", 0.6), root, c)
+    block(f"{name}_mush", (0.34, 0.36, 0.05), (0, 0, 0.02), 0.025, mat("mush", "#7f8c9a", 0.15), root, c).hide_render = True
+    return root

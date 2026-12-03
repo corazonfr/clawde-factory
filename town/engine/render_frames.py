@@ -5,8 +5,10 @@ import sys, os, time, importlib.util, bpy
 spec = importlib.util.spec_from_file_location("story", STORY)
 story = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(story)
-if REBUILD or "Leo_torso" not in bpy.data.objects:
+if REBUILD or getattr(story, "MARKER", "Leo_torso") not in bpy.data.objects:
     story.build()
+elif hasattr(story, "reconnect"):
+    story.reconnect()  # the story re-finds its own cast and props
 else:
     # reconnect the character handles to the existing objects (the build already ran in this Blender session)
     story.CH.clear()
