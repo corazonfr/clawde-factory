@@ -389,7 +389,7 @@ def _state(f):
                 place(ch, x, y, 0.1, face=(x + (1 if i == 0 else -1), y, 1)); bow(ch, t, i); expr(ch, "happy")
             else:
                 place(ch, x, y, 0.1, face=(-10, 4, 1.4)); wave(ch, t, i); expr(ch, "grin" if i == 2 else "happy")
-        cam((-10.0, 4.5, 1.55), (-10.0, 7.7, 1.25), 28, t, t0, 0.05)
+        cam((-9.95, 4.3, 1.6), (-9.95, 7.7, 1.2), 22, t, t0, 0.05)
     elif n == 4:  # except Max
         place(Mx, -20.0, 7.8, 0.1, face=(-20, 5, 1))
         B.pose(Mx, arms=(-14, -14), arms_out=(18, 18), head=(-4, 8 * math.sin(t * 2))); expr(Mx, "grin")
@@ -478,7 +478,7 @@ def _state(f):
             TR["MaxTrail"] = (dict(Mx, root=_Fake(MP, ang)), max_trail(t), ang, 0.03, 1.5)
             for i, (x, y) in enumerate(((11.6, 7.6),)):
                 ch = CH[f"f{i + 7}"]; place(ch, x, y, 0.1, face=(6, 10, 1)); expr(ch, "shock"); idle(ch, t, i)
-            cam((5.0, 4.6, 2.0), (7.0, 10.8, 0.5), 24, t, t0, 0.05)
+            cam((3.9, 7.3, 1.05), (6.6, 10.8, 0.4), 24, t, t0, 0.05)
     elif 15 <= n <= 20 or n in (27, 29):  # parade day
         parade_things(t)
         mode = "cheer" if n == 29 else "watch" if n <= 18 else "stare"
@@ -498,12 +498,12 @@ def _state(f):
         elif n == 18:
             cam((31.3, 7.9, 1.7), (33.3, 11.5, 1.25), 26, t, t0, 0.04)
         elif n == 19:
-            cam((30.2, 6.2, 2.1), (34.0, 12.3, 1.5), 24, t, t0, 0.03)
+            cam((29.0, 8.3, 2.3), (34.0, 12.5, 1.5), 24, t, t0, 0.03)
         elif n == 27:
             expr(Mx, "shock" if t < W["snip3"] + 0.3 else "happy")
-            cam((19.6, 4.6, 4.6), (32.0, 11.0, 0.0), 24, t, t0, 0.03)
+            cam((21.0, 6.3, 2.4), (23.5, 9.6, 0.5), 24, t, t0, 0.03)
         else:
-            cam((24.2, 4.6, 1.6), (25.0, 9.0, 1.3), 24, t, t0, 0.04)
+            cam((22.1, 6.0, 1.5), (22.6, 9.3, 1.2), 24, t, t0, 0.04)
     elif n == 21:  # everyone stared at Max (his point of view)
         parade_things(t); parade_crowd(t, "stare")
         place(Mx, MAXP.x, MAXP.y, MAXP.z, face=(26, 10.5, 1))
@@ -561,8 +561,8 @@ def _state(f):
             else:
                 walk(Mx, t, 1.6, 0, 40); hold("CombM", Mx, 30); expr(Mx, "grin" if t < W["whoosh4"] else "shock")
                 expr(V, "worried" if t < W["whoosh4"] else "shock"); B.pose(V, arms=(20, 20), arms_out=(10, 10))
-            if n == 32: cam((21.3, 5.0, 1.45), (21.0, 8.8, 0.95), 24, t, t0, 0.03)
-            else: cam((mx + 1.6, 5.2, 1.4), (mx - 0.6, 9.0, 0.9), 24, t, t0, 0.05)
+            if n == 32: cam((mx + 0.5, 5.7, 1.3), (mx - 0.3, 8.9, 0.9), 26, t, t0, 0.03)
+            else: cam((mx + 1.0, 6.3, 1.3), (mx - 0.2, 8.9, 0.9), 26, t, t0, 0.03)
 
 class _Fake:
     """stands in for a hidden character's root so its hair trail stays where it was"""
