@@ -102,6 +102,35 @@ for a, b in C.MURMUR:
     x = crowd(b - a, 12, 41)
     ev("audience murmur", a, fades(x, 0.3, 0.4), -22)
 
+# optional weather cues (complain-cloud): RAIN [(t0, t1, rel_db)], THUNDER [t], PUFF [t], DRIP [t]
+def rain_bed(dur, seed):
+    r = rng(seed); n = ns(dur)
+    x = np.stack([r.standard_normal(n), r.standard_normal(n)])
+    x = hp(lp(x, 7000, 2), 900, 2)
+    for kk in range(int(dur * 25)):  # fat drops on top
+        t0 = r.uniform(0, max(0.01, dur - 0.05)); f0 = r.uniform(1400, 3200)
+        tt = np.arange(ns(0.03)) / SR
+        d = np.sin(2 * np.pi * f0 * tt * (1 + 2 * tt)) * np.exp(-tt / 0.006) * r.uniform(0.5, 2.0)
+        i0 = ns(t0); x[kk % 2, i0:i0 + len(d)] += d[: n - i0]
+    return x
+def thunder(seed):
+    r = rng(seed); dur = 2.4; n = ns(dur); tt = np.arange(n) / SR
+    boom = lp(r.standard_normal(n), 160, 2) * np.exp(-tt / 0.7) * (1 + 0.6 * np.sin(2 * np.pi * 3.1 * tt))
+    crack = hp(r.standard_normal(n), 1500, 2) * np.exp(-tt / 0.05)
+    x = boom / (np.max(np.abs(boom)) + 1e-9) + 0.5 * crack / (np.max(np.abs(crack)) + 1e-9)
+    return np.stack([x, np.roll(x, 90)])
+def plink(f0, seed):
+    tt = np.arange(ns(0.12)) / SR
+    return np.sin(2 * np.pi * f0 * tt * (1 + 1.5 * tt)) * np.exp(-tt / 0.03)
+for kk, (a, b, d) in enumerate(getattr(C, "RAIN", [])):
+    ev("rain", a, fades(rain_bed(b - a, 900 + kk), 0.25, 0.35), d)
+for kk, t0 in enumerate(getattr(C, "THUNDER", [])):
+    ev("thunder", t0 - 0.02, thunder(950 + kk), -6)
+for t0 in getattr(C, "PUFF", []):
+    ev("cloud puff", t0 - 0.03, G.whoosh(0.3, R(), peak=0.15, f_lo=250, f_hi=1200), -11)
+for kk, t0 in enumerate(getattr(C, "DRIP", [])):
+    ev("drip", t0, plink(1500 + 180 * (kk % 3), kk), -12)
+
 # ---------------- mix ----------------
 def env_db(spans, depth, pre=0.06, post=0.1):
     tt = np.arange(0, DUR, 0.01); g = np.zeros_like(tt)
