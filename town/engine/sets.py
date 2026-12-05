@@ -446,3 +446,94 @@ def hand_prop(name, kind):
         for k in range(7):
             block(f"{name}_tooth{k}", (0.05, 0.012, 0.012), (0.04, -0.07, -0.08 + k * 0.027), 0.002, mat("comb", "#3fc1b0", 0.3), root, c, segs=1)
     return root
+
+# ---------------- interrupt-colour: duck, stage, fireworks, lamp posts, more hand props ----------------
+def duck(name):
+    """a blocky white duck, faces local -y, ~0.4 m tall; root on the ground"""
+    c = col("Props")
+    root = empty(name, (0, -500, -60), coll=c)
+    wh, org = mat("duckWhite", "#f7f6f0", 0.7), mat("duckBeak", "#f39a2c", 0.45)
+    block(f"{name}_body", (0.26, 0.4, 0.22), (0, 0.04, 0.2), 0.09, wh, root, c, segs=4)
+    block(f"{name}_tail", (0.14, 0.1, 0.1), (0, 0.26, 0.28), 0.04, wh, root, c).rotation_euler[0] = -0.5
+    block(f"{name}_neck", (0.11, 0.11, 0.16), (0, -0.13, 0.33), 0.04, wh, root, c)
+    block(f"{name}_head", (0.17, 0.17, 0.15), (0, -0.15, 0.44), 0.06, wh, root, c, segs=4)
+    block(f"{name}_beak", (0.1, 0.11, 0.04), (0, -0.27, 0.42), 0.015, org, root, c)
+    for sx in (-1, 1):
+        block(f"{name}_eye{sx}", (0.01, 0.03, 0.04), (sx * 0.085, -0.19, 0.47), 0.005, mat("catEye", "#2a2a1a", 0.2), root, c)
+        block(f"{name}_foot{sx}", (0.07, 0.1, 0.02), (sx * 0.06, -0.02, 0.01), 0.005, org, root, c)
+        block(f"{name}_leg{sx}", (0.025, 0.025, 0.1), (sx * 0.06, 0.02, 0.06), 0.005, org, root, c)
+    return root
+
+def lamp_post(name, x, y, colour="#ffe2a8", energy=120.0):
+    """a street lamp with a glowing head and a real point light (cut off at 25 m so it never reaches other sets)"""
+    c = col("Set")
+    block(f"{name}_pole", (0.14, 0.14, 3.6), (x, y, 1.8), 0.03, mat("metalDark", "#2a2a2e", 0.3), coll=c)
+    block(f"{name}_head", (0.42, 0.42, 0.36), (x, y, 3.75), 0.1, mat("lampGlow", colour, 0.3, emit=4.0), coll=c)
+    L = bpy.data.lights.new(f"{name}_light", "POINT"); L.energy = energy; L.color = srgb(colour); L.shadow_soft_size = 0.3
+    if hasattr(L, "use_custom_distance"):
+        L.use_custom_distance = True; L.cutoff_distance = 25
+    o = bpy.data.objects.new(f"{name}_light", L); c.objects.link(o); o.location = (x, y, 3.5)
+    return o
+
+def stage(x0, y0):
+    """an outdoor stage facing -y with a podium, a bunting string and bulbs; platform top at z 0.8"""
+    c = col("Set")
+    block("stg_deck", (8, 4, 0.8), (x0, y0, 0.4), 0.04, mat("stageWood", "#a8723f", 0.5), coll=c)
+    block("stg_front", (8.05, 0.08, 0.8), (x0, y0 - 2.0, 0.4), 0.02, mat("stgSkirt", "#2f4f8a", 0.7), coll=c)
+    block("stg_back", (8, 0.2, 3.6), (x0, y0 + 1.9, 2.6), 0.04, mat("stgBack", "#5a2a6a", 0.8), coll=c)
+    for k in range(7):  # paper stars on the back wall
+        block(f"stg_star{k}", (0.4, 0.05, 0.4), (x0 - 3 + k, y0 + 1.78, 2.6 + (k % 2) * 0.8), 0.05, mat("star", "#ffd84a", 0.3, emit=0.6), coll=c).rotation_euler[1] = 0.785
+    block("stg_podium", (0.8, 0.6, 1.15), (x0, y0 - 0.9, 0.8 + 0.575), 0.04, mat("podium", "#7a4a2a", 0.55), coll=c)
+    block("stg_podTop", (0.9, 0.7, 0.06), (x0, y0 - 0.9, 1.98), 0.02, mat("podTop", "#5a3420", 0.5), coll=c)
+    block("stg_seal", (0.36, 0.04, 0.36), (x0, y0 - 1.21, 1.45), 0.08, mat("seal", "#f2cf4a", 0.3, emit=0.3), coll=c)
+    block("stg_micPole", (0.03, 0.03, 0.4), (x0, y0 - 1.1, 2.15), 0.01, mat("metalDark", "#2a2a2e", 0.3), coll=c)
+    block("stg_mic", (0.08, 0.08, 0.14), (x0, y0 - 1.2, 2.38), 0.03, mat("metalGrey", "#8d949c", 0.25), coll=c)
+    cols = ["#e2453c", "#f2cf4a", "#3f9fd5", "#5dbf8a", "#9a6ad5"]
+    for k in range(17):  # bunting along the top of the back wall, and glowing bulbs
+        x = x0 - 4 + k * 0.5
+        f = block(f"stg_flag{k}", (0.3, 0.03, 0.3), (x, y0 + 1.7, 4.15), 0.01, mat(f"skirt{k % 5}", cols[k % 5], 0.7), coll=c)
+        f.rotation_euler[1] = 0.785
+        block(f"stg_bulb{k}", (0.1, 0.1, 0.1), (x + 0.25, y0 + 1.7, 4.45), 0.04, mat("bulb", "#ffe9a8", 0.3, emit=6.0), coll=c, segs=2)
+    L = bpy.data.lights.new("stg_wash", "AREA"); L.energy = 900; L.size = 5; L.color = srgb("#ffe6c0")
+    o = bpy.data.objects.new("stg_wash", L); c.objects.link(o); o.location = (x0, y0 - 5, 5.5)
+    o.rotation_euler = (math.radians(50), 0, 0)
+    return c
+
+def firework(name, colour, n=48):
+    """a burst: n glowing sparks on a unit sphere round the root (scale the root = radius); its own material, so the
+    story can fade the emission strength"""
+    c = col("Props")
+    root = empty(name, (0, -500, -60), coll=c)
+    m = bpy.data.materials.get(f"fw_{name}") or mat(f"fw_{name}", colour, 0.3, emit=10.0)
+    ga = math.pi * (3 - math.sqrt(5))
+    for i in range(n):
+        z = 1 - 2 * (i + 0.5) / n; r = math.sqrt(1 - z * z); a = i * ga
+        p = Vector((r * math.cos(a), r * math.sin(a), z))
+        o = block(f"{name}_s{i}", (0.1, 0.1, 0.55), tuple(p), 0.02, m, root, c, segs=1)
+        o.rotation_euler = p.to_track_quat("Z", "Y").to_euler()
+        o.visible_shadow = False
+    return root
+
+def bowl_prop(name):
+    """a cereal bowl held flat; local +z along the forearm"""
+    c = col("Props")
+    root = empty(name, coll=c)
+    block(f"{name}_bowl", (0.24, 0.24, 0.1), (0, -0.12, 0.0), 0.04, mat("bowlBlue", "#f4f1ea", 0.3), root, c)
+    block(f"{name}_cereal", (0.2, 0.2, 0.03), (0, -0.12, 0.045), 0.01, mat("cereal", "#e8b04a", 0.7), root, c)
+    block(f"{name}_spoon", (0.02, 0.02, 0.2), (0.06, -0.12, 0.09), 0.006, mat("metalGrey", "#8d949c", 0.25), root, c).rotation_euler[1] = 0.5
+    return root
+
+def letter_prop(name):
+    c = col("Props")
+    root = empty(name, coll=c)
+    block(f"{name}_env", (0.24, 0.015, 0.16), (0, -0.07, 0.04), 0.004, mat("paper", "#fbfbf6", 0.7), root, c)
+    block(f"{name}_stamp", (0.04, 0.017, 0.05), (0.08, -0.071, 0.08), 0.002, mat("apple", "#d4302c", 0.3), root, c)
+    return root
+
+def bread_prop(name):
+    c = col("Props")
+    root = empty(name, coll=c)
+    block(f"{name}_loaf", (0.12, 0.12, 0.42), (0, -0.08, 0.06), 0.05, mat("bread", "#d9a35a", 0.6), root, c)
+    for k in range(3):
+        block(f"{name}_cut{k}", (0.125, 0.04, 0.03), (0, -0.115, -0.06 + k * 0.11), 0.01, mat("breadCut", "#f4d9a6", 0.6), root, c)
+    return root
