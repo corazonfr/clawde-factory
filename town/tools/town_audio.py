@@ -130,6 +130,19 @@ for t0 in getattr(C, "PUFF", []):
     ev("cloud puff", t0 - 0.03, G.whoosh(0.3, R(), peak=0.15, f_lo=250, f_hi=1200), -11)
 for kk, t0 in enumerate(getattr(C, "DRIP", [])):
     ev("drip", t0, plink(1500 + 180 * (kk % 3), kk), -12)
+# optional fireworks (interrupt-colour): FIREWORK [(t, rel_db)] - a deep pop plus a fizzy crackle tail
+def firework_pop(seed):
+    r = rng(seed); dur = 1.6; n = ns(dur); tt = np.arange(n) / SR
+    boom = lp(r.standard_normal(n), 220, 2) * np.exp(-tt / 0.18)
+    crack = np.zeros(n)
+    for kk in range(60):
+        i0 = ns(0.12 + r.uniform(0, 1.2) ** 1.5); L = ns(0.008)
+        if i0 + L < n: crack[i0:i0 + L] += r.standard_normal(L) * r.uniform(0.2, 1.0) * np.exp(-(i0 / SR) / 0.8)
+    crack = hp(crack, 2500, 2)
+    x = boom / (np.max(np.abs(boom)) + 1e-9) + 0.45 * crack / (np.max(np.abs(crack)) + 1e-9)
+    return np.stack([x, np.roll(x, 60 + 30 * (seed % 5))])
+for kk, (t0, d) in enumerate(getattr(C, "FIREWORK", [])):
+    ev("firework", t0, firework_pop(700 + kk), d)
 
 # ---------------- mix ----------------
 def env_db(spans, depth, pre=0.06, post=0.1):
