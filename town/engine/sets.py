@@ -537,3 +537,102 @@ def bread_prop(name):
     for k in range(3):
         block(f"{name}_cut{k}", (0.125, 0.04, 0.03), (0, -0.115, -0.06 + k * 0.11), 0.01, mat("breadCut", "#f4d9a6", 0.6), root, c)
     return root
+
+# ---------------- hum-plants: things that grow (scale the root; every root sits at the base) ----------------
+def pot_plant(name, x=0.0, y=0.0, z=0.0, leaf="#3fa34a", pot="#c8643a"):
+    """a potted plant ~0.45 m tall; scale the empty `name` to grow it (the pot is a separate object that stays put)"""
+    c = col("Props")
+    block(f"{name}_pot", (0.2, 0.2, 0.18), (x, y, z + 0.09), 0.04, mat(f"pot_{pot}", pot, 0.7), coll=c)
+    root = empty(name, (x, y, z + 0.17), coll=c)
+    lm, dm = mat(f"leaf_{leaf}", leaf, 0.75), mat("leafDark", "#2c7a34", 0.75)
+    block(f"{name}_stem", (0.04, 0.04, 0.3), (0, 0, 0.15), 0.01, dm, root, c)
+    for k, (dx, dz, a) in enumerate(((-0.08, 0.12, 0.6), (0.08, 0.17, -0.6), (-0.06, 0.24, 0.5), (0.07, 0.28, -0.5))):
+        b = block(f"{name}_lf{k}", (0.14, 0.03, 0.07), (dx, 0, dz), 0.02, lm, root, c); b.rotation_euler[1] = a
+    block(f"{name}_top", (0.14, 0.14, 0.12), (0, 0, 0.33), 0.05, lm, root, c, segs=3)
+    return root
+
+def fern(name, x, y, z, leaf="#4fb04a"):
+    """a blocky fern bursting up from a point; scale the root to grow it"""
+    c = col("Props")
+    root = empty(name, (x, y, z), coll=c)
+    lm = mat(f"leaf_{leaf}", leaf, 0.75)
+    for k in range(7):
+        a = k * 2 * math.pi / 7
+        b = block(f"{name}_fr{k}", (0.08, 0.03, 0.6), (0.16 * math.cos(a), 0.16 * math.sin(a), 0.26), 0.015, lm, root, c)
+        b.rotation_euler = (0.55 * math.sin(a), -0.55 * math.cos(a), 0)
+    block(f"{name}_core", (0.1, 0.1, 0.35), (0, 0, 0.17), 0.03, mat("leafDark", "#2c7a34", 0.75), root, c)
+    return root
+
+def grow_tree(name, x, y, s=1.0):
+    """the town tree, but parented to an empty at its foot so it can grow; scale the root"""
+    c = col("Props")
+    root = empty(name, (x, y, 0), coll=c)
+    root.scale = (s, s, s)
+    block(f"{name}_trunk", (0.35, 0.35, 2.2), (0, 0, 1.1), 0.05, mat("trunk", "#7a5234", 0.8), root, c)
+    for k, (dx, dy, dz, r) in enumerate(((0, 0, 3.0, 1.5), (0.6, 0.3, 2.6, 1.1), (-0.6, -0.2, 2.7, 1.1))):
+        block(f"{name}_lf{k}", (r * 1.4, r * 1.4, r * 1.2), (dx, dy, dz), 0.35, mat("leaf", "#3f9a3c", 0.8), root, c, segs=4)
+    return root
+
+def rose(name, x, y, z):
+    """a rose ~0.3 m tall on a table; at scale 12 the bloom is as big as a bus"""
+    c = col("Props")
+    root = empty(name, (x, y, z), coll=c)
+    stem, leaf = mat("roseStem", "#2f8a3a", 0.7), mat("leaf_#4fb04a", "#4fb04a", 0.75)
+    red, dark = mat("rosePetal", "#e0284a", 0.5), mat("rosePetalDk", "#a81a38", 0.5)
+    block(f"{name}_stem", (0.02, 0.02, 0.24), (0, 0, 0.12), 0.006, stem, root, c)
+    for sx in (-1, 1):
+        b = block(f"{name}_leaf{sx}", (0.07, 0.02, 0.035), (sx * 0.035, 0, 0.1 + 0.03 * sx), 0.01, leaf, root, c)
+        b.rotation_euler[1] = -0.5 * sx
+    block(f"{name}_core", (0.06, 0.06, 0.06), (0, 0, 0.27), 0.02, dark, root, c)
+    for k in range(5):
+        a = k * 2 * math.pi / 5
+        b = block(f"{name}_pt{k}", (0.055, 0.02, 0.06), (0.035 * math.cos(a), 0.035 * math.sin(a), 0.265), 0.01, red, root, c)
+        b.rotation_euler = (0, 0, a + math.pi / 2)
+        b.rotation_euler[0] = 0.3
+    return root
+
+def show_table(name, x, y, w=2.2, colour="#f4f1ea"):
+    """a trestle table with a cloth (top at z 0.78); scale the root's z to flatten it"""
+    c = col("Props")
+    root = empty(name, (x, y, 0), coll=c)
+    block(f"{name}_top", (w, 0.8, 0.06), (0, 0, 0.76), 0.02, mat("wood", "#8a5a34", 0.6), root, c)
+    block(f"{name}_cloth", (w + 0.04, 0.84, 0.3), (0, 0, 0.64), 0.01, mat(f"cloth_{colour}", colour, 0.85), root, c)
+    for sx in (-1, 1):
+        block(f"{name}_leg{sx}", (0.07, 0.6, 0.74), (sx * (w / 2 - 0.15), 0, 0.37), 0.01, mat("wood", "#8a5a34", 0.6), root, c)
+    return root
+
+def ribbon(name):
+    """a blue prize rosette, face toward -y"""
+    c = col("Props")
+    root = empty(name, coll=c)
+    blue = mat("ribbonBlue", "#2f6fdc", 0.45)
+    block(f"{name}_disc", (0.16, 0.03, 0.16), (0, 0, 0), 0.07, blue, root, c, segs=4)
+    block(f"{name}_mid", (0.08, 0.035, 0.08), (0, -0.005, 0), 0.035, mat("seal", "#f2cf4a", 0.3, emit=0.3), root, c, segs=3)
+    for sx in (-1, 1):
+        b = block(f"{name}_tail{sx}", (0.05, 0.02, 0.16), (sx * 0.03, 0.005, -0.13), 0.005, blue, root, c); b.rotation_euler[1] = 0.25 * sx
+    return root
+
+def crib(name, x, y):
+    """a baby's cot (mattress top z 0.55), open toward -y, with a blue blanket"""
+    c = col("Set")
+    wd = mat("cribWood", "#f4f1ea", 0.5)
+    block(f"{name}_base", (1.3, 0.75, 0.12), (x, y, 0.45), 0.02, wd, coll=c)
+    block(f"{name}_mat", (1.22, 0.68, 0.1), (x, y, 0.55), 0.04, mat("sheet", "#f4f1ea", 0.8), coll=c)
+    for sx in (-1, 1):
+        block(f"{name}_end{sx}", (0.06, 0.8, 1.0), (x + sx * 0.66, y, 0.5), 0.02, wd, coll=c)
+    block(f"{name}_rail", (1.3, 0.05, 0.05), (x, y + 0.38, 0.98), 0.01, wd, coll=c)
+    for k in range(9):
+        block(f"{name}_bar{k}", (0.03, 0.03, 0.45), (x - 0.56 + k * 0.14, y + 0.38, 0.75), 0.005, wd, coll=c)
+    return c
+
+def music_note(name, colour="#2a2a5a"):
+    """a blocky eighth note ~0.22 m tall for the humming; scale/move the root"""
+    c = col("Props")
+    root = empty(name, (0, -500, -60), coll=c)
+    m = mat(f"note_{colour}", colour, 0.3, emit=0.4)
+    block(f"{name}_head", (0.09, 0.03, 0.07), (0, 0, 0), 0.03, m, root, c)
+    block(f"{name}_stem", (0.018, 0.02, 0.2), (0.038, 0, 0.1), 0.004, m, root, c)
+    b = block(f"{name}_flag", (0.07, 0.02, 0.025), (0.07, 0, 0.17), 0.006, m, root, c); b.rotation_euler[1] = 0.6
+    for o in root.children:
+        o.visible_shadow = False
+    return root
