@@ -623,6 +623,7 @@ def crib(name, x, y):
     block(f"{name}_rail", (1.3, 0.05, 0.05), (x, y + 0.38, 0.98), 0.01, wd, coll=c)
     for k in range(9):
         block(f"{name}_bar{k}", (0.03, 0.03, 0.45), (x - 0.56 + k * 0.14, y + 0.38, 0.75), 0.005, wd, coll=c)
+    block(f"{name}_blanket", (0.9, 0.5, 0.24), (x, y - 0.12, 0.68), 0.06, mat("babyBlanket", "#8fc4f0", 0.85), coll=c)
     return c
 
 def music_note(name, colour="#2a2a5a"):
