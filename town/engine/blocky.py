@@ -118,9 +118,9 @@ def face_image(expr, skin):
             disc(cx, ey, 17, 25, ink); disc(cx - 5, ey + 9, 6, 7, white)
         # brows
         if expr == "angry":
-            line(cx - 22 * sx, ey + 46, cx + 18 * sx, ey + 32, 7, ink)
+            line(cx - 22 * sx, ey + 32, cx + 18 * sx, ey + 46, 7, ink)  # inner ends down
         elif expr in ("worried", "sad"):
-            line(cx - 20 * sx, ey + 34, cx + 18 * sx, ey + 46, 7, ink)
+            line(cx - 20 * sx, ey + 48, cx + 18 * sx, ey + 34, 7, ink)  # inner ends up
         elif expr == "shock":
             arc(cx, ey + 44, 20, 10, 20, 160, 7, ink)
         else:

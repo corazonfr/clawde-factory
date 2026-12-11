@@ -13,7 +13,7 @@ FPS = 30
 END = 58.2
 # word cues (s), from voice/words.json
 W = dict(brag=0.88, bigger=1.54, pop1=8.2, cap=9.8, pop2=14.03, pop3=21.13, stuck=22.06, out=24.44, blocked=28.1, said=30.32, pop4=31.89, tipped=32.26, sandwiches=34.68, splat=36.24, red=38.68, sorry=39.3, hiss=41.63, cooking=45.0, awesome=46.3, normal=49.0, night=49.87, thanks=53.7, pop5=56.98)
-SHOTS = [0.0, 1.05, 1.79, 3.33, 4.49, 6.82, 8.15, 9.75, 11.21, 13.0, 14.21, 15.67, 17.24, 18.51, 21.08, 23.32, 24.85, 26.45, 28.51, 29.97, 31.84, 32.61, 33.41, 34.91, 37.13, 37.95, 39.53, 41.58, 42.95, 45.4, 46.93, 49.82, 51.57, 52.73, 56.25, 56.93]
+SHOTS = [0.0, 1.05, 1.79, 3.33, 4.49, 6.82, 8.15, 9.75, 11.21, 13.0, 13.98, 15.67, 17.24, 18.51, 21.08, 23.32, 24.85, 26.45, 28.51, 29.97, 31.84, 32.61, 33.41, 34.91, 37.13, 37.95, 39.53, 41.58, 42.95, 45.4, 46.93, 49.82, 51.57, 52.73, 56.25, 56.93]
 TOTAL = int(round(END * FPS))
 MARKER = "Max_torso"
 
@@ -118,8 +118,8 @@ def build():
     S.cap_prop("MaxCap"); bpy.data.objects["MaxCap"].parent = nk
     for sx in (-1, 1):   # red cheeks, and birthday-cake icing on the face
         B.block(f"MaxCheek{sx}", (0.085, 0.012, 0.05), (sx * 0.155, -0.212, 0.155), 0.005, B.mat("cheek", "#f2705f", 0.7), nk, pr)
-    for k, (x, z, w, h) in enumerate(((0.12, 0.42, 0.12, 0.07), (-0.17, 0.12, 0.08, 0.09), (0.03, 0.46, 0.1, 0.06), (0.19, 0.07, 0.06, 0.06))):
-        B.block(f"MaxIcing{k}", (w, 0.035, h), (x, -0.215, z), 0.015, B.mat("icing", "#f4a3c4", 0.4), nk, pr, segs=4)
+    for k, (x, z, w, h) in enumerate(((0.13, 0.44, 0.13, 0.08), (-0.15, 0.06, 0.08, 0.07), (-0.07, 0.47, 0.1, 0.06), (0.02, 0.035, 0.06, 0.05))):
+        B.block(f"MaxIcing{k}", (w, 0.035, h), (x, -0.215 if z < 0.3 else -0.25, z), 0.015, B.mat("icing", "#f4a3c4", 0.4), nk, pr, segs=4)
     for k, (x, y) in enumerate(SAND):
         S.sandwich(f"Sand{k}", x, y, 0.03)
     S.small_kite("LilyKite")
@@ -154,7 +154,7 @@ def reconnect():
 
 # ---------------- world ----------------
 DAY = dict(hor="#cfe8ff", top="#4a90e2", s=1.35, sun=3.2, sunc="#fff4e2", exp=-0.35)
-SHADE = dict(hor="#6f86b0", top="#2c4a86", s=0.75, sun=0.5, sunc="#b9ccff", exp=-0.3)
+SHADE = dict(hor="#6f86b0", top="#2c4a86", s=1.05, sun=0.8, sunc="#b9ccff", exp=0.0)
 NIGHT = dict(hor="#28305e", top="#070a1e", s=0.55, sun=0.25, sunc="#9fb4ff", exp=0.05)
 
 def set_world(a, b=None, k=0.0):
@@ -294,7 +294,7 @@ def cake_and_food(t):
     splat = W["splat"]
     ck = PROPS["Cake"]; ck.location = (CAKE[0], CAKE[1], 0.03)
     q = sm((t - splat + 0.05) / 0.08)
-    ck.scale = (2.1 * (1 + 0.5 * q), 2.1 * (1 + 0.5 * q), 2.1 * (1 - 0.84 * q))
+    ck.scale = (2.9 * (1 + 0.2 * q), 2.9 * (1 + 0.2 * q), 2.9 * (1 - 0.88 * q))
     PROPS["cake_mush"].hide_render = q < 0.5
     for k in range(len(SAND)):
         fl = sm((t - W["sandwiches"] - 0.02 * k) / 0.1)
@@ -302,15 +302,15 @@ def cake_and_food(t):
     for k in range(NBLOB):
         o = PROPS[f"Blob{k}"]; u = t - splat
         if 0 <= u < 1.6:
-            a = k * 2.399; v = 1.6 + 1.3 * ((k * 7) % 5) / 5; vz = 3.2 + 1.8 * ((k * 3) % 4) / 4
+            a = k * 2.399; v = 2.4 + 1.6 * ((k * 7) % 5) / 5; vz = 3.2 + 1.8 * ((k * 3) % 4) / 4
             o.location = (CAKE[0] + 0.5 * math.cos(a) + v * math.cos(a) * u, CAKE[1] - 0.2 + (v * math.sin(a) - 1.2) * u, max(0.08, 0.3 + vz * u - 4.9 * u * u))
-            o.rotation_euler = (u * 7 + k, u * 5, 0); o.scale = (1, 1, 1)
+            o.rotation_euler = (u * 7 + k, u * 5, 0); o.scale = (1.8, 1.8, 1.8)
         else: o.location = (0, -500, -60)
 
 def hiss(c, t, t0, r):
     """white puffs of air leaving both sides of the head"""
     for k in range(NHISS):
-        o = PROPS[f"Hiss{k}"]; u = (t - t0 - 0.06 * (k // 2)) / 0.7
+        o = PROPS[f"Hiss{k}"]; u = (t - t0 - 0.1 * (k // 2)) / 0.9
         if 0 < u < 1:
             sx = 1 if k % 2 else -1
             o.location = (c.x + sx * r * (1.0 + 0.9 * u), c.y - 0.2 * r, c.z + r * (0.15 + 0.5 * u) + 0.1 * r * math.sin(k * 2))
@@ -347,7 +347,7 @@ def _shot(t, n, t0, Mx, Mo, Lo, Li, Bg, cap):
         hs = grow(t, w["brag"], 0.5, 1.0, 2.2)
         if t > w["bigger"] - 0.45: hs = grow(t, w["bigger"] - 0.45, 0.6, 2.2, 4.0)
         if n == 1:
-            cam((3.3, 4.5, 1.7), (3.0, 9.6, 1.75), 26, t, t0, 0.06)
+            cam((3.3, 5.0, 1.6), (3.0, 9.6, 1.7), 27, t, t0, 0.06)
         else:
             if t > w["bigger"] - 0.3: shocked(Bg, 45)
             for k, (i, x, y) in enumerate(((1, 1.1, 11.6), (3, 4.9, 11.8))):
@@ -389,8 +389,8 @@ def _shot(t, n, t0, Mx, Mo, Lo, Li, Bg, cap):
         X = SCHOOL
         place(Mx, X + 0.6, -0.3, 0, face=(X + 0.3, 2.9, 1)); Mx["toward"] = (X + 0.4, 3, 1)
         hs = grow(t, w["pop2"], 0.6, 2.2, 3.8)
-        for i, (x, y) in enumerate(((X - 1.0, -0.3), (X + 2.2, -0.3), (X - 1.0, -1.8), (X + 2.2, -1.8), (X + 0.6, -1.8))):
-            ch = CH[f"f{[0, 3, 6, 9, 4][i]}"]; place(ch, x, y, 0, face=(X, 2.9, 1)); idle(ch, t, i); expr(ch, "neutral" if n < 11 else "worried")
+        for i, (x, y) in enumerate(((X - 1.0, -0.3), (X + 2.2, -0.3), (X - 1.0, -1.8), (X + 0.6, -1.8))):
+            ch = CH[f"f{[0, 3, 6, 9][i]}"]; place(ch, x, y, 0, face=(X, 2.9, 1)); idle(ch, t, i); expr(ch, "neutral" if n < 11 else "worried")
         if n == 9:
             pose(Mx, arms_out=(6, 165 + 6 * math.sin(t * 12))); expr(Mx, "grin")
             cam((X - 0.7, 2.75, 1.8), (X + 0.65, -0.4, 1.25), 24, t, t0, 0.05)
@@ -404,9 +404,9 @@ def _shot(t, n, t0, Mx, Mo, Lo, Li, Bg, cap):
         else:
             Mx["seated"] = True; Mx["root"].rotation_euler = (0, 0, math.pi); idle(Mx, t)
             place(Lo, X + 1.9, 2.6, 0, face=(X, -2, 1)); talk(Lo, t)
-            for i, j in enumerate((6, 9, 4)):
-                c = CH[f"f{j}"]; c["seated"] = True; c["root"].rotation_euler = (0, math.radians([0, 0, 13][i] * math.sin(t * 5)), math.pi)
-            cam((X + 0.6, -3.95, 1.95), (X + 0.6, 2.0, 1.5), 24, t, t0, 0.04)
+            for i, j in enumerate((6, 9)):
+                c = CH[f"f{j}"]; c["seated"] = True; c["root"].rotation_euler = (0, math.radians([0, 15][i] * math.sin(t * 5)), math.pi)
+            cam((X + 0.3, -3.95, 2.0), (X + 0.6, 2.0, 1.55), 24, t, t0, 0.04)
         head(Mx, hs)
     elif n in (13, 14):  # racing the cat
         cat = PROPS["Cat"]; cat.scale = (2.4,) * 3
@@ -468,15 +468,16 @@ def _shot(t, n, t0, Mx, Mo, Lo, Li, Bg, cap):
             cam((PARK + 10.0, 2.5, 1.6), (PARK + 0.2, 10.4, 2.9), 23, t, t0, 0.02)
         else:
             yy = keys(t, [(SHOTS[21], 11.4), (SHOTS[22], 9.6), (w["sandwiches"], 8.3), (SHOTS[23], 7.7), (w["splat"], 4.9), (END, 4.2)])
-            roll(Mx, keys(yy, [(4.0, PARK - 1.2), (12.0, PARK + 0.3)]), yy, 0.3 + (12.0 - yy) / 2.6, 15.5, t)
+            roll(Mx, keys(yy, [(4.0, PARK - 1.2), (12.0, PARK + 0.3)]), yy,
+                 keys(t, [(SHOTS[21], 0.5), (SHOTS[22], 2.3), (SHOTS[23], 5.0), (w["splat"], 7.1), (END, 7.1)]), 15.5, t)
             if n == 22:
                 folk(t, "shock", look=(PARK, 10, 3))
                 cam((PARK - 0.3, -6.5, 1.3), (PARK - 0.2, 8.0, 2.7), 22, t, t0, 0.05)
             elif n == 23:
                 folk(t, "shock", right=False)
-                cam((PARK + 4.6, 3.6, 0.7), (PARK - 0.3, 8.2, 0.9), 26, t, t0, 0.02)
+                cam((PARK + 7.0, -1.5, 1.2), (PARK + 0.2, 7.8, 2.5), 22, t, t0, 0.03)
             else:
-                cam((PARK + 1.9, 0.9, 0.75), (PARK - 1.1, 5.0, 0.8), 28, t, t0, 0.03)
+                cam((PARK + 1.0, -5.8, 1.0), (PARK - 0.8, 5.0, 2.3), 24, t, t0, 0.05)
     elif 25 <= n <= 31:  # owning it, and the kind words
         x, y = AFTER
         place(Mx, x, y, 0, face=(x, 0, 1)); Mx["toward"] = (x, 0, 1); Mx["seated"] = True
@@ -498,7 +499,7 @@ def _shot(t, n, t0, Mx, Mo, Lo, Li, Bg, cap):
             cam((PARK - 1.0, 7.0, 1.7), (PARK - 1.1, 2.6, 0.95), 24, t, t0, 0.05)
         elif n == 26:
             expr(Mx, "worried" if t < w["sorry"] - 0.2 else "sad")
-            cam_head(Mx, 8.2, -8, 25, t, t0, 0.07, -0.6, -0.2)
+            cam_head(Mx, 9.4, -8, 25, t, t0, 0.07, -0.6, -0.2)
         elif n == 27:
             folk(t, "stare")
             cam((PARK + 0.6, -6.8, 2.6), (PARK - 0.2, 8.0, 2.6), 22, t, t0, 0.05)
@@ -546,4 +547,4 @@ def _shot(t, n, t0, Mx, Mo, Lo, Li, Bg, cap):
             pose(Mo, arms_out=(14, 14)); expr(Mo, "shock"); cam_head(Mo, 1.6, 14, 28, t, t0, 0.08, 0.0, -0.1)
         else:
             expr(Mx, "grin" if t < w["pop5"] + 0.12 else "shock"); shocked(Mo, 60, -10)
-            cam((bx + 0.5, -1.9, 1.5), (bx + 0.35, 2.0, 1.75), 22, t, t0, 0.03)
+            cam((bx + 0.45, -1.5, 1.45), (bx + 0.25, 2.0, 1.7), 22, t, t0, 0.1)

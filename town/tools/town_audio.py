@@ -144,6 +144,16 @@ def firework_pop(seed):
 for kk, (t0, d) in enumerate(getattr(C, "FIREWORK", [])):
     ev("firework", t0, firework_pop(700 + kk), d)
 
+# optional air leaks (brag-head): HISS [(t, length, rel_db)] - a balloon letting its air out, falling in pitch
+def air_hiss(dur, seed):
+    r = rng(seed); n = ns(dur); tt = np.arange(n) / SR
+    x = r.standard_normal(n); k = np.clip(tt / dur, 0, 1)
+    x = hp(lp(x, 9000, 2), 3200, 2) * (1 - k) + hp(lp(x, 5000, 2), 1500, 2) * k
+    x *= np.minimum(1, tt / 0.02) * (1 - k) ** 0.6 * (1 + 0.25 * np.sin(2 * np.pi * 23 * tt))
+    return np.stack([x, np.roll(x, 40)])
+for kk, (t0, dl, d) in enumerate(getattr(C, "HISS", [])):
+    ev("air hiss", t0, air_hiss(dl, 800 + kk), d)
+
 # ---------------- mix ----------------
 def env_db(spans, depth, pre=0.06, post=0.1):
     tt = np.arange(0, DUR, 0.01); g = np.zeros_like(tt)
