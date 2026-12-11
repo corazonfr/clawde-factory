@@ -637,3 +637,36 @@ def music_note(name, colour="#2a2a5a"):
     for o in root.children:
         o.visible_shadow = False
     return root
+
+# ---------------- brag-head: cap, sandwiches, small kite ----------------
+def cap_prop(name, colour="#3f6fb5"):
+    """a loose baseball cap that fits over a character's hair; parent it to the neck at z 0.53"""
+    c = col("Props")
+    root = empty(name, (0, -500, -60), coll=c)
+    m = mat(f"cap_{colour}", colour, 0.55)
+    block(f"{name}_dome", (0.56, 0.52, 0.2), (0, 0.01, 0.02), 0.08, m, root, c, segs=4)
+    block(f"{name}_brim", (0.46, 0.26, 0.04), (0, -0.33, -0.05), 0.015, m, root, c)
+    block(f"{name}_button", (0.07, 0.07, 0.04), (0, 0.01, 0.13), 0.015, mat("trim_#ffffff", "#ffffff", 0.5), root, c)
+    return root
+
+def sandwich(name, x, y, z=0.0):
+    """a fat picnic sandwich ~0.3 m wide; squash the root's z to flatten it"""
+    c = col("Props")
+    root = empty(name, (x, y, z), coll=c)
+    for k, (w, h, zz, key, hexc) in enumerate(((0.34, 0.06, 0.03, "breadCut", "#f4d9a6"), (0.38, 0.03, 0.075, "lettuce", "#6cc24a"),
+                                               (0.34, 0.03, 0.105, "cheese", "#f7c531"), (0.33, 0.04, 0.14, "ham", "#f08a94"),
+                                               (0.34, 0.06, 0.19, "breadCut", "#f4d9a6"))):
+        block(f"{name}_l{k}", (w, w, h), (0, 0, zz), 0.015, mat(key, hexc, 0.6), root, c)
+    return root
+
+def small_kite(name, colour="#9a6ad5"):
+    """a child's kite ~0.9 m across with a bow tail; root at the kite's centre, face toward -y"""
+    c = col("Props")
+    root = empty(name, (0, -500, -60), coll=c)
+    wh = mat("trim_#ffffff", "#ffffff", 0.5)
+    d = block(f"{name}_body", (0.64, 0.04, 0.64), (0, 0, 0), 0.02, mat(f"kite_{colour}", colour, 0.5, emit=0.15), root, c); d.rotation_euler[1] = math.radians(45)
+    block(f"{name}_v", (0.035, 0.05, 0.88), (0, -0.01, 0), 0.005, wh, root, c)
+    block(f"{name}_h", (0.88, 0.05, 0.035), (0, -0.01, 0), 0.005, wh, root, c)
+    for j in range(4):
+        block(f"{name}_bow{j}", (0.14, 0.03, 0.08), (0.05 * (1 if j % 2 else -1), 0, -0.6 - j * 0.17), 0.01, mat("kiteBow", "#f2cf4a", 0.5), root, c)
+    return root
