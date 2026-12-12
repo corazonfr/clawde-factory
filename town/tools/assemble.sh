@@ -12,7 +12,7 @@ have=$(ls "$FR" | grep -c '^f_')
 [ "$blank" -le 4 ] || { echo "STOPPED: $blank blank frames"; exit 1; }
 MSYS2_ARG_CONV_EXCL="*" ffmpeg -hide_banner -loglevel error -y -framerate 30 -i "$FR/f_%04d.jpg" -i audio/mix.wav \
   -map 0:v:0 -map 1:a:0 -vf "subtitles=captions.ass:fontsdir='C\:/Windows/Fonts'" -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p \
-  -af "alimiter=limit=0.79:attack=1:release=60:level=disabled" -c:a aac -b:a 256k -t "$DUR" -movflags +faststart "$SLUG.mp4"
+  -af "aresample=192000,alimiter=limit=0.75:attack=1:release=60:level=disabled,aresample=48000" -c:a aac -b:a 256k -t "$DUR" -movflags +faststart "$SLUG.mp4"
 vf=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$SLUG.mp4" | tr -dc 0-9)
 echo "frames $vf / $TOTAL, $(du -h "$SLUG.mp4" | cut -f1)"
 ffmpeg -hide_banner -nostats -i "$SLUG.mp4" -vf "blackdetect=d=0.1:pix_th=0.08,freezedetect=n=0.002:d=0.7" -af ebur128=peak=true -f null - 2>&1 \
