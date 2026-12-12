@@ -1,7 +1,7 @@
 # In This Town: Every Time You Brag, Your Head Gets Bigger
 
 Format: "In This Town" short (original fiction, ~57 s, vertical 1080x1920, one-word captions, a cut every 1.5-3 s).
-Status: daily afternoon short, 2026-12-10 (scheduled run).
+Status: rendered 2026-12-10 but not posted that day; finished and posted as the 2026-12-12 afternoon short.
 Earlier rules: lies shrink you, complaints bring rain, no thank-you grows your hair, interrupting changes your colour,
 boredom brings animals, stuff walks, shadows walk, whistling makes snow, humming grows plants. This one is a bragging
 rule: only the head grows, from pumpkin to house, until it rolls through the town picnic.
