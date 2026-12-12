@@ -670,3 +670,134 @@ def small_kite(name, colour="#9a6ad5"):
     for j in range(4):
         block(f"{name}_bow{j}", (0.14, 0.03, 0.08), (0.05 * (1 if j % 2 else -1), 0, -0.6 - j * 0.17), 0.01, mat("kiteBow", "#f2cf4a", 0.5), root, c)
     return root
+
+# ---------------- door-gravity: hinged doors, cat flap, town hall, clouds, giant cake ----------------
+def swing_door(name, x, y, w=1.1, h=2.25, colour="#c8643a", frame="#ffffff", inside="#3a2a2a", flap=False):
+    """a hinged door on a wall that faces -y (wall face at y). Rotate the empty `name`'s z by -angle to open it toward
+    the camera. flap=True adds a cat flap: the empty f"{name}_flap" hinges at its top edge (rotate x, negative = inward)."""
+    c = col("Set")
+    fm = mat(f"trim_{frame}", frame, 0.5)
+    block(f"{name}_hole", (w, 0.03, h), (x, y - 0.015, h / 2), 0, mat(f"doorIn_{inside}", inside, 0.9), coll=c)
+    for sx in (-1, 1):
+        block(f"{name}_jamb{sx}", (0.1, 0.12, h + 0.1), (x + sx * (w / 2 + 0.05), y - 0.05, h / 2 + 0.05), 0.02, fm, coll=c)
+    block(f"{name}_lintel", (w + 0.2, 0.12, 0.1), (x, y - 0.05, h + 0.05), 0.02, fm, coll=c)
+    piv = empty(name, (x - w / 2, y - 0.07, 0), coll=c)
+    dm = mat(f"doorLeaf_{colour}", colour, 0.5)
+    dk = mat(f"doorPanel_{colour}", "#" + "".join(f"{int(int(colour[i:i + 2], 16) * 0.75):02x}" for i in (1, 3, 5)), 0.5)
+    block(f"{name}_leaf", (w - 0.02, 0.07, h - 0.03), (w / 2, 0, h / 2), 0.02, dm, piv, c)
+    for z in ((0.7,) if flap else (0.3, 0.7)):
+        for sy in (-1, 1):
+            block(f"{name}_pan{z}{sy}", (w * 0.66, 0.02, h * 0.3), (w / 2, sy * 0.036, h * z), 0.01, dk, piv, c)
+    for sy in (-1, 1):
+        block(f"{name}_knob{sy}", (0.1, 0.1, 0.1), (w - 0.14, sy * 0.08, h * 0.45), 0.04, mat("brass", "#f2c040", 0.25), piv, c)
+    if flap:
+        block(f"{name}_fhole", (0.5, 0.02, 0.6), (w / 2, -0.04, 0.34), 0, mat("flapDark", "#14101a", 0.9), piv, c)
+        for sx in (-1, 1):
+            block(f"{name}_fside{sx}", (0.05, 0.04, 0.68), (w / 2 + sx * 0.27, -0.045, 0.34), 0.01, fm, piv, c)
+        block(f"{name}_ftop", (0.59, 0.05, 0.06), (w / 2, -0.045, 0.67), 0.01, fm, piv, c)
+        fp = empty(f"{name}_flap", (w / 2, -0.06, 0.64), parent=piv, coll=c)
+        block(f"{name}_fleaf", (0.48, 0.03, 0.58), (0, 0, -0.29), 0.01, mat("flapLeaf", "#f2cf4a", 0.4), fp, c)
+        block(f"{name}_fpaw", (0.14, 0.015, 0.12), (0, -0.018, -0.32), 0.04, mat("flapPaw", "#7a4a2a", 0.6), fp, c)
+        for k in (-1, 0, 1):
+            block(f"{name}_ftoe{k}", (0.05, 0.015, 0.05), (k * 0.075, -0.018, -0.22 + (0.02 if k == 0 else 0)), 0.02, mat("flapPaw", "#7a4a2a", 0.6), fp, c)
+    return piv
+
+def fridge_door(name, x0):
+    """a hinged door + lit inside for the kitchen() fridge; rotate the empty's z by -angle to open"""
+    c = col("Set")
+    x, y = x0 - 2.6, 2.1
+    bpy.data.objects["kit_fridgeH"].hide_render = True
+    block(f"{name}_in", (0.86, 0.02, 1.94), (x, y - 0.012, 1.05), 0, mat("fridgeIn", "#dff3ff", 0.5, emit=0.7), coll=c)
+    for k, (dx, z, cc) in enumerate(((-0.2, 0.5, "#e2453c"), (0.15, 0.5, "#5dbf8a"), (-0.1, 1.0, "#f2cf4a"), (0.22, 1.0, "#f39a2c"), (0.0, 1.5, "#9a6ad5"))):
+        block(f"{name}_food{k}", (0.2, 0.06, 0.24), (x + dx, y - 0.04, z), 0.03, mat(f"food{k}", cc, 0.5), coll=c)
+        block(f"{name}_shelf{k}", (0.86, 0.06, 0.02), (x, y - 0.03, z - 0.13), 0, mat("metalGrey", "#8d949c", 0.25), coll=c)
+    piv = empty(name, (x - 0.5, y - 0.05, 0), coll=c)
+    block(f"{name}_leaf", (1.0, 0.09, 2.06), (0.5, 0, 1.05), 0.03, mat("fridge", "#eef1f4", 0.3), piv, c)
+    block(f"{name}_grip", (0.05, 0.07, 0.6), (0.9, -0.08, 1.25), 0.02, mat("metalGrey", "#8d949c", 0.25), piv, c)
+    for k, cc in enumerate(("#e2453c", "#3f9fd5", "#f2cf4a")):
+        block(f"{name}_mag{k}", (0.1, 0.02, 0.1), (0.3 + 0.13 * k, -0.05, 1.5 + 0.1 * (k % 2)), 0.02, mat(f"mag{k}", cc, 0.4), piv, c)
+    return piv
+
+def town_hall(x0):
+    """a plaza with the new town hall: facade at y = 8, giant double doors (empties HallL / HallR, hinged at x0 -/+ 2.2;
+    open with z = -angle / +angle), columns, bunting, houses behind"""
+    from blocky import house, tree
+    c = col("Set")
+    block("hall_grass", (120, 100, 0.2), (x0, 20, -0.13), 0, mat("grass", "#6cbf4f", 0.9), coll=c)
+    block("hall_plaza", (22, 30, 0.1), (x0, -2, -0.05), 0, mat("plaza", "#dcd2bd", 0.85), coll=c)
+    for k in range(-5, 6):
+        block(f"hall_joint{k}", (0.06, 30, 0.01), (x0 + k * 2, -2, 0.002), 0, mat("plazaLine", "#bfb39a", 0.9), coll=c)
+        block(f"hall_jointx{k}", (22, 0.06, 0.01), (x0, -2 + k * 2, 0.002), 0, mat("plazaLine", "#bfb39a", 0.9), coll=c)
+    wall, wh = mat("hallWall", "#f0c987", 0.75), mat("trim_#ffffff", "#ffffff", 0.5)
+    block("hall_body", (14, 5, 7.6), (x0, 10.5, 3.8), 0.08, wall, coll=c)
+    block("hall_inside", (4.4, 0.04, 5.2), (x0, 7.98, 2.6), 0, mat("hallDark", "#4a3040", 0.9), coll=c)
+    block("hall_lintel", (5.2, 0.4, 0.45), (x0, 7.9, 5.45), 0.05, wh, coll=c)
+    for sx in (-1, 1):
+        block(f"hall_jamb{sx}", (0.4, 0.4, 5.3), (x0 + sx * 2.42, 7.9, 2.65), 0.04, wh, coll=c)
+        for j, dx in enumerate((3.4, 6.4)):
+            block(f"hall_col{sx}{j}", (0.7, 0.7, 6.9), (x0 + sx * dx, 7.0, 3.45), 0.16, wh, coll=c)
+            block(f"hall_cap{sx}{j}", (1.0, 1.0, 0.3), (x0 + sx * dx, 7.0, 6.9), 0.06, wh, coll=c)
+            block(f"hall_foot{sx}{j}", (1.0, 1.0, 0.3), (x0 + sx * dx, 7.0, 0.15), 0.06, wh, coll=c)
+        for z in (2.0, 4.8):
+            block(f"hall_winF{sx}{z}", (1.6, 0.1, 1.8), (x0 + sx * 4.9, 7.97, z), 0.03, wh, coll=c)
+            block(f"hall_win{sx}{z}", (1.35, 0.12, 1.55), (x0 + sx * 4.9, 7.95, z), 0.03, mat("window", "#a8d4f0", 0.15, spec=0.8), coll=c)
+    roof = mat("hallRoof", "#3f6fb5", 0.6)
+    for k, (w, z) in enumerate(((15, 7.4), (11.5, 8.1), (8, 8.8), (4.5, 9.5))):
+        block(f"hall_roof{k}", (w, 5.6 - 0.3 * k, 0.75), (x0, 9.6, z), 0.06, wh if k == 0 else roof, coll=c)
+    st = block("hall_star", (1.0, 0.2, 1.0), (x0, 6.75, 8.45), 0.06, mat("brass", "#f2c040", 0.25), coll=c); st.rotation_euler[1] = math.radians(45)
+    cols = ["#e2453c", "#f2cf4a", "#3f9fd5", "#5dbf8a", "#9a6ad5"]
+    for k in range(25):
+        u = k / 24
+        f = block(f"hall_flag{k}", (0.34, 0.03, 0.34), (x0 - 6.4 + 12.8 * u, 6.55, 6.5 - 0.5 * abs(math.sin(u * 4 * math.pi))), 0.01, mat(f"skirt{k % 5}", cols[k % 5], 0.7), coll=c)
+        f.rotation_euler[1] = 0.785
+    leafm, pan = mat("hallDoor", "#b5402f", 0.45), mat("hallDoorDk", "#8a2c22", 0.5)
+    for nm, sx in (("HallL", -1), ("HallR", 1)):
+        p = empty(nm, (x0 + sx * 2.2, 7.85, 0), coll=c)
+        block(f"{nm}_leaf", (2.18, 0.16, 5.15), (-sx * 1.09, 0, 2.6), 0.03, leafm, p, c)
+        for z in (1.0, 2.6, 4.2):
+            block(f"{nm}_pan{z}", (1.5, 0.04, 1.15), (-sx * 1.0, -0.085, z), 0.02, pan, p, c)
+        block(f"{nm}_grip", (0.09, 0.09, 0.9), (-sx * 2.0, -0.22, 1.6), 0.035, mat("brass", "#f2c040", 0.25), p, c)
+        for z in (1.25, 1.95):
+            block(f"{nm}_gm{z}", (0.07, 0.16, 0.07), (-sx * 2.0, -0.14, z), 0.02, mat("brass", "#f2c040", 0.25), p, c)
+    for i, x in enumerate((-24, -15, 15, 24)):
+        house(c, x0 + x, 16, 7, 5, 4.6 + (i % 2), ["#9fc6e8", "#f4a3a3", "#c7e3a6", "#b9a6e0"][i], ["#a8453a", "#4a5a7a"][i % 2], face=-1)
+    for (x, y, s) in ((-9.5, 8, 1.1), (9.5, 8, 1.1), (-13, 3, 1.0), (13, 3, 1.0)):
+        tree(c, x0 + x, y, s)
+    return c
+
+def sky_cloud(name, x, y, z, w=6.0, d=6.0):
+    """a blocky cloud with a flat underside at z (people can stand on it upside down); casts no shadow"""
+    c = col("Set")
+    m = mat("cloudWhite", "#dbe7f5", 0.95)
+    for k, (dx, dy, sx, sy, h) in enumerate(((0, 0, 1.0, 1.0, 0.9), (-0.2, 0.1, 0.6, 0.7, 1.7), (0.22, -0.05, 0.5, 0.6, 1.4), (-0.42, 0, 0.35, 0.6, 0.7), (0.43, 0.05, 0.35, 0.6, 0.6))):
+        block(f"{name}_p{k}", (w * sx, d * sy, h), (x + dx * w, y + dy * d, z + h / 2 + 0.02 * k), 0.3, m, coll=c, segs=4).visible_shadow = False
+
+def big_cake(name):
+    """a 1.7 m three-tier party cake; root at its base centre"""
+    c = col("Props")
+    root = empty(name, (0, -500, -60), coll=c)
+    sp, ic = mat("sponge", "#f4d9a6", 0.6), mat("icing", "#f4a3c4", 0.4)
+    z = 0.0
+    for k, (w, h) in enumerate(((1.5, 0.5), (1.08, 0.45), (0.66, 0.4))):
+        block(f"{name}_t{k}", (w, w, h), (0, 0, z + h / 2), 0.06, sp, root, c)
+        block(f"{name}_i{k}", (w + 0.06, w + 0.06, 0.16), (0, 0, z + h - 0.04), 0.06, ic, root, c, segs=4)
+        n = 4
+        for j in range(n):
+            for s_ in (-1, 1):
+                block(f"{name}_d{k}{j}{s_}", (0.12, 0.07, 0.2), ((j - 1.5) * w / n, s_ * (w / 2 + 0.02), z + h - 0.18), 0.03, ic, root, c)
+                block(f"{name}_c{k}{j}{s_}", (0.09, 0.09, 0.09), ((j - 1.5) * w / n, s_ * (w / 2 - 0.06), z + h + 0.07), 0.04, mat("apple", "#d4302c", 0.3), root, c)
+        z += h
+    block(f"{name}_cherry", (0.2, 0.2, 0.2), (0, 0, z + 0.12), 0.09, mat("apple", "#d4302c", 0.3), root, c, segs=4)
+    return root
+
+def trumpet(name):
+    """a toy trumpet along local -y from the mouthpiece (root)"""
+    c = col("Props")
+    root = empty(name, coll=c)
+    m = mat("brass", "#f2c040", 0.25)
+    block(f"{name}_tube", (0.05, 0.5, 0.05), (0, -0.25, 0), 0.02, m, root, c)
+    block(f"{name}_loop", (0.04, 0.26, 0.14), (0, -0.24, -0.06), 0.02, m, root, c)
+    block(f"{name}_bell", (0.2, 0.1, 0.2), (0, -0.52, 0), 0.04, m, root, c)
+    for k in range(3):
+        block(f"{name}_v{k}", (0.03, 0.03, 0.1), (0, -0.18 - 0.06 * k, 0.06), 0.01, mat("trim_#ffffff", "#ffffff", 0.5), root, c)
+    return root

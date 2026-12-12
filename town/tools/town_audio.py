@@ -154,6 +154,30 @@ def air_hiss(dur, seed):
 for kk, (t0, dl, d) in enumerate(getattr(C, "HISS", [])):
     ev("air hiss", t0, air_hiss(dl, 800 + kk), d)
 
+# optional doors (door-gravity): SLAM [(t, rel_db)] - a heavy wooden slam; CLICK [t] - a soft latch
+def door_slam(seed, big=False):
+    r = rng(seed); dur = 1.1 if big else 0.6; n = ns(dur); tt = np.arange(n) / SR
+    thud = np.sin(2 * np.pi * (62 if big else 85) * tt * (1 - 0.25 * tt)) * np.exp(-tt / (0.16 if big else 0.08))
+    wood = lp(hp(r.standard_normal(n), 120, 2), 1400, 2) * np.exp(-tt / (0.07 if big else 0.035))
+    crack = hp(r.standard_normal(n), 1800, 2) * np.exp(-tt / 0.008)
+    rattle = np.zeros(n)
+    for kk in range(4):
+        i0 = ns(0.07 + 0.045 * kk); L = ns(0.02)
+        rattle[i0:i0 + L] += r.standard_normal(L) * np.exp(-np.arange(L) / SR / 0.005) * 0.3 ** kk
+    nrm = lambda x: x / (np.max(np.abs(x)) + 1e-9)
+    x = nrm(thud) + 0.8 * nrm(wood) + 0.45 * nrm(crack) + 0.15 * nrm(lp(rattle, 3000, 1))
+    return np.stack([x, np.roll(x, 50)])
+def latch(seed):
+    r = rng(seed); n = ns(0.16); tt = np.arange(n) / SR; x = np.zeros(n)
+    for t0, g in ((0.0, 0.6), (0.06, 1.0)):
+        i0 = ns(t0); u = tt[: n - i0]
+        x[i0:] += g * (np.sin(2 * np.pi * 2300 * u) * np.exp(-u / 0.006) + 0.5 * r.standard_normal(n - i0) * np.exp(-u / 0.002) + 0.5 * np.sin(2 * np.pi * 620 * u) * np.exp(-u / 0.012))
+    return x
+for kk, (t0, d) in enumerate(getattr(C, "SLAM", [])):
+    ev("door slam", t0, door_slam(820 + kk, d > -3.5), d)
+for kk, t0 in enumerate(getattr(C, "CLICK", [])):
+    ev("latch click", t0, latch(860 + kk), -10)
+
 # ---------------- mix ----------------
 def env_db(spans, depth, pre=0.06, post=0.1):
     tt = np.arange(0, DUR, 0.01); g = np.zeros_like(tt)
