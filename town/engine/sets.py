@@ -801,3 +801,87 @@ def trumpet(name):
     for k in range(3):
         block(f"{name}_v{k}", (0.03, 0.03, 0.1), (0, -0.18 - 0.06 * k, 0.06), 0.01, mat("trim_#ffffff", "#ffffff", 0.5), root, c)
     return root
+
+# ---------------- not-me-copies: baked clones, statue, portrait, cookie jar, tripod, ladder ----------------
+def bake(name, objs, inv):
+    """join the evaluated meshes of `objs` (outlines and all) into one mesh in the space of `inv`, for cheap instances"""
+    import bmesh
+    dg = bpy.context.evaluated_depsgraph_get()
+    bm = bmesh.new(); mats = []
+    for o in objs:
+        ev = o.evaluated_get(dg)
+        me = bpy.data.meshes.new_from_object(ev, depsgraph=dg)
+        me.transform(inv @ o.matrix_world)
+        remap = []
+        for m in me.materials:
+            m = bpy.data.materials[m.name]
+            if m not in mats: mats.append(m)
+            remap.append(mats.index(m))
+        for p in me.polygons: p.material_index = remap[min(p.material_index, len(remap) - 1)]
+        bm.from_mesh(me); bpy.data.meshes.remove(me)
+    out = bpy.data.meshes.new(name); bm.to_mesh(out); bm.free()
+    for m in mats: out.materials.append(m)
+    out.use_fake_user = True
+    return out
+
+def portrait(name, x, y, z):
+    """a framed picture of the teacher on a wall facing -y; the empty f"{name}_mo" holds a drawn-on moustache (scale it)"""
+    c = col("Set")
+    B_ = lambda n, sz, dx, dz, dy, k, h, bev=0.02: block(f"{name}_{n}", sz, (x + dx, y - dy, z + dz), bev, mat(k, h, 0.6), coll=c)
+    B_("frame", (1.3, 0.08, 1.6), 0, 0, 0.04, "brass", "#f2c040", 0.03); B_("bg", (1.1, 0.02, 1.4), 0, 0, 0.09, "porBg", "#8fc4dc", 0)
+    B_("body", (0.86, 0.03, 0.36), 0, -0.5, 0.11, "porShirt", "#5a7ab5", 0.01); B_("hairb", (0.74, 0.02, 0.72), 0, 0.14, 0.105, "porHair", "#2a201a", 0.009)
+    B_("bun", (0.3, 0.02, 0.22), 0, 0.55, 0.105, "porHair", "#2a201a", 0.009); B_("face", (0.6, 0.04, 0.62), 0, 0.04, 0.12, "porSkin", "#e0a77f", 0.015)
+    B_("fringe", (0.62, 0.03, 0.14), 0, 0.34, 0.14, "porHair", "#2a201a", 0.01)
+    for sx in (-1, 1):
+        B_(f"eye{sx}", (0.07, 0.02, 0.12), sx * 0.14, 0.12, 0.145, "porInk", "#1d1a22", 0.009)
+    B_("mouth", (0.2, 0.02, 0.035), 0, -0.17, 0.145, "porInk", "#1d1a22", 0.009)
+    mo = empty(f"{name}_mo", (x, y - 0.165, z - 0.06), coll=c); ik = mat("moInk", "#17141c", 0.5)
+    for sx in (-1, 1):
+        for k, (dx, dz, w, a) in enumerate(((0.1, 0.0, 0.24, 0.25), (0.28, 0.0, 0.2, -0.35), (0.38, 0.09, 0.14, -1.2))):
+            block(f"{name}_mo{sx}{k}", (w, 0.03, 0.085 - 0.015 * k), (sx * dx, 0, dz), 0.012, ik, mo, c).rotation_euler[1] = sx * a
+    return mo
+
+def cookie_jar(name):
+    """a jar ~0.36 m tall, root at its base; lid = the empty f"{name}_lid"; the inside is a dark disc with three crumbs"""
+    c = col("Props")
+    root = empty(name, (0, -500, -60), coll=c)
+    block(f"{name}_body", (0.32, 0.32, 0.3), (0, 0, 0.15), 0.07, mat("jarCream", "#f7ead0", 0.3), root, c, segs=4)
+    block(f"{name}_band", (0.33, 0.33, 0.08), (0, 0, 0.13), 0.035, mat("jarBlue", "#3f6fb5", 0.35), root, c, segs=4)
+    block(f"{name}_ck", (0.14, 0.02, 0.14), (0, -0.167, 0.14), 0.05, mat("cookie", "#c98a45", 0.7), root, c, segs=4)
+    for k, (dx, dz) in enumerate(((-0.03, 0.02), (0.03, 0.03), (0.0, -0.03))):
+        block(f"{name}_chip{k}", (0.025, 0.02, 0.025), (dx, -0.175, 0.14 + dz), 0.005, mat("choc", "#4a2a1a", 0.5), root, c)
+    block(f"{name}_rim", (0.28, 0.28, 0.05), (0, 0, 0.305), 0.02, mat("jarCream", "#f7ead0", 0.3), root, c)
+    block(f"{name}_in", (0.23, 0.23, 0.01), (0, 0, 0.328), 0, mat("jarDark", "#2a1c18", 0.9), root, c)
+    for k, (dx, dy, s) in enumerate(((-0.05, 0.02, 0.022), (0.04, -0.04, 0.016), (0.06, 0.05, 0.013))):
+        block(f"{name}_cr{k}", (s, s, s * 0.7), (dx, dy, 0.337), 0.004, mat("cookie", "#c98a45", 0.7), root, c)
+    lid = empty(f"{name}_lid", (0, 0, 0.33), parent=root, coll=c)
+    block(f"{name}_lidT", (0.31, 0.31, 0.05), (0, 0, 0.025), 0.02, mat("jarBlue", "#3f6fb5", 0.35), lid, c)
+    block(f"{name}_lidK", (0.08, 0.08, 0.06), (0, 0, 0.075), 0.025, mat("jarCream", "#f7ead0", 0.3), lid, c)
+    return root
+
+def tripod_camera(name):
+    """a big old photo camera on a tripod, lens toward +y; root on the ground"""
+    c = col("Props")
+    root = empty(name, (0, -500, -60), coll=c); dk = mat("metalDark", "#2a2a2e", 0.3)
+    block(f"{name}_box", (0.5, 0.42, 0.42), (0, 0, 1.6), 0.04, mat("camWood", "#8a4a2a", 0.5), root, c)
+    block(f"{name}_lens", (0.26, 0.2, 0.26), (0, 0.28, 1.6), 0.08, dk, root, c)
+    block(f"{name}_back", (0.4, 0.04, 0.32), (0, -0.22, 1.6), 0.02, dk, root, c)
+    block(f"{name}_flashP", (0.04, 0.04, 0.4), (0.3, 0.05, 1.95), 0.01, dk, root, c)
+    block(f"{name}_flash", (0.3, 0.1, 0.2), (0.3, 0.05, 2.2), 0.03, mat("lampGlow", "#ffe2a8", 0.3, emit=4.0), root, c)
+    for k in range(3):
+        a = k * 2 * math.pi / 3 + 0.5
+        l = block(f"{name}_leg{k}", (0.05, 0.05, 1.5), (0.26 * math.cos(a), 0.26 * math.sin(a), 0.7), 0.01, mat("wood", "#8a5a34", 0.6), root, c)
+        l.rotation_euler = (0.34 * math.sin(a), -0.34 * math.cos(a), 0)
+    return root
+
+def step_ladder(name, h=1.7):
+    """a ladder standing at the root, climbing face toward -y"""
+    c = col("Props")
+    root = empty(name, (0, -500, -60), coll=c); m = mat("ladder", "#e0a040", 0.5)
+    for sx in (-1, 1):
+        block(f"{name}_rail{sx}", (0.07, 0.1, h), (sx * 0.34, 0, h / 2), 0.015, m, root, c)
+        block(f"{name}_leg{sx}", (0.06, 0.06, h), (sx * 0.34, 0.28, h / 2), 0.015, m, root, c).rotation_euler[0] = 0.2
+    for k in range(5):
+        block(f"{name}_rung{k}", (0.66, 0.12, 0.05), (0, 0, h * (k + 0.5) / 5), 0.01, m, root, c)
+    block(f"{name}_top", (0.8, 0.5, 0.07), (0, 0.06, h), 0.02, m, root, c)
+    return root
