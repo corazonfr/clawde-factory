@@ -178,6 +178,25 @@ for kk, (t0, d) in enumerate(getattr(C, "SLAM", [])):
 for kk, t0 in enumerate(getattr(C, "CLICK", [])):
     ev("latch click", t0, latch(860 + kk), -10)
 
+# optional pops and glass (not-me-copies): POP [(t, rel_db)] - a round cork-like pop; GLASS [(t, rel_db)] - a window breaking
+def cork_pop(seed):
+    r = rng(seed); n = ns(0.16); tt = np.arange(n) / SR; f0 = r.uniform(330, 460)
+    f = f0 * (1 + 1.6 * np.minimum(1, tt / 0.035))
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(1, tt / 0.002) * np.exp(-tt / 0.03)
+    return x + 0.35 * lp(r.standard_normal(n), 2500, 1) * np.exp(-tt / 0.006)
+def glass_break(seed):
+    r = rng(seed); n = ns(1.1); x = np.zeros((2, n)); tt = np.arange(n) / SR
+    x += hp(r.standard_normal(n), 2200, 2) * np.exp(-tt / 0.03) * 0.8
+    for kk in range(46):  # shards: short inharmonic rings, most of them early
+        i0 = ns(0.7 * r.uniform(0, 1) ** 2); u = tt[: n - i0]; f = r.uniform(2300, 7200); d = r.uniform(0.015, 0.07); a = r.uniform(0.08, 0.3); pn = r.uniform(0.2, 0.8)
+        y = a * (np.sin(2 * np.pi * f * u) + 0.5 * np.sin(2 * np.pi * f * 1.53 * u)) * np.exp(-u / d)
+        x[0, i0:] += y * pn; x[1, i0:] += y * (1 - pn)
+    return x
+for kk, (t0, d) in enumerate(getattr(C, "POP", [])):
+    ev("pop", t0, cork_pop(880 + kk), d, 0.25 * (-1) ** kk)
+for kk, (t0, d) in enumerate(getattr(C, "GLASS", [])):
+    ev("glass", t0, glass_break(940 + kk), d)
+
 # ---------------- mix ----------------
 def env_db(spans, depth, pre=0.06, post=0.1):
     tt = np.arange(0, DUR, 0.01); g = np.zeros_like(tt)
