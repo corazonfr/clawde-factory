@@ -885,3 +885,35 @@ def step_ladder(name, h=1.7):
         block(f"{name}_rung{k}", (0.66, 0.12, 0.05), (0, 0, h * (k + 0.5) / 5), 0.01, m, root, c)
     block(f"{name}_top", (0.8, 0.5, 0.07), (0, 0.06, h), 0.02, m, root, c)
     return root
+
+# ---------------- five-more-minutes: a nine-scoop cone, a party hat, duck wings ----------------
+def tall_cone(name, n=9):
+    """an ice cream cone with n stacked scoops; local +z is up. Scoop k is f"{name}_sc{k}" (scale it to pop it in)."""
+    c = col("Props")
+    root = empty(name, (0, -500, -60), coll=c)
+    block(f"{name}_wafer", (0.11, 0.11, 0.2), (0, 0, 0.06), 0.025, mat("wafer", "#d9a35a", 0.6), root, c)
+    for k in range(n):
+        h = ["#f48fb1", "#f7e38a", "#8a5a34", "#7fd6b4", "#f4f1ea", "#9a6ad5", "#f39a2c", "#e2453c", "#4ab0e8"][k % 9]
+        block(f"{name}_sc{k}", (0.2, 0.2, 0.15), (0, 0, 0.22 + 0.115 * k), 0.07, mat(f"icecream{k % 9}", h, 0.4), root, c, segs=4)
+    return root
+
+def party_hat(name, neck):
+    """a striped cone hat that sits on a character's hair; parent: the neck empty"""
+    import bmesh
+    c = col("Props")
+    root = empty(name, (0, 0, 0.56), parent=neck, coll=c)
+    for k, (r1, r2, z, h) in enumerate(((0.17, 0.115, 0.06, "#f2cf4a"), (0.115, 0.06, 0.18, "#e2453c"), (0.06, 0.005, 0.3, "#f2cf4a"))):
+        me = bpy.data.meshes.new(f"{name}_m{k}"); bm = bmesh.new()
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=24, radius1=r1, radius2=r2, depth=0.12)
+        bm.to_mesh(me); bm.free()
+        o = bpy.data.objects.new(f"{name}_c{k}", me); c.objects.link(o); o.parent = root; o.location = (0, 0, z)
+        o.data.materials.append(mat(f"hat_{h}", h, 0.5))
+    block(f"{name}_pom", (0.1, 0.1, 0.1), (0, 0, 0.38), 0.045, mat("trim_#ffffff", "#ffffff", 0.5), root, c, segs=4)
+    return root
+
+def duck_wings(name):
+    """two flapping wings for duck(name): empties f"{name}_wing-1" / f"{name}_wing1", rotate y to flap"""
+    c = col("Props")
+    for sx in (-1, 1):
+        w = empty(f"{name}_wing{sx}", (sx * 0.11, 0.03, 0.27), parent=bpy.data.objects[name], coll=c)
+        block(f"{name}_wingB{sx}", (0.36, 0.24, 0.05), (sx * 0.18, 0.0, 0), 0.02, mat("duckWhite", "#f7f6f0", 0.7), w, c)

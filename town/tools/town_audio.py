@@ -197,6 +197,24 @@ for kk, (t0, d) in enumerate(getattr(C, "POP", [])):
 for kk, (t0, d) in enumerate(getattr(C, "GLASS", [])):
     ev("glass", t0, glass_break(940 + kk), d)
 
+# optional time stops (five-more-minutes): FREEZE [(t, rel_db)] - a glassy run down that locks with a tick; THAW [(t, rel_db)] - the run back up
+def time_stop(seed, up=False):
+    r = rng(seed); n = ns(0.9); tt = np.arange(n) / SR; x = np.zeros((2, n))
+    notes = [96, 93, 91, 88, 86, 84, 81, 79]
+    for kk, m in enumerate(notes[::-1] if up else notes):
+        i0 = ns(0.035 * kk); u = tt[: n - i0]; f = F(m)
+        y = (np.sin(2 * np.pi * f * u) + 0.4 * np.sin(2 * np.pi * f * 2.76 * u)) * np.exp(-u / 0.12); p = 0.2 + 0.6 * kk / 7
+        x[0, i0:] += y * p; x[1, i0:] += y * (1 - p)
+    ice = hp(r.standard_normal(n), 5000, 2) * np.exp(-np.abs(tt - 0.28) / 0.07) * 0.25
+    x += ice
+    if not up:
+        i0 = ns(0.3); u = tt[: n - i0]; x[:, i0:] += 1.6 * np.sin(2 * np.pi * 180 * u) * np.exp(-u / 0.035)
+    return x
+for kk, (t0, d) in enumerate(getattr(C, "FREEZE", [])):
+    ev("time stop", t0 - 0.12, time_stop(1000 + kk), d)
+for kk, (t0, d) in enumerate(getattr(C, "THAW", [])):
+    ev("time start", t0 - 0.3, time_stop(1050 + kk, True), d)
+
 # ---------------- mix ----------------
 def env_db(spans, depth, pre=0.06, post=0.1):
     tt = np.arange(0, DUR, 0.01); g = np.zeros_like(tt)
