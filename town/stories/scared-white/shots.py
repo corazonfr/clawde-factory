@@ -156,16 +156,27 @@ def build():
     party_room(300)
     B.world_sky(); B.sun(az=200, el=50, strength=3.2); B.render_setup(1080, 1920, 8)
     CH.update(RC.load(CAST_DIR))
-    CH["Hero"]["face"].hide_render = True; CH["Hero"]["face"].hide_viewport = True   # the avatar has its own face in the head texture
+    hero_noface()
     CH["dog"] = S.dog("Dog")
     CH["cat"] = S.cat("ZooCat", 11.2, 18.6, rot=math.radians(200), s=1.0)
     CH["spider"] = spider("Spider")
     return {"objects": len(bpy.data.objects), "cast": [k for k in CH]}
 
+
+def hero_noface():
+    """the avatar's own face is baked into its head texture; swap in a copy with it painted out so our expressions show alone"""
+    img = bpy.data.images.load(os.path.join(CAST_DIR, "Handle21_diff_noface.png"), check_existing=True)
+    for m in bpy.data.objects["Hero_head"].data.materials:
+        for n in m.node_tree.nodes:
+            if n.type == "TEX_IMAGE":
+                n.image = img
+    f = CH["Hero"]["face"]; f.hide_render = False; f.hide_viewport = False
+
+
 def reconnect():
     for n in ("Hero", "Sis", "Mom", "Dad", "Grandpa", "Grandma", "Buddy", "Bully", "Teacher", "Mayor", "Cop", "Chef", "Kara", "Milo"):
         CH[n] = RC.handles(n)
-    CH["Hero"]["face"].hide_render = True; CH["Hero"]["face"].hide_viewport = True
+    hero_noface()
     CH["dog"] = bpy.data.objects["Dog"]; CH["spider"] = bpy.data.objects["Spider"]
 
 KIDS = ("Hero", "Sis", "Buddy", "Bully", "Kara", "Milo")
