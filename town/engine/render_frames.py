@@ -1,5 +1,5 @@
 # Render a frame range of a story inside the open Blender. Called through town/tools/bl.py with a small header that
-# sets STORY (path of the story's shots.py), FA, FB (frame range, inclusive) and OUT (frames dir). Skips frames already on
+# sets STORY (path of the story's shots.py), FA, FB (frame range, inclusive), OUT (frames dir) and optionally PCT (resolution %). Skips frames already on
 # disk, so it is restartable. Builds the scene first if the story's characters are missing.
 import sys, os, time, importlib.util, bpy
 spec = importlib.util.spec_from_file_location("story", STORY)
@@ -25,6 +25,7 @@ else:
     story.CH["brush"] = bpy.data.objects["Brush"]
 os.makedirs(OUT, exist_ok=True)
 sc = bpy.context.scene
+sc.render.resolution_percentage = globals().get("PCT", 100)  # 67 -> 720x1280 drafts/finals, upscaled in assemble.sh
 done, t0 = 0, time.time()
 for f in range(FA, FB + 1):
     p = os.path.join(OUT, "f_%04d.jpg" % f)
