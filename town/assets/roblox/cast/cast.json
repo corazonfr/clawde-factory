@@ -1,0 +1,21 @@
+{
+ "obj": "Town cast.obj",
+ "x0": 0,
+ "note": "Studio lineup: characters 10 studs apart along +X in this order, facing -Z, face decals removed. Built from HumanoidDescriptions (Hero = the user's own avatar). Roles are suggestions; rename freely in scripts.",
+ "cast": [
+  {"name": "Hero", "skin": "#d3a783", "kid": true, "role": "our narrator, the user's own avatar"},
+  {"name": "Sis", "skin": "#ffd6ba", "kid": true, "role": "little sister, blonde pigtails, pink dress"},
+  {"name": "Mom", "skin": "#f3c9a3", "kid": false, "role": "mom, long brown hair, green sweater, jeans"},
+  {"name": "Dad", "skin": "#f3c9a3", "kid": false, "role": "dad, brown hair, blue plaid shirt, khakis"},
+  {"name": "Grandpa", "skin": "#eabea0", "kid": false, "role": "grandpa, grey balding hair, glasses, moustache, tan sweater"},
+  {"name": "Grandma", "skin": "#eabea0", "kid": false, "role": "grandma, platinum bun, round glasses, plaid dress"},
+  {"name": "Buddy", "skin": "#8a5a3c", "kid": true, "role": "best friend, blonde spiky hair, striped shirt, denim jacket"},
+  {"name": "Bully", "skin": "#e0a77f", "kid": true, "role": "school bully, black messy hair, black cap, red hoodie"},
+  {"name": "Teacher", "skin": "#b9805a", "kid": false, "role": "teacher, bun, nerd glasses, striped sweater, skirt"},
+  {"name": "Mayor", "skin": "#f3c9a3", "kid": false, "role": "mayor, white balding hair, moustache, grey suit"},
+  {"name": "Cop", "skin": "#8a5a3c", "kid": false, "role": "police officer"},
+  {"name": "Chef", "skin": "#e0a77f", "kid": false, "role": "shop owner / cook, walrus moustache, chef jacket"},
+  {"name": "Kara", "skin": "#b9805a", "kid": true, "role": "classmate, black ponytail, teal shirt"},
+  {"name": "Milo", "skin": "#e0a77f", "kid": true, "role": "classmate, orange beanie, pizza shirt"}
+ ]
+}
