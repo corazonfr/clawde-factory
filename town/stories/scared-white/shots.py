@@ -156,6 +156,7 @@ def build():
     party_room(300)
     B.world_sky(); B.sun(az=200, el=50, strength=3.2); B.render_setup(1080, 1920, 8)
     CH.update(RC.load(CAST_DIR))
+    CH["Hero"]["face"].hide_render = True; CH["Hero"]["face"].hide_viewport = True   # the avatar has its own face in the head texture
     CH["dog"] = S.dog("Dog")
     CH["cat"] = S.cat("ZooCat", 11.2, 18.6, rot=math.radians(200), s=1.0)
     CH["spider"] = spider("Spider")
@@ -164,6 +165,7 @@ def build():
 def reconnect():
     for n in ("Hero", "Sis", "Mom", "Dad", "Grandpa", "Grandma", "Buddy", "Bully", "Teacher", "Mayor", "Cop", "Chef", "Kara", "Milo"):
         CH[n] = RC.handles(n)
+    CH["Hero"]["face"].hide_render = True; CH["Hero"]["face"].hide_viewport = True
     CH["dog"] = bpy.data.objects["Dog"]; CH["spider"] = bpy.data.objects["Spider"]
 
 KIDS = ("Hero", "Sis", "Buddy", "Bully", "Kara", "Milo")
