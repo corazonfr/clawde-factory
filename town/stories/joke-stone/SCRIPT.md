@@ -2,8 +2,8 @@
 
 Format: "In This Town" short (original fiction, target 85-95 s at 1.35x pitched, vertical 1080x1920 from 720x1280 renders, 24 fps, one-word captions, a cut every 1.5-3 s).
 Hero: Leo from town/engine/blocky.py (red hoodie, brown fringe, blue jeans), told in FIRST PERSON (no HERO_READY.md yet).
-Status: daily morning short, 2026-12-16 (scheduled run). SCRIPT ONLY: render on hold because C: has 0.16 GB free (needs 1 GB).
-Voice was NOT generated yet, so no ElevenLabs credits were spent.
+Status: written for 2026-12-16 (render was on hold, C: full); produced and posted as the 2026-12-17 morning short.
+Voice: ElevenLabs Adam, one take (906 credits), tightened 0.35 s, 1.35x with pitch: 89.05 s. Render 24 fps, 720x1280 upscaled.
 Earlier rules: lies shrink, complaints rain, no thank-you hair, interrupt colour, bored animals, stuff walks, whistle snow,
 shadow walks, hum plants, brag head, door gravity, five-more-minutes freeze, not-me copies, scared white hair, drawings alive,
 sneeze teleport. Turning to stone over unlaughed jokes is not on the big channels' list.
@@ -62,8 +62,8 @@ We just carry feathers.
 | 6. Loophole | 66-80 | backyard party | Leo realises; jumps on lap; tickles under chin; snort, giggle, laugh; CRACK, stone shell falls off |
 | 7. Full circle | 80-90 | park, street | crowd laughs; statues crack and laugh; everyone carries feathers |
 
-## To finish (next run, once C: has 1 GB+ free)
-1. Voice: ElevenLabs Adam (pNInz6obpgDQGcFmaJgB), eleven_multilingual_v2, one take; tighten 0.35, 1.35x with pitch.
-2. shots.py from sneeze-teleport (newest first-person template): grey "stone" material swapped per part over time; add a
-   circus tent, backyard party (banner, table, cake) and park statues to town/engine/sets.py.
-3. Render to C:/town-work/joke-stone, audio_cues.py, captions, assemble, QA, post.
+## Production notes (2026-12-17)
+- Stone: each body part swaps to a grey "stone" material by level (1 shoes, 2 legs, 3 body, 4 arms, 5 head + grey face).
+- Grandpa sinks back into his party chair after "his knees", so Leo can jump on his lap. Leo sits on his right knee,
+  angled in, so Grandpa's face stays visible in the tickle shots.
+- No on-screen countdown numbers; the narration and captions carry the count.
