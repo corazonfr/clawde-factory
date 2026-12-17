@@ -1,0 +1,1622 @@
+[
+{
+"word": "In",
+"start": 0.0,
+"end": 0.12
+},
+{
+"word": "this",
+"start": 0.12,
+"end": 0.26
+},
+{
+"word": "town,",
+"start": 0.26,
+"end": 0.52
+},
+{
+"word": "every",
+"start": 0.66,
+"end": 0.8
+},
+{
+"word": "time",
+"start": 0.8,
+"end": 1.0
+},
+{
+"word": "you",
+"start": 1.0,
+"end": 1.18
+},
+{
+"word": "frown,",
+"start": 1.18,
+"end": 1.44
+},
+{
+"word": "the",
+"start": 1.6,
+"end": 1.66
+},
+{
+"word": "color",
+"start": 1.66,
+"end": 1.84
+},
+{
+"word": "drains",
+"start": 1.84,
+"end": 2.1
+},
+{
+"word": "away.",
+"start": 2.1,
+"end": 2.44
+},
+{
+"word": "You",
+"start": 2.76,
+"end": 2.8
+},
+{
+"word": "see",
+"start": 2.8,
+"end": 2.96
+},
+{
+"word": "you",
+"start": 2.96,
+"end": 3.14
+},
+{
+"word": "frown,",
+"start": 3.14,
+"end": 3.42
+},
+{
+"word": "and",
+"start": 3.72,
+"end": 3.9
+},
+{
+"word": "everything",
+"start": 3.9,
+"end": 4.16
+},
+{
+"word": "around",
+"start": 4.16,
+"end": 4.48
+},
+{
+"word": "you",
+"start": 4.48,
+"end": 4.74
+},
+{
+"word": "goes",
+"start": 4.74,
+"end": 4.98
+},
+{
+"word": "gray.",
+"start": 4.98,
+"end": 5.28
+},
+{
+"word": "The",
+"start": 5.42,
+"end": 5.48
+},
+{
+"word": "grass,",
+"start": 5.48,
+"end": 5.78
+},
+{
+"word": "the",
+"start": 6.16,
+"end": 6.22
+},
+{
+"word": "houses,",
+"start": 6.22,
+"end": 6.6
+},
+{
+"word": "the",
+"start": 6.92,
+"end": 7.0
+},
+{
+"word": "sky,",
+"start": 7.0,
+"end": 7.3
+},
+{
+"word": "and",
+"start": 7.54,
+"end": 7.62
+},
+{
+"word": "if",
+"start": 7.62,
+"end": 7.74
+},
+{
+"word": "you're",
+"start": 7.74,
+"end": 7.92
+},
+{
+"word": "still",
+"start": 7.92,
+"end": 8.08
+},
+{
+"word": "gray",
+"start": 8.08,
+"end": 8.38
+},
+{
+"word": "when",
+"start": 8.38,
+"end": 8.56
+},
+{
+"word": "the",
+"start": 8.56,
+"end": 8.7
+},
+{
+"word": "sun",
+"start": 8.7,
+"end": 8.84
+},
+{
+"word": "goes",
+"start": 8.84,
+"end": 9.1
+},
+{
+"word": "down,",
+"start": 9.1,
+"end": 9.42
+},
+{
+"word": "you",
+"start": 9.74,
+"end": 9.86
+},
+{
+"word": "stay",
+"start": 9.86,
+"end": 10.18
+},
+{
+"word": "gray,",
+"start": 10.18,
+"end": 10.6
+},
+{
+"word": "forever.",
+"start": 10.96,
+"end": 11.26
+},
+{
+"word": "So",
+"start": 11.54,
+"end": 11.6
+},
+{
+"word": "nobody",
+"start": 11.6,
+"end": 11.8
+},
+{
+"word": "here",
+"start": 11.8,
+"end": 12.12
+},
+{
+"word": "frowns,",
+"start": 12.12,
+"end": 12.72
+},
+{
+"word": "ever.",
+"start": 12.74,
+"end": 12.96
+},
+{
+"word": "The",
+"start": 13.26,
+"end": 13.38
+},
+{
+"word": "dentist",
+"start": 13.38,
+"end": 13.58
+},
+{
+"word": "tells",
+"start": 13.58,
+"end": 13.94
+},
+{
+"word": "jokes",
+"start": 13.94,
+"end": 14.28
+},
+{
+"word": "the",
+"start": 14.28,
+"end": 14.42
+},
+{
+"word": "whole",
+"start": 14.42,
+"end": 14.58
+},
+{
+"word": "time,",
+"start": 14.58,
+"end": 14.9
+},
+{
+"word": "even",
+"start": 15.08,
+"end": 15.24
+},
+{
+"word": "during",
+"start": 15.24,
+"end": 15.46
+},
+{
+"word": "the",
+"start": 15.46,
+"end": 15.6
+},
+{
+"word": "drilling.",
+"start": 15.6,
+"end": 15.86
+},
+{
+"word": "Report",
+"start": 16.4,
+"end": 16.4
+},
+{
+"word": "cards",
+"start": 16.4,
+"end": 16.7
+},
+{
+"word": "only",
+"start": 16.7,
+"end": 16.9
+},
+{
+"word": "have",
+"start": 16.9,
+"end": 17.08
+},
+{
+"word": "smiley",
+"start": 17.08,
+"end": 17.52
+},
+{
+"word": "faces,",
+"start": 17.52,
+"end": 17.8
+},
+{
+"word": "even",
+"start": 17.94,
+"end": 18.1
+},
+{
+"word": "the",
+"start": 18.1,
+"end": 18.26
+},
+{
+"word": "Fs.",
+"start": 18.26,
+"end": 18.68
+},
+{
+"word": "And",
+"start": 18.86,
+"end": 19.0
+},
+{
+"word": "Mr.",
+"start": 19.0,
+"end": 19.22
+},
+{
+"word": "Pickett,",
+"start": 19.38,
+"end": 19.56
+},
+{
+"word": "he",
+"start": 19.82,
+"end": 19.92
+},
+{
+"word": "frowned",
+"start": 19.92,
+"end": 20.14
+},
+{
+"word": "at",
+"start": 20.14,
+"end": 20.3
+},
+{
+"word": "a",
+"start": 20.3,
+"end": 20.4
+},
+{
+"word": "parking",
+"start": 20.4,
+"end": 20.62
+},
+{
+"word": "ticket",
+"start": 20.62,
+"end": 20.9
+},
+{
+"word": "once.",
+"start": 20.9,
+"end": 21.2
+},
+{
+"word": "Now",
+"start": 21.48,
+"end": 21.58
+},
+{
+"word": "he's",
+"start": 21.58,
+"end": 21.8
+},
+{
+"word": "gray,",
+"start": 21.8,
+"end": 22.04
+},
+{
+"word": "his",
+"start": 22.22,
+"end": 22.36
+},
+{
+"word": "car",
+"start": 22.36,
+"end": 22.58
+},
+{
+"word": "is",
+"start": 22.58,
+"end": 22.76
+},
+{
+"word": "gray,",
+"start": 22.76,
+"end": 23.04
+},
+{
+"word": "and",
+"start": 23.12,
+"end": 23.26
+},
+{
+"word": "so",
+"start": 23.26,
+"end": 23.38
+},
+{
+"word": "is",
+"start": 23.38,
+"end": 23.54
+},
+{
+"word": "his",
+"start": 23.54,
+"end": 23.66
+},
+{
+"word": "cat.",
+"start": 23.66,
+"end": 23.92
+},
+{
+"word": "But",
+"start": 24.24,
+"end": 24.34
+},
+{
+"word": "my",
+"start": 24.34,
+"end": 24.48
+},
+{
+"word": "little",
+"start": 24.48,
+"end": 24.66
+},
+{
+"word": "sister",
+"start": 24.66,
+"end": 24.94
+},
+{
+"word": "Mia,",
+"start": 24.94,
+"end": 25.14
+},
+{
+"word": "Mia",
+"start": 25.58,
+"end": 25.74
+},
+{
+"word": "is",
+"start": 25.74,
+"end": 26.0
+},
+{
+"word": "the",
+"start": 26.0,
+"end": 26.14
+},
+{
+"word": "grumpiest",
+"start": 26.14,
+"end": 26.54
+},
+{
+"word": "kid",
+"start": 26.54,
+"end": 26.74
+},
+{
+"word": "in",
+"start": 26.74,
+"end": 26.92
+},
+{
+"word": "town.",
+"start": 26.92,
+"end": 27.16
+},
+{
+"word": "When",
+"start": 27.5,
+"end": 27.6
+},
+{
+"word": "she",
+"start": 27.6,
+"end": 27.74
+},
+{
+"word": "was",
+"start": 27.74,
+"end": 27.88
+},
+{
+"word": "a",
+"start": 27.88,
+"end": 28.0
+},
+{
+"word": "baby,",
+"start": 28.0,
+"end": 28.18
+},
+{
+"word": "I",
+"start": 28.18,
+"end": 28.38
+},
+{
+"word": "used",
+"start": 28.38,
+"end": 28.58
+},
+{
+"word": "to",
+"start": 28.58,
+"end": 28.72
+},
+{
+"word": "pull",
+"start": 28.72,
+"end": 28.9
+},
+{
+"word": "funny",
+"start": 28.9,
+"end": 29.14
+},
+{
+"word": "faces",
+"start": 29.14,
+"end": 29.44
+},
+{
+"word": "for",
+"start": 29.44,
+"end": 29.72
+},
+{
+"word": "hours",
+"start": 29.72,
+"end": 30.06
+},
+{
+"word": "just",
+"start": 30.06,
+"end": 30.54
+},
+{
+"word": "to",
+"start": 30.54,
+"end": 30.7
+},
+{
+"word": "keep",
+"start": 30.7,
+"end": 30.84
+},
+{
+"word": "her",
+"start": 30.84,
+"end": 31.0
+},
+{
+"word": "pink.",
+"start": 31.0,
+"end": 31.26
+},
+{
+"word": "Then,",
+"start": 31.78,
+"end": 31.78
+},
+{
+"word": "on",
+"start": 32.0,
+"end": 32.2
+},
+{
+"word": "her",
+"start": 32.2,
+"end": 32.36
+},
+{
+"word": "sixth",
+"start": 32.36,
+"end": 32.56
+},
+{
+"word": "birthday,",
+"start": 32.56,
+"end": 33.06
+},
+{
+"word": "it",
+"start": 33.34,
+"end": 33.48
+},
+{
+"word": "rained.",
+"start": 33.48,
+"end": 33.96
+},
+{
+"word": "The",
+"start": 34.16,
+"end": 34.24
+},
+{
+"word": "party",
+"start": 34.24,
+"end": 34.46
+},
+{
+"word": "got",
+"start": 34.46,
+"end": 34.66
+},
+{
+"word": "canceled,",
+"start": 34.66,
+"end": 35.06
+},
+{
+"word": "Mia's",
+"start": 35.42,
+"end": 35.64
+},
+{
+"word": "bottom",
+"start": 35.64,
+"end": 35.86
+},
+{
+"word": "lip",
+"start": 35.86,
+"end": 36.1
+},
+{
+"word": "went",
+"start": 36.1,
+"end": 36.24
+},
+{
+"word": "out,",
+"start": 36.24,
+"end": 36.46
+},
+{
+"word": "her",
+"start": 36.54,
+"end": 36.64
+},
+{
+"word": "eyebrows",
+"start": 36.64,
+"end": 36.9
+},
+{
+"word": "went",
+"start": 36.9,
+"end": 37.18
+},
+{
+"word": "down.",
+"start": 37.18,
+"end": 37.48
+},
+{
+"word": "Uh",
+"start": 37.82,
+"end": 37.88
+},
+{
+"word": "oh,",
+"start": 37.88,
+"end": 38.1
+},
+{
+"word": "swoosh,",
+"start": 38.42,
+"end": 38.88
+},
+{
+"word": "the",
+"start": 39.16,
+"end": 39.26
+},
+{
+"word": "cake",
+"start": 39.26,
+"end": 39.42
+},
+{
+"word": "went",
+"start": 39.42,
+"end": 39.64
+},
+{
+"word": "gray.",
+"start": 39.64,
+"end": 40.0
+},
+{
+"word": "Swoosh,",
+"start": 40.28,
+"end": 40.58
+},
+{
+"word": "the",
+"start": 40.7,
+"end": 40.78
+},
+{
+"word": "balloons,",
+"start": 40.78,
+"end": 41.08
+},
+{
+"word": "pop,",
+"start": 41.34,
+"end": 41.44
+},
+{
+"word": "pop,",
+"start": 41.6,
+"end": 41.7
+},
+{
+"word": "pop,",
+"start": 41.82,
+"end": 41.98
+},
+{
+"word": "gray.",
+"start": 42.28,
+"end": 42.54
+},
+{
+"word": "The",
+"start": 42.74,
+"end": 42.84
+},
+{
+"word": "whole",
+"start": 42.84,
+"end": 43.02
+},
+{
+"word": "backyard",
+"start": 43.02,
+"end": 43.36
+},
+{
+"word": "went",
+"start": 43.36,
+"end": 43.58
+},
+{
+"word": "gray,",
+"start": 43.58,
+"end": 43.86
+},
+{
+"word": "then",
+"start": 43.96,
+"end": 44.08
+},
+{
+"word": "Mia's",
+"start": 44.08,
+"end": 44.4
+},
+{
+"word": "shoes,",
+"start": 44.4,
+"end": 44.64
+},
+{
+"word": "then",
+"start": 44.96,
+"end": 45.08
+},
+{
+"word": "her",
+"start": 45.08,
+"end": 45.22
+},
+{
+"word": "dress,",
+"start": 45.22,
+"end": 45.52
+},
+{
+"word": "and",
+"start": 45.7,
+"end": 45.82
+},
+{
+"word": "the",
+"start": 45.82,
+"end": 45.94
+},
+{
+"word": "sun",
+"start": 45.94,
+"end": 46.14
+},
+{
+"word": "was",
+"start": 46.14,
+"end": 46.32
+},
+{
+"word": "already",
+"start": 46.32,
+"end": 46.6
+},
+{
+"word": "going",
+"start": 46.6,
+"end": 46.84
+},
+{
+"word": "down.",
+"start": 46.84,
+"end": 47.22
+},
+{
+"word": "I",
+"start": 47.5,
+"end": 47.6
+},
+{
+"word": "pulled",
+"start": 47.6,
+"end": 47.76
+},
+{
+"word": "my",
+"start": 47.76,
+"end": 47.92
+},
+{
+"word": "funniest",
+"start": 47.92,
+"end": 48.2
+},
+{
+"word": "face,",
+"start": 48.2,
+"end": 48.5
+},
+{
+"word": "nothing.",
+"start": 48.8,
+"end": 48.96
+},
+{
+"word": "I",
+"start": 49.14,
+"end": 49.2
+},
+{
+"word": "told",
+"start": 49.2,
+"end": 49.36
+},
+{
+"word": "her",
+"start": 49.36,
+"end": 49.5
+},
+{
+"word": "my",
+"start": 49.5,
+"end": 49.64
+},
+{
+"word": "best",
+"start": 49.64,
+"end": 49.8
+},
+{
+"word": "joke,",
+"start": 49.8,
+"end": 50.08
+},
+{
+"word": "nothing.",
+"start": 50.34,
+"end": 50.6
+},
+{
+"word": "Mom",
+"start": 50.78,
+"end": 50.9
+},
+{
+"word": "tried,",
+"start": 50.9,
+"end": 51.18
+},
+{
+"word": "dad",
+"start": 51.42,
+"end": 51.58
+},
+{
+"word": "tried,",
+"start": 51.58,
+"end": 51.96
+},
+{
+"word": "even",
+"start": 52.24,
+"end": 52.38
+},
+{
+"word": "the",
+"start": 52.38,
+"end": 52.54
+},
+{
+"word": "dog",
+"start": 52.54,
+"end": 52.78
+},
+{
+"word": "tried.",
+"start": 52.78,
+"end": 53.1
+},
+{
+"word": "Her",
+"start": 53.44,
+"end": 53.54
+},
+{
+"word": "arms",
+"start": 53.54,
+"end": 53.8
+},
+{
+"word": "went",
+"start": 53.8,
+"end": 53.98
+},
+{
+"word": "gray,",
+"start": 53.98,
+"end": 54.28
+},
+{
+"word": "her",
+"start": 54.48,
+"end": 54.6
+},
+{
+"word": "hair",
+"start": 54.6,
+"end": 54.76
+},
+{
+"word": "went",
+"start": 54.76,
+"end": 54.98
+},
+{
+"word": "gray.",
+"start": 54.98,
+"end": 55.28
+},
+{
+"word": "10",
+"start": 55.38,
+"end": 55.48
+},
+{
+"word": "minutes",
+"start": 55.48,
+"end": 55.68
+},
+{
+"word": "until",
+"start": 55.68,
+"end": 55.92
+},
+{
+"word": "sunset,",
+"start": 55.92,
+"end": 56.2
+},
+{
+"word": "Mia",
+"start": 56.84,
+"end": 57.06
+},
+{
+"word": "looked",
+"start": 57.06,
+"end": 57.26
+},
+{
+"word": "at",
+"start": 57.26,
+"end": 57.38
+},
+{
+"word": "me.",
+"start": 57.38,
+"end": 57.56
+},
+{
+"word": "I",
+"start": 57.56,
+"end": 58.0
+},
+{
+"word": "can't",
+"start": 58.0,
+"end": 58.24
+},
+{
+"word": "stop,",
+"start": 58.24,
+"end": 58.58
+},
+{
+"word": "she",
+"start": 58.74,
+"end": 58.94
+},
+{
+"word": "whispered,",
+"start": 58.94,
+"end": 59.2
+},
+{
+"word": "I'm",
+"start": 59.64,
+"end": 59.72
+},
+{
+"word": "too",
+"start": 59.72,
+"end": 59.82
+},
+{
+"word": "sad.",
+"start": 59.82,
+"end": 60.26
+},
+{
+"word": "Five",
+"start": 60.76,
+"end": 60.8
+},
+{
+"word": "minutes,",
+"start": 60.8,
+"end": 61.0
+},
+{
+"word": "then",
+"start": 61.48,
+"end": 61.58
+},
+{
+"word": "I",
+"start": 61.58,
+"end": 61.68
+},
+{
+"word": "read",
+"start": 61.68,
+"end": 61.78
+},
+{
+"word": "the",
+"start": 61.78,
+"end": 61.92
+},
+{
+"word": "town",
+"start": 61.92,
+"end": 62.1
+},
+{
+"word": "law",
+"start": 62.1,
+"end": 62.32
+},
+{
+"word": "sign",
+"start": 62.32,
+"end": 62.56
+},
+{
+"word": "one",
+"start": 62.56,
+"end": 62.76
+},
+{
+"word": "more",
+"start": 62.76,
+"end": 62.92
+},
+{
+"word": "time.",
+"start": 62.92,
+"end": 63.28
+},
+{
+"word": "A",
+"start": 63.82,
+"end": 63.82
+},
+{
+"word": "frown",
+"start": 63.82,
+"end": 64.16
+},
+{
+"word": "is",
+"start": 64.16,
+"end": 64.48
+},
+{
+"word": "a",
+"start": 64.48,
+"end": 64.6
+},
+{
+"word": "mouth",
+"start": 64.6,
+"end": 64.78
+},
+{
+"word": "that",
+"start": 64.78,
+"end": 65.0
+},
+{
+"word": "curves",
+"start": 65.0,
+"end": 65.3
+},
+{
+"word": "down,",
+"start": 65.3,
+"end": 65.6
+},
+{
+"word": "down.",
+"start": 66.12,
+"end": 66.3
+},
+{
+"word": "But",
+"start": 66.74,
+"end": 66.76
+},
+{
+"word": "what",
+"start": 66.76,
+"end": 66.92
+},
+{
+"word": "if",
+"start": 66.92,
+"end": 67.12
+},
+{
+"word": "down",
+"start": 67.12,
+"end": 67.36
+},
+{
+"word": "was",
+"start": 67.36,
+"end": 67.58
+},
+{
+"word": "up?",
+"start": 67.58,
+"end": 67.8
+},
+{
+"word": "I",
+"start": 68.08,
+"end": 68.2
+},
+{
+"word": "grabbed",
+"start": 68.2,
+"end": 68.5
+},
+{
+"word": "Mia,",
+"start": 68.5,
+"end": 68.76
+},
+{
+"word": "ran",
+"start": 69.1,
+"end": 69.12
+},
+{
+"word": "to",
+"start": 69.12,
+"end": 69.28
+},
+{
+"word": "the",
+"start": 69.28,
+"end": 69.4
+},
+{
+"word": "playground,",
+"start": 69.4,
+"end": 69.72
+},
+{
+"word": "and",
+"start": 70.04,
+"end": 70.14
+},
+{
+"word": "hung",
+"start": 70.14,
+"end": 70.28
+},
+{
+"word": "her",
+"start": 70.28,
+"end": 70.44
+},
+{
+"word": "from",
+"start": 70.44,
+"end": 70.6
+},
+{
+"word": "the",
+"start": 70.6,
+"end": 70.72
+},
+{
+"word": "monkey",
+"start": 70.72,
+"end": 70.92
+},
+{
+"word": "bars.",
+"start": 70.92,
+"end": 71.26
+},
+{
+"word": "By",
+"start": 71.48,
+"end": 71.68
+},
+{
+"word": "her",
+"start": 71.68,
+"end": 71.82
+},
+{
+"word": "knees,",
+"start": 71.82,
+"end": 72.16
+},
+{
+"word": "upside",
+"start": 72.48,
+"end": 72.76
+},
+{
+"word": "down,",
+"start": 72.76,
+"end": 73.22
+},
+{
+"word": "her",
+"start": 73.48,
+"end": 73.6
+},
+{
+"word": "frown",
+"start": 73.6,
+"end": 73.94
+},
+{
+"word": "was",
+"start": 73.94,
+"end": 74.26
+},
+{
+"word": "a",
+"start": 74.26,
+"end": 74.44
+},
+{
+"word": "smile.",
+"start": 74.44,
+"end": 74.72
+},
+{
+"word": "Swoosh,",
+"start": 75.18,
+"end": 75.38
+},
+{
+"word": "pink",
+"start": 75.62,
+"end": 75.76
+},
+{
+"word": "came",
+"start": 75.76,
+"end": 75.98
+},
+{
+"word": "back",
+"start": 75.98,
+"end": 76.18
+},
+{
+"word": "to",
+"start": 76.18,
+"end": 76.32
+},
+{
+"word": "her",
+"start": 76.32,
+"end": 76.46
+},
+{
+"word": "cheeks.",
+"start": 76.46,
+"end": 76.64
+},
+{
+"word": "Swoosh,",
+"start": 77.22,
+"end": 77.62
+},
+{
+"word": "her",
+"start": 77.78,
+"end": 77.94
+},
+{
+"word": "hair,",
+"start": 77.94,
+"end": 78.26
+},
+{
+"word": "her",
+"start": 78.42,
+"end": 78.52
+},
+{
+"word": "dress,",
+"start": 78.52,
+"end": 78.88
+},
+{
+"word": "the",
+"start": 79.06,
+"end": 79.14
+},
+{
+"word": "balloons,",
+"start": 79.14,
+"end": 79.5
+},
+{
+"word": "the",
+"start": 79.82,
+"end": 79.92
+},
+{
+"word": "sky.",
+"start": 79.92,
+"end": 80.24
+},
+{
+"word": "Mia",
+"start": 80.82,
+"end": 81.0
+},
+{
+"word": "started",
+"start": 81.0,
+"end": 81.3
+},
+{
+"word": "giggling,",
+"start": 81.3,
+"end": 81.72
+},
+{
+"word": "upside",
+"start": 81.92,
+"end": 82.18
+},
+{
+"word": "down,",
+"start": 82.18,
+"end": 82.62
+},
+{
+"word": "then",
+"start": 82.9,
+"end": 83.1
+},
+{
+"word": "for",
+"start": 83.1,
+"end": 83.46
+},
+{
+"word": "real.",
+"start": 83.46,
+"end": 83.7
+},
+{
+"word": "The",
+"start": 84.04,
+"end": 84.16
+},
+{
+"word": "sun",
+"start": 84.16,
+"end": 84.28
+},
+{
+"word": "went",
+"start": 84.28,
+"end": 84.46
+},
+{
+"word": "down,",
+"start": 84.46,
+"end": 84.76
+},
+{
+"word": "and",
+"start": 84.92,
+"end": 85.1
+},
+{
+"word": "she",
+"start": 85.1,
+"end": 85.2
+},
+{
+"word": "was",
+"start": 85.2,
+"end": 85.3
+},
+{
+"word": "the",
+"start": 85.3,
+"end": 85.44
+},
+{
+"word": "most",
+"start": 85.44,
+"end": 85.6
+},
+{
+"word": "colorful",
+"start": 85.6,
+"end": 85.86
+},
+{
+"word": "kid",
+"start": 85.86,
+"end": 86.16
+},
+{
+"word": "in",
+"start": 86.16,
+"end": 86.34
+},
+{
+"word": "town.",
+"start": 86.34,
+"end": 86.58
+},
+{
+"word": "Now",
+"start": 86.58,
+"end": 87.04
+},
+{
+"word": "whenever",
+"start": 87.04,
+"end": 87.32
+},
+{
+"word": "anybody",
+"start": 87.32,
+"end": 87.66
+},
+{
+"word": "in",
+"start": 87.66,
+"end": 87.88
+},
+{
+"word": "this",
+"start": 87.88,
+"end": 88.0
+},
+{
+"word": "town",
+"start": 88.0,
+"end": 88.18
+},
+{
+"word": "has",
+"start": 88.18,
+"end": 88.32
+},
+{
+"word": "a",
+"start": 88.32,
+"end": 88.42
+},
+{
+"word": "bad",
+"start": 88.42,
+"end": 88.58
+},
+{
+"word": "day,",
+"start": 88.58,
+"end": 88.86
+},
+{
+"word": "we",
+"start": 89.12,
+"end": 89.42
+},
+{
+"word": "just",
+"start": 89.42,
+"end": 89.6
+},
+{
+"word": "flip",
+"start": 89.6,
+"end": 89.8
+},
+{
+"word": "them",
+"start": 89.8,
+"end": 89.98
+},
+{
+"word": "over.",
+"start": 89.98,
+"end": 90.24
+},
+{
+"word": "Even",
+"start": 90.52,
+"end": 90.64
+},
+{
+"word": "Mr.",
+"start": 90.64,
+"end": 90.9
+},
+{
+"word": "Pickett,",
+"start": 91.08,
+"end": 91.22
+},
+{
+"word": "he's",
+"start": 91.32,
+"end": 91.44
+},
+{
+"word": "purple",
+"start": 91.44,
+"end": 91.56
+},
+{
+"word": "now.",
+"start": 91.56,
+"end": 91.88
+}
+]
