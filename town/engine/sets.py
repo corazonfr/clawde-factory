@@ -917,3 +917,33 @@ def duck_wings(name):
     for sx in (-1, 1):
         w = empty(f"{name}_wing{sx}", (sx * 0.11, 0.03, 0.27), parent=bpy.data.objects[name], coll=c)
         block(f"{name}_wingB{sx}", (0.36, 0.24, 0.05), (sx * 0.18, 0.0, 0), 0.02, mat("duckWhite", "#f7f6f0", 0.7), w, c)
+
+def monkey_bars(name, x, y, length=4.0, h=2.3, colour="#e2453c"):
+    """playground monkey bars along x, centred on (x, y); rungs across y at height h (hang a character from a rung)"""
+    c = col("Set")
+    m, rg = mat(f"mbar_{colour}", colour, 0.35), mat("mbarRung", "#f2cf4a", 0.35)
+    for sy in (-1, 1):
+        block(f"{name}_rail{sy}", (length + 0.2, 0.08, 0.08), (x, y + sy * 0.32, h + 0.05), 0.02, m, coll=c)
+        for sx in (-1, 1):
+            block(f"{name}_post{sx}{sy}", (0.1, 0.1, h + 0.1), (x + sx * length / 2, y + sy * 0.32, (h + 0.1) / 2), 0.02, m, coll=c)
+    n = int(length / 0.4)
+    for k in range(n + 1):
+        block(f"{name}_rung{k}", (0.05, 0.64, 0.05), (x - length / 2 + k * length / n, y, h + 0.05), 0.02, rg, coll=c)
+    block(f"{name}_mulch", (length + 2.0, 3.0, 0.03), (x, y, 0.015), 0.01, mat("mulch", "#b0844f", 0.95), coll=c)
+    return c
+
+def dentist_room(x0):
+    """a dentist's surgery: reclining chair at (x0, 1.0), lamp arm, a SMILE poster; floor centre (x0, 0, 0)"""
+    c = room("dent", x0, 7, 6, 3.2, wall="#cfe9ef", floor="#e4e4e0")
+    ch = mat("dentChair", "#3f9fd5", 0.35)
+    block("dent_seat", (0.75, 0.9, 0.16), (x0, 0.9, 0.5), 0.06, ch, coll=c)
+    back = block("dent_back", (0.75, 0.16, 1.0), (x0, 1.45, 0.95), 0.06, ch, coll=c); back.rotation_euler[0] = math.radians(-35)
+    block("dent_foot", (0.6, 0.7, 0.12), (x0, 0.2, 0.36), 0.05, ch, coll=c)
+    block("dent_base", (0.3, 0.3, 0.44), (x0, 0.9, 0.22), 0.03, mat("metalGrey", "#8d949c", 0.25), coll=c)
+    block("dent_armPole", (0.08, 0.08, 2.0), (x0 + 0.9, 1.6, 1.0), 0.02, mat("metalGrey", "#8d949c", 0.25), coll=c)
+    block("dent_armTop", (0.9, 0.08, 0.08), (x0 + 0.5, 1.6, 2.0), 0.02, mat("metalGrey", "#8d949c", 0.25), coll=c)
+    block("dent_lamp", (0.4, 0.25, 0.14), (x0 + 0.1, 1.5, 1.92), 0.05, mat("dentLamp", "#fff6d8", 0.3, emit=2.0), coll=c)
+    block("dent_tray", (0.6, 0.4, 0.05), (x0 - 1.0, 0.9, 1.0), 0.02, mat("trim_#ffffff", "#ffffff", 0.5), coll=c)
+    block("dent_trayPole", (0.06, 0.06, 1.0), (x0 - 1.0, 0.9, 0.5), 0.01, mat("metalGrey", "#8d949c", 0.25), coll=c)
+    window("dent_win", x0 - 2.0, 3.0, 1.9)
+    return c
