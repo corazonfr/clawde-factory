@@ -1,6 +1,8 @@
 # Render frames of a story in the open Blender, in chunks (each socket call stays under the timeout).
 # usage: python render.py <story_dir> <a> <b> [--rebuild] [--chunk 200] [--frames f1,f2,...] [--out DIR] [--pct 67]
 # --pct 67 renders 720x1280 (about 2x faster); assemble.sh upscales to 1080x1920.
+# NOTE (2026-12-17): use --chunk 1 for full renders. Several renders inside one socket call slow EEVEE from ~3 s to ~46 s
+# per frame on this PC (the GPU is never released back to the UI loop); one frame per call stays at ~3 s.
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from bl import run
