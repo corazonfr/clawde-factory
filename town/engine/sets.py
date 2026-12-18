@@ -947,3 +947,129 @@ def dentist_room(x0):
     block("dent_trayPole", (0.06, 0.06, 1.0), (x0 - 1.0, 0.9, 0.5), 0.01, mat("metalGrey", "#8d949c", 0.25), coll=c)
     window("dent_win", x0 - 2.0, 3.0, 1.9)
     return c
+
+# ---------------- secret-heavy: sink holes, weights, rabbit, bell, gift, swim ring, basement, grandpa's garden ----------------
+def sink_hole(name, dirt="#7a5234", r=0.46):
+    """broken ground round someone who sinks: a dark patch, cracks and a ring of clods; root at ground level, scale it"""
+    c = col("Props")
+    root = empty(name, (0, -500, -60), coll=c)
+    dk, dm = mat("holeDark", "#2a1d16", 0.95), mat(f"dirt_{dirt}", dirt, 0.95)
+    block(f"{name}_dark", (r * 1.9, r * 1.6, 0.012), (0, 0, 0.012), 0.0, dk, root, c, segs=1)
+    for k in range(9):  # cracks
+        a = k / 9 * 2 * math.pi + 0.3; L = 0.5 + 0.25 * (k % 3)
+        b = block(f"{name}_crack{k}", (L, 0.035, 0.008), (math.cos(a) * (r + L * 0.35), math.sin(a) * (r + L * 0.35), 0.012), 0.0, dk, root, c, segs=1)
+        b.rotation_euler[2] = a + 0.25 * (-1) ** k
+    for k in range(13):  # clods
+        a = k / 13 * 2 * math.pi; s = 0.15 + 0.07 * ((k * 7) % 4) / 3
+        b = block(f"{name}_clod{k}", (s, s * 0.9, s * 0.75), (math.cos(a) * r * 1.05, math.sin(a) * r * 0.92, s * 0.22), 0.03, dm, root, c)
+        b.rotation_euler = (0.3 * (k % 3), 0.25 * (k % 4), a)
+    return root
+
+def weight_prop(name, label="1 LB"):
+    """a cartoon iron weight ~0.3 m tall with its label facing -y; root at its base"""
+    c = col("Props")
+    root = empty(name, (0, -500, -60), coll=c)
+    iron = mat("iron", "#3a3f4a", 0.4)
+    block(f"{name}_base", (0.4, 0.28, 0.14), (0, 0, 0.07), 0.03, iron, root, c)
+    block(f"{name}_top", (0.32, 0.24, 0.14), (0, 0, 0.19), 0.03, iron, root, c)
+    block(f"{name}_knob", (0.12, 0.1, 0.07), (0, 0, 0.29), 0.03, iron, root, c)
+    cu = bpy.data.curves.new(f"{name}_txt", "FONT"); cu.body = label; cu.align_x = "CENTER"; cu.align_y = "CENTER"; cu.size = 0.15; cu.extrude = 0.004
+    o = bpy.data.objects.new(f"{name}_txt", cu); c.objects.link(o); o.parent = root
+    o.location = (0, -0.15, 0.1); o.rotation_euler = (math.radians(90), 0, 0); o.data.materials.append(mat("ink_#ffffff", "#ffffff", 0.5))
+    return root
+
+def rabbit(name):
+    """a blocky white rabbit facing -y, ~0.5 m to the ear tips"""
+    c = col("Props")
+    root = empty(name, (0, -500, -60), coll=c)
+    w, pk, ey = mat("rabbitFur", "#f7f5f0", 0.85), mat("rabbitPink", "#f4a3b4", 0.6), mat("catEye", "#2a2a1a", 0.2)
+    block(f"{name}_body", (0.24, 0.26, 0.24), (0, 0.06, 0.13), 0.09, w, root, c)
+    block(f"{name}_head", (0.22, 0.2, 0.19), (0, -0.04, 0.31), 0.07, w, root, c)
+    block(f"{name}_nose", (0.045, 0.02, 0.035), (0, -0.145, 0.3), 0.01, pk, root, c)
+    for sx in (-1, 1):
+        block(f"{name}_ear{sx}", (0.06, 0.05, 0.22), (sx * 0.055, -0.02, 0.49), 0.02, w, root, c)
+        block(f"{name}_earIn{sx}", (0.03, 0.01, 0.15), (sx * 0.055, -0.046, 0.49), 0.004, pk, root, c)
+        block(f"{name}_eye{sx}", (0.035, 0.01, 0.045), (sx * 0.055, -0.143, 0.35), 0.01, ey, root, c)
+        block(f"{name}_paw{sx}", (0.07, 0.1, 0.06), (sx * 0.07, -0.1, 0.03), 0.02, w, root, c)
+    return root
+
+def town_bell(name, x, y):
+    """a brass bell hung between two posts; swing the empty `name` (pivot at the beam, z 2.75) about y; pull rope included"""
+    c = col("Set"); wd, br = mat("wood", "#8a5a34", 0.6), mat("brass", "#f2c040", 0.25)
+    for sx in (-1, 1):
+        block(f"{name}_post{sx}", (0.18, 0.18, 2.9), (x + sx * 0.85, y, 1.45), 0.03, wd, coll=c)
+    block(f"{name}_beam", (2.1, 0.22, 0.2), (x, y, 2.9), 0.03, wd, coll=c)
+    block(f"{name}_roof", (2.4, 0.8, 0.14), (x, y, 3.08), 0.04, mat("roof_#a8453a", "#a8453a", 0.7), coll=c)
+    root = empty(name, (x, y, 2.78), coll=c)
+    for k, (w, z, h) in enumerate(((0.34, -0.16, 0.2), (0.5, -0.36, 0.28), (0.64, -0.54, 0.16), (0.74, -0.64, 0.08))):
+        block(f"{name}_b{k}", (w, w, h), (0, 0, z), w * 0.3, br, root, c, segs=4)
+    block(f"{name}_clap", (0.14, 0.14, 0.14), (0, 0, -0.74), 0.06, mat("iron", "#3a3f4a", 0.4), root, c)
+    block(f"{name}_rope", (0.035, 0.035, 0.9), (0, 0, -1.2), 0.01, mat("rope", "#d9b77a", 0.8), root, c)
+    return root
+
+def gift(name, tag="LEO"):
+    """a wrapped present ~0.45 m with a bow and a name tag on its +y side; root at its centre"""
+    c = col("Props")
+    root = empty(name, (0, -500, -60), coll=c)
+    rb = mat("giftRibbon", "#f2cf4a", 0.4)
+    block(f"{name}_box", (0.46, 0.36, 0.38), (0, 0, 0), 0.02, mat("giftPaper", "#3f9fd5", 0.45), root, c)
+    block(f"{name}_r1", (0.08, 0.37, 0.39), (0, 0, 0), 0.01, rb, root, c)
+    block(f"{name}_r2", (0.47, 0.37, 0.07), (0, 0, 0.04), 0.01, rb, root, c)
+    for sx in (-1, 1):
+        b = block(f"{name}_bow{sx}", (0.18, 0.09, 0.11), (sx * 0.1, 0, 0.24), 0.04, rb, root, c); b.rotation_euler[1] = -0.35 * sx
+    block(f"{name}_tag", (0.3, 0.015, 0.13), (0, 0.195, -0.1), 0.005, mat("trim_#ffffff", "#ffffff", 0.5), root, c)
+    cu = bpy.data.curves.new(f"{name}_txt", "FONT"); cu.body = tag; cu.align_x = "CENTER"; cu.align_y = "CENTER"; cu.size = 0.12; cu.extrude = 0.002
+    o = bpy.data.objects.new(f"{name}_txt", cu); c.objects.link(o); o.parent = root
+    o.location = (0, 0.206, -0.1); o.rotation_euler = (math.radians(90), 0, math.radians(180)); o.data.materials.append(mat("ink_#c8302c", "#c8302c", 0.5))
+    return root
+
+def swim_ring(name):
+    """a yellow-and-white rubber ring, worn round the waist; root at its centre"""
+    c = col("Props"); root = empty(name, (0, -500, -60), coll=c)
+    for k in range(14):
+        a = k / 14 * 2 * math.pi
+        b = block(f"{name}_s{k}", (0.17, 0.24, 0.22), (0.5 * math.cos(a), 0.42 * math.sin(a), 0), 0.08,
+                  mat("ringYellow", "#f2cf4a", 0.3) if k % 4 < 2 else mat("trim_#ffffff", "#ffffff", 0.5), root, c); b.rotation_euler[2] = a
+    return root
+
+def basement(x0):
+    c = room("cellar", x0, 6, 5, 2.7, wall="#8d8a94", floor="#6f6a70")
+    bpy.data.objects["cellar_lamp"].data.energy = 260
+    for k in range(5):
+        for j in range(3):
+            block(f"cellar_brick{k}{j}", (0.7, 0.04, 0.22), (x0 - 2.3 + k * 1.15 + 0.3 * (j % 2), 2.4, 0.6 + j * 0.75), 0.02, mat("cellarBrick", "#a5a1ac", 0.9), coll=c)
+    wd = mat("wood", "#8a5a34", 0.6)
+    for j in range(2):
+        block(f"cellar_shelf{j}", (2.0, 0.4, 0.06), (x0 - 1.7, 2.2, 1.0 + j * 0.7), 0.01, wd, coll=c)
+        for k in range(5):
+            block(f"cellar_jar{j}{k}", (0.2, 0.2, 0.28), (x0 - 2.45 + k * 0.38, 2.2, 1.17 + j * 0.7), 0.05, mat(f"jam{k % 3}", ["#d4302c", "#f39a2c", "#7a4ab0"][k % 3], 0.25), coll=c)
+    block("cellar_hole", (1.0, 0.9, 0.04), (x0 + 0.5, 0.6, 2.69), 0.02, mat("glassSky", "#9fd2f5", 0.1, emit=0.6), coll=c)
+    return c
+
+def garden(x0, gy):
+    """grandpa's garden on top of park(): hides the picnic, adds his house, fences, flower beds; the lawn spot is (x0, gy)"""
+    from blocky import house, tree
+    c = col("Set")
+    for n in list(bpy.data.objects):
+        if n.name.startswith(("park_blanket", "park_bstripe", "park_basket", "kite", "cake_")):
+            n.hide_render = True
+        elif n.name.startswith(("Trunk", "Leaf")):
+            for (tx, ty) in ((4, 15), (-5, 16), (0, 19)):
+                if n.name.startswith((f"Trunk{x0 + tx}_{ty}", f"Leaf{x0 + tx}_{ty}")): n.hide_render = True
+    house(c, x0 - 0.5, gy + 8.5, 8, 5, 4.0, "#f4e3b0", "#a8453a", face=-1)
+    fm = mat("fence", "#f4f1ea", 0.5)
+    for sx in (-1, 1):
+        for k in range(0 if sx < 0 else 4, 9):  # the right side stays open for the car
+            block(f"gar_post{sx}{k}", (0.1, 0.16, 0.95), (x0 + sx * 4.4, gy - 1.5 + k * 0.85, 0.47), 0.03, fm, coll=c)
+        for z in (0.35, 0.72):
+            block(f"gar_rail{sx}{z}", (0.05, 7.2 if sx < 0 else 3.8, 0.08), (x0 + sx * 4.4, gy + (1.9 if sx < 0 else 3.6), z), 0.01, fm, coll=c)
+    cols = ["#e2453c", "#f2cf4a", "#9a6ad5", "#f08ab8", "#ffffff"]
+    for sx in (-1, 1):
+        block(f"gar_bed{sx}", (2.6, 0.8, 0.12), (x0 - 0.5 + sx * 2.3, gy + 5.4, 0.05), 0.04, mat("soil", "#6a4a32", 0.95), coll=c)
+        for k in range(7):
+            x, y = x0 - 0.5 + sx * 2.3 - 1.1 + k * 0.36, gy + 5.4 + 0.15 * (-1) ** k
+            block(f"gar_stem{sx}{k}", (0.04, 0.04, 0.4), (x, y, 0.28), 0.01, mat("stem", "#3f9a3c", 0.8), coll=c)
+            block(f"gar_fl{sx}{k}", (0.22, 0.2, 0.2), (x, y, 0.5 + 0.06 * (k % 3)), 0.07, mat(f"gflower{k % 5}", cols[k % 5], 0.5), coll=c)
+    for (x, y) in ((-6, -10), (3, -14), (8, -9), (-1, -18)):
+        tree(c, x0 + x, gy + y, 1.1)
+    return c
