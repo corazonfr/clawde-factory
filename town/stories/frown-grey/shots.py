@@ -281,7 +281,8 @@ def apply_drain():
     if WORLD is not None:
         cx, cy, r, inv, extra, keep, big_r = WORLD
         for ob, x, y, big in SETOBJ:
-            if ob.name.startswith(keep) and keep: continue
+            if ob.name.startswith(("Dog", "Drill", "Card", "Clock")) or (ob.name.startswith(keep) and keep): continue  # hero props keep their colour
+            if ob.name.startswith("Cancel"): x, y = MX, MY + 2.5   # moving prop: its stored spot depends on the last frame
             inside = (r >= big_r) if big else (math.hypot(x - cx, y - cy) < r)
             g = inside != inv
             if not g and extra and ob.name.startswith(extra): g = True
@@ -291,11 +292,12 @@ def apply_drain():
         if ch.get("tint"):
             tm = tint_mat(ch["tint"])
             for ob in PARTS[n]:
-                if not ob.name.endswith(("_eyeL", "_eyeR")): swap(ob, [tm] * len(ORIG[ob.name]))
+                swap(ob, [m if m.name.startswith("Outline") else tm for m in ORIG[ob.name]])  # tinting the outline shell hid the face
             ch["face"].data.materials[0] = B.face_mat(ch.get("e", "neutral"), ch["tint"]); continue
         lv = ch.get("grey", 0)
         if lv <= 0: continue
         for ob in PARTS[n]:
+            if ch.get("facecol") and ob.name == f"{n}_head": continue  # pink cheeks come back first
             if LVL[ob.name] <= lv: swap(ob, [grey_twin(m) for m in ORIG[ob.name]])
         if lv >= 5 and not ch.get("facecol"):
             ch["face"].data.materials[0] = B.face_mat(ch.get("e", "neutral"), GREY_SKIN)
@@ -317,6 +319,7 @@ def apply_drain():
 
 def sun_disk(elev, az_off=0.0, dist=55.0, size=1.0):
     """put the setting sun in frame: along the camera's horizontal look direction, elev degrees above the lens"""
+    bpy.context.view_layer.update()   # or the camera matrix is one frame old
     c = bpy.context.scene.camera
     d = c.matrix_world.to_3x3() @ Vector((0, 0, -1)); d.z = 0; d.normalize()
     d = Vector((d.x * math.cos(az_off) - d.y * math.sin(az_off), d.x * math.sin(az_off) + d.y * math.cos(az_off), 0))
@@ -462,7 +465,7 @@ def _state(f):
     elif n == 4:  # The grass. (low over the grass, the grey line sweeping past)
         place(L, -1.0, 9.0, face=(-1.0, 5.0, 1.0)); pose(L, head=(8, 0)); expr(L, "sad")
         drain_world(-1.0, 9.0, 3.5 + 8 * sm((t - 5.3) / 0.8), big_r=6.0)
-        cam((2.2, 6.6, 0.35), (-3.0, 11.0, 0.3), 24, t, t0, 0.05)
+        cam((0.6, 17.6, 0.9), (-4.0, 20.0, 0.35), 24, t, t0, 0.05)
     elif n == 5:  # The houses.
         place(L, -1.0, 9.0, face=(-1.0, 5.0, 1.0)); pose(L, head=(8, 0)); expr(L, "sad")
         drain_world(-1.0, 9.0, 11 + 22 * sm((t - 6.15) / 0.6), big_r=6.0)
@@ -481,12 +484,12 @@ def _state(f):
         G = CH["f3"]; place(G, 0.5, 13.0, face=(0.5, 8, 1)); pose(G, arms_out=(10, 10), head=(10, 0)); expr(G, "sad"); G["grey"] = 5
         cam_head(G, 1.6, -12, 30, t, t0, 0.08, lz=-0.15)
     elif n == 9:  # So nobody here frowns. Ever. (big smiles walking past the law sign)
-        for i, (x0, y, sp) in enumerate(((-4.0, 15.2, 1.0), (6.0, 14.4, -0.9), (-1.0, 13.4, 0.8))):
+        for i, (x0, y, sp) in enumerate(((0.6, 14.6, 0.9), (4.6, 13.8, -0.9), (2.0, 12.6, 0.7))):
             ch = CH[f"f{i}"]; x = x0 + sp * (t - t0)
             place(ch, x, y, face=(x + sp * 3, y, 1.3)); walk(ch, t, 0.9, 22); expr(ch, "grin")
         cam((2.4, 8.0, 2.0), (2.6, 16.5, 2.0), 24, t, t0, 0.05)
     elif n == 10:  # TOWN LAW: NO FROWNING
-        cam((3.05, 14.3, 2.45), (3.2, 16.5, 2.55), 30, t, t0, 0.1)
+        cam((3.1, 12.9, 2.45), (3.2, 16.5, 2.55), 30, t, t0, 0.1)
     elif n == 11:  # the dentist tells jokes the whole time
         Dn, Pt = CH["dent"], CH["pat"]
         sit(Pt, DENT, 0.95, rz=0.0, seat=0.6); pose(Pt, head=(-14, 0)); legs_sit(Pt); expr(Pt, "grin")
@@ -507,7 +510,7 @@ def _state(f):
         place(K, CLASS - 0.4, 0.0, face=(CLASS - 0.4, -3, 1.2)); pose(K, arms=(62, 62), arms_out=(-12, -12)); expr(K, "grin")
         bpy.context.view_layer.update()
         h = (hand(K, "L") + hand(K, "R")) / 2
-        PROPS["Card"].location = h + Vector((0, -0.08, 0.12)); K["target"] = None
+        PROPS["Card"].location = h + Vector((0, -0.08, -0.1)); K["target"] = None
         cam((CLASS - 0.3, -2.4, 1.25), (CLASS - 0.4, 0.0, 1.05), 28, t, t0, 0.06)
     elif n == 15:  # Mr. Pickett frowned at a parking ticket once
         place(P, CARX + 0.3, CARY - 1.8, face=(CARX + 0.25, CARY - 0.84, 1.2)); pose(P, arms=(60, 0), arms_out=(0, 6), head=(6, 0))
@@ -586,7 +589,7 @@ def _state(f):
         PROPS["Cancel"].location = (MX, MY + 2.5, 3.0)
         place(Mi, MX, MY, face=(MX, 3, 1)); sulk(Mi, t, 0, "angry")
         cam((MX - 2.5, MY - 3.5, 1.2), (MX + 4.0, MY + 12.0, 3.0), 20, t, t0, 0.03)
-        sun_disk(6.0 - 1.0 * sm((t - t0) / 2), 0.15)
+        sun_disk(24.0 - 4.0 * sm((t - t0) / 2), -0.12)
     elif n == 32:  # I pulled my funniest face. Nothing.
         place(L, MX + 0.7, MY - 1.0, face=(MX, MY, 1)); funny(L, t)
         if t > W["nothing1"]: pose(L, arms_out=(10, 10), head=(8, 0)); expr(L, "worried")
@@ -612,21 +615,21 @@ def _state(f):
     elif n == 37:  # ten minutes until sunset
         c = PROPS["Clock10"]; c.location = (MX + 2.4, MY - 1.2, 1.6); c.rotation_euler = (0, 0, math.radians(-10))
         cam((MX + 1.6, MY - 4.0, 1.5), (MX + 2.6, MY + 4.0, 2.4), 24, t, t0, 0.04)
-        sun_disk(4.0, 0.12)
+        sun_disk(19.0, 0.12)
     elif n == 38:  # Mia looked at me. "I can't stop," she whispered. "I'm too sad."
         place(Mi, MX, MY, face=(MX + 0.8, MY - 1.2, 1)); pose(Mi, arms_out=(8, 8), head=(6, 0)); expr(Mi, "sad")
         place(L, MX + 0.8, MY - 1.2, face=(MX, MY, 1)); idle(L, t); expr(L, "sad")
         if t < W["whispered"] - 0.1: cam_head(Mi, 0.95, -20, 32, t, t0, 0.06, lz=-0.1)
-        else: cam((MX + 1.4, MY - 2.8, 1.25), (MX + 0.4, MY - 0.4, 0.95), 28, t, t0, 0.05)
+        else: cam((MX - 1.1, MY - 2.7, 1.25), (MX + 0.3, MY - 0.5, 0.95), 26, t, t0, 0.05)
     elif n == 39:  # five minutes
         c = PROPS["Clock5"]; c.location = (MX + 2.4, MY - 1.2, 1.6); c.rotation_euler = (0, 0, math.radians(-10))
-        cam((MX + 1.9, MY - 3.0, 1.55), (MX + 2.5, MY + 4.0, 1.9), 26, t, t0, 0.08)
-        sun_disk(1.8, 0.1)
+        cam((MX + 2.2, MY - 4.1, 1.55), (MX + 2.5, MY + 4.0, 2.0), 26, t, t0, 0.08)
+        sun_disk(16.5, 0.12)
     elif n == 40:  # then I read the town law sign one more time
         place(L, LAWX + 0.4, LAWY - 1.4, face=(LAWX, LAWY, 1.8)); pose(L, head=(-12, 0)); expr(L, "worried")
         cam((LAWX + 1.8, LAWY - 3.2, 1.4), (LAWX + 0.2, LAWY - 0.4, 1.5), 26, t, t0, 0.05)
     elif n == 41:  # "A frown is a mouth that curves down."
-        cam((LAWX + 0.1, LAWY - 1.7, 1.8), (LAWX, LAWY, 1.85), 30, t, t0, 0.1)
+        cam((LAWX + 0.1, LAWY - 3.0, 1.8), (LAWX, LAWY, 1.85), 30, t, t0, 0.1)
     elif n == 42:  # down. (Mia's frown, close)
         place(Mi, MX, MY, face=(MX, 3, 1)); pose(Mi, head=(8, 0)); expr(Mi, "sad")
         cam_head(Mi, 0.7, 0, 34, t, t0, 0.08, lz=-0.08)
