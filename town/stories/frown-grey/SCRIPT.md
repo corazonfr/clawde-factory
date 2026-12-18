@@ -2,7 +2,7 @@
 
 Format: "In This Town" short (original fiction, target 85-100 s at 1.35x pitched, vertical 1080x1920 from 720x1280 renders, 24 fps, one-word captions, a cut every 1.5-3 s).
 Hero: Leo from town/engine/blocky.py (red hoodie, brown fringe, blue jeans), told in FIRST PERSON (no HERO_READY.md yet).
-Status: written 2026-12-16 (render was on hold, C: full); produced as the 2026-12-17 afternoon short (morning short was joke-stone).
+Status: written 2026-12-16; voice, shots and mix made 2026-12-17 (that render hung, never posted); re-framed, rendered and finished as the 2026-12-18 morning short.
 Voice: one Adam take, 92.1 s after tighten + 1.35x pitched.
 Earlier rules: lies shrink, complaints rain, no thank-you hair, interrupt colour, bored animals, stuff walks, whistle snow,
 shadow walks, hum plants, brag head, door gravity, five-more-minutes freeze, not-me copies, scared white hair, drawings alive,
