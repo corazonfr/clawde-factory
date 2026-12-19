@@ -1177,3 +1177,120 @@ def bucket(name):
     block(f"{name}_b", (0.36, 0.36, 0.36), (0, 0, 0), 0.04, mat("tinBlue", "#4a7fc0", 0.3), r, c)
     block(f"{name}_w", (0.3, 0.3, 0.02), (0, 0, 0.18), 0.01, mat("waterBlue", "#7cc8f4", 0.1), r, c)
     return r
+
+# ---------------- name-turns: goat, pumpkin, snail, honey jar, giant hammer, star man, tutu, cape, hand mirror ----------------
+def face_plate(name, size, loc, parent, c, key="prop"):
+    """a swappable blocky.face_mat face on a plane facing -y; swap with obj.data.materials[0] = face_mat(expr, key)"""
+    from blocky import face_mat
+    h = size / 2; me = bpy.data.meshes.new(f"{name}M")
+    me.from_pydata([(-h, 0, -h), (h, 0, -h), (h, 0, h), (-h, 0, h)], [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new()
+    for l, (a, b) in zip(uv.data, ((1, 0), (0, 0), (0, 1), (1, 1))): l.uv = (a, b)
+    f = bpy.data.objects.new(name, me); c.objects.link(f); f.parent = parent; f.location = loc
+    me.materials.append(face_mat("smile", key)); f.visible_shadow = False
+    return f
+
+def pumpkin(name, face=False, loc=(0, -500, -60), s=1.0):
+    """a blocky ribbed pumpkin ~0.6 m wide, root at its CENTRE (so it can roll); face=True adds f"{name}_face" toward -y"""
+    c = col("Props"); root = empty(name, loc, coll=c); root.scale = (s, s, s)
+    a, b = mat("pumpkinA", "#f0801e", 0.5), mat("pumpkinB", "#d9661a", 0.55)
+    for k, x in enumerate((-0.22, -0.11, 0.0, 0.11, 0.22)):
+        d = (0.4, 0.54, 0.6, 0.54, 0.4)[k]
+        block(f"{name}_rib{k}", (0.17, d, (0.4, 0.5, 0.53, 0.5, 0.4)[k]), (x, 0, 0), 0.075, b if k % 2 else a, root, c, segs=4)
+    block(f"{name}_stem", (0.1, 0.1, 0.18), (0.01, 0, 0.32), 0.03, mat("stem", "#3f9a3c", 0.8), root, c).rotation_euler[1] = 0.25
+    block(f"{name}_leaf", (0.2, 0.14, 0.03), (0.13, -0.02, 0.28), 0.012, mat("leaf", "#3f9a3c", 0.8), root, c).rotation_euler[1] = 0.3
+    if face: face_plate(f"{name}_face", 0.44, (0, -0.306, 0.0), root, c)
+    return root
+
+def goat(name):
+    """grandpa as a goat: white fur, green striped jumper, horns, moustache and beard. Faces -y, ~1.15 m to the horns, root on
+    the ground. Pivots: f"{name}_neck" (nod x, turn z), f"{name}_jaw" (open x), f"{name}_l0..3" (legs, swing x), f"{name}_tongue" (scale)"""
+    c = col("Props"); root = empty(name, (0, -500, -60), coll=c)
+    fur, horn, ink = mat("goatFur", "#eceae4", 0.85), mat("goatHorn", "#8a7a66", 0.6), mat("catEye", "#2a2a1a", 0.2)
+    block(f"{name}_body", (0.46, 0.86, 0.44), (0, 0.06, 0.64), 0.13, fur, root, c, segs=4)
+    block(f"{name}_jump", (0.49, 0.66, 0.47), (0, -0.09, 0.645), 0.13, mat("shirt_#4f8a6a", "#4f8a6a", 0.5), root, c, segs=4)
+    for k in (-0.26, 0.06): block(f"{name}_str{k}", (0.505, 0.08, 0.485), (0, k, 0.645), 0.13, mat("acc_#f2dfb0", "#f2dfb0", 0.5), root, c, segs=4)
+    block(f"{name}_tail", (0.1, 0.16, 0.1), (0, 0.52, 0.8), 0.04, fur, root, c).rotation_euler[0] = 0.7
+    for k, (dx, dy) in enumerate(((-0.15, -0.24), (0.15, -0.24), (-0.15, 0.36), (0.15, 0.36))):
+        l = empty(f"{name}_l{k}", (dx, dy, 0.48), root, c)
+        block(f"{name}_leg{k}", (0.13, 0.13, 0.42), (0, 0, -0.2), 0.035, fur, l, c); block(f"{name}_hoof{k}", (0.15, 0.16, 0.1), (0, -0.01, -0.43), 0.03, horn, l, c)
+    n = empty(f"{name}_neck", (0, -0.34, 0.78), root, c)
+    block(f"{name}_nk", (0.24, 0.24, 0.36), (0, -0.04, 0.1), 0.07, fur, n, c)
+    block(f"{name}_head", (0.36, 0.34, 0.34), (0, -0.12, 0.36), 0.1, fur, n, c, segs=4)
+    block(f"{name}_snout", (0.25, 0.22, 0.15), (0, -0.36, 0.32), 0.05, mat("goatSnout", "#f3d9c4", 0.7), n, c)
+    block(f"{name}_nose", (0.11, 0.04, 0.05), (0, -0.47, 0.37), 0.015, mat("dogNose", "#1d1a1a", 0.3), n, c)
+    j = empty(f"{name}_jaw", (0, -0.24, 0.25), n, c)
+    block(f"{name}_jawB", (0.21, 0.2, 0.06), (0, -0.1, -0.01), 0.02, mat("goatSnout", "#f3d9c4", 0.7), j, c)
+    block(f"{name}_beard", (0.12, 0.08, 0.2), (0, -0.1, -0.13), 0.03, fur, j, c)
+    tg = empty(f"{name}_tongue", (0, -0.12, 0.03), j, c); block(f"{name}_tng", (0.11, 0.34, 0.03), (0, -0.17, 0), 0.012, mat("tonguePink", "#ee7f92", 0.4), tg, c)
+    for sx in (-1, 1):
+        m = block(f"{name}_mo{sx}", (0.15, 0.05, 0.06), (sx * 0.075, -0.475, 0.315), 0.02, mat("hair_#eceae4", "#ffffff", 0.6), n, c); m.rotation_euler[1] = 0.35 * sx
+        e = block(f"{name}_ear{sx}", (0.2, 0.06, 0.1), (sx * 0.26, -0.05, 0.4), 0.03, fur, n, c); e.rotation_euler[1] = 0.35 * sx
+        h = block(f"{name}_horn{sx}", (0.08, 0.1, 0.26), (sx * 0.1, -0.02, 0.6), 0.03, horn, n, c); h.rotation_euler[0] = -0.45
+        block(f"{name}_ew{sx}", (0.12, 0.03, 0.14), (sx * 0.095, -0.29, 0.44), 0.02, mat("trim_#ffffff", "#ffffff", 0.5), n, c)
+        block(f"{name}_eye{sx}", (0.06, 0.03, 0.08), (sx * 0.085, -0.305, 0.435), 0.012, ink, n, c)
+        b = block(f"{name}_brow{sx}", (0.13, 0.03, 0.035), (sx * 0.09, -0.295, 0.53), 0.01, mat("goatBrow", "#b5ae9e", 0.7), n, c); b.rotation_euler[1] = -0.25 * sx
+    return root
+
+def snail(name, colour="#e2453c", num="1"):
+    """a racing snail ~0.9 m long facing -y with a shirt-coloured shell and a sweatband; root on the ground"""
+    c = col("Props"); root = empty(name, (0, -500, -60), coll=c); sk = mat("snailSkin", "#e8c48f", 0.5); sh = mat(f"snail_{colour}", colour, 0.4)
+    block(f"{name}_foot", (0.3, 0.95, 0.14), (0, 0, 0.07), 0.06, sk, root, c); block(f"{name}_nk", (0.24, 0.22, 0.42), (0, -0.36, 0.26), 0.08, sk, root, c)
+    block(f"{name}_hd", (0.34, 0.3, 0.28), (0, -0.4, 0.52), 0.1, sk, root, c, segs=4); block(f"{name}_band", (0.36, 0.32, 0.06), (0, -0.4, 0.61), 0.02, sh, root, c)
+    for k, (s, x) in enumerate(((0.6, 0), (0.42, 0.0), (0.22, 0.0))): block(f"{name}_sh{k}", (0.32 + 0.06 * k, s, s), (0, 0.12, 0.4), 0.14 * s / 0.6, sh if k % 2 == 0 else mat("trim_#ffffff", "#ffffff", 0.5), root, c, segs=4)
+    for sx in (-1, 1): block(f"{name}_st{sx}", (0.05, 0.05, 0.24), (sx * 0.1, -0.4, 0.74), 0.015, sk, root, c); block(f"{name}_ball{sx}", (0.1, 0.1, 0.1), (sx * 0.1, -0.4, 0.87), 0.04, mat("trim_#ffffff", "#ffffff", 0.5), root, c); block(f"{name}_pu{sx}", (0.05, 0.03, 0.06), (sx * 0.1, -0.45, 0.87), 0.012, mat("catEye", "#2a2a1a", 0.2), root, c)
+    face_plate(f"{name}_face", 0.3, (0, -0.556, 0.47), root, c)
+    return root
+
+def honey_jar(name):
+    """a 0.5 m jar of honey with a face and mum's hair on the lid; root at its base"""
+    c = col("Props"); root = empty(name, (0, -500, -60), coll=c); hr = mat("hair_#7a4a2a", "#7a4a2a", 0.6)
+    block(f"{name}_body", (0.38, 0.36, 0.42), (0, 0, 0.21), 0.09, mat("honey", "#f2a81e", 0.12, spec=0.8), root, c, segs=4)
+    block(f"{name}_lid", (0.36, 0.34, 0.08), (0, 0, 0.45), 0.02, mat("shirt_#5dbf8a", "#5dbf8a", 0.5), root, c)
+    block(f"{name}_h0", (0.42, 0.4, 0.1), (0, 0.01, 0.52), 0.04, hr, root, c); block(f"{name}_h1", (0.42, 0.12, 0.4), (0, 0.2, 0.32), 0.04, hr, root, c)
+    for sx in (-1, 1): block(f"{name}_h{sx}s", (0.07, 0.3, 0.36), (sx * 0.22, 0.07, 0.34), 0.03, hr, root, c)
+    face_plate(f"{name}_face", 0.3, (0, -0.186, 0.23), root, c)
+    return root
+
+def giant_hammer(name, x, y, z=2.25, L=3.0):
+    """a fairground mallet on a post: rotate the empty `name` about y by +angle to raise it; the head hangs at x - L"""
+    c = col("Props"); st = col("Set"); blue = mat("hamBlue", "#3f6fb5", 0.5)
+    for sy in (-1, 1): block(f"{name}_post{sy}", (0.4, 0.22, z + 0.3), (x, y + sy * 0.32, (z + 0.3) / 2), 0.05, blue, coll=st)
+    block(f"{name}_foot", (1.5, 1.5, 0.22), (x, y, 0.11), 0.05, blue, coll=st)
+    root = empty(name, (x, y, z), coll=c); red, yel = mat("hamRed", "#d4302c", 0.35), mat("hamYel", "#f2cf4a", 0.4)
+    block(f"{name}_handle", (L + 0.5, 0.24, 0.24), (-L / 2 + 0.2, 0, 0), 0.05, mat("wood", "#8a5a34", 0.6), root, c)
+    block(f"{name}_head", (1.15, 1.15, 1.2), (-L, 0, 0), 0.16, red, root, c, segs=4)
+    for s in (-1, 1): block(f"{name}_ring{s}", (1.25, 1.25, 0.26), (-L, 0, s * 0.6), 0.1, yel, root, c, segs=4)
+    return root
+
+def star_man(name):
+    """a glowing star ~2 m wide with a face and a mailman's cap; root at its centre, faces -y"""
+    c = col("Props"); root = empty(name, (0, -500, -60), coll=c); m = mat("starMan", "#ffd84a", 0.5, emit=1.3)
+    for k in range(5):
+        a = k / 5 * 2 * math.pi; b = block(f"{name}_p{k}", (0.62, 0.4, 0.95), (0.72 * math.sin(a), 0.1, 0.72 * math.cos(a)), 0.18, m, root, c, segs=4); b.rotation_euler[1] = a
+    block(f"{name}_mid", (1.25, 0.5, 1.2), (0, 0, 0), 0.3, m, root, c, segs=5)
+    cp = mat("cap_#2f4f9a", "#2f4f9a", 0.5); block(f"{name}_cap", (0.9, 0.6, 0.34), (0, 0, 0.92), 0.12, cp, root, c); block(f"{name}_brim", (0.8, 0.4, 0.07), (0, -0.4, 0.78), 0.03, cp, root, c)
+    face_plate(f"{name}_face", 1.05, (0, -0.262, 0.02), root, c)
+    return root
+
+def tutu(name):
+    """a pink ballet skirt; root at the waist centre"""
+    c = col("Props"); root = empty(name, (0, -500, -60), coll=c); pk = [mat("tutuA", "#f7a6c9", 0.7), mat("tutuB", "#ffd3e4", 0.7)]
+    for k in range(14):
+        a = k / 14 * 2 * math.pi; b = block(f"{name}{k}", (0.3, 0.5, 0.05), (0.46 * math.sin(a), -0.4 * math.cos(a), 0.0 + 0.03 * (k % 2)), 0.02, pk[k % 2], root, c); b.rotation_euler = (0.18, 0, a)
+    block(f"{name}_w", (0.68, 0.4, 0.14), (0, 0, 0.07), 0.04, pk[0], root, c)
+    return root
+
+def cape(name, colour="#d4302c"):
+    """a hero's cape hanging behind a figure; root at the shoulders (z 1.42 on an adult), hangs along -z at local +y"""
+    c = col("Props"); root = empty(name, (0, -500, -60), coll=c); m = mat(f"cape_{colour}", colour, 0.7)
+    for k in range(4): block(f"{name}{k}", (0.66 + 0.1 * k, 0.05, 0.34), (0, 0.2 + 0.09 * k, -0.14 - 0.27 * k), 0.02, m, root, c).rotation_euler[0] = 0.32
+    block(f"{name}_col", (0.68, 0.38, 0.1), (0, 0.0, 0.02), 0.03, m, root, c)
+    return root
+
+def hand_mirror(name, colour="#9a6ad5"):
+    """a hand mirror, glass toward +y (its back toward the camera when the holder faces it); root at the grip"""
+    c = col("Props"); root = empty(name, (0, -500, -60), coll=c); m = mat(f"mir_{colour}", colour, 0.4)
+    block(f"{name}_h", (0.06, 0.05, 0.24), (0, 0, 0.0), 0.02, m, root, c); block(f"{name}_f", (0.36, 0.05, 0.42), (0, 0, 0.3), 0.12, m, root, c, segs=4)
+    block(f"{name}_g", (0.28, 0.075, 0.34), (0, 0, 0.3), 0.03, mat("mirGlass", "#cfeefc", 0.08, emit=0.25), root, c, segs=4)
+    return root
