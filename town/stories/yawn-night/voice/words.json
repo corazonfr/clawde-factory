@@ -570,8 +570,13 @@
   "end": 32.62
  },
  {
-  "word": "A hundred",
+  "word": "A",
   "start": 32.74,
+  "end": 32.84
+ },
+ {
+  "word": "hundred",
+  "start": 32.84,
   "end": 33.1
  },
  {
