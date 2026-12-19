@@ -112,6 +112,8 @@ def face_image(expr, skin):
         cx = 128 + sx * 52
         if expr == "happy" or (expr == "wink" and sx == 1):
             arc(cx, ey - 4, 20, 15, 20, 160, 7, ink)
+        elif expr in ("yawn", "sleep"):   # eyes squeezed / gently shut
+            arc(cx, ey + 6, 20, 13, 200, 340, 7, ink)
         elif expr in ("shock",):
             disc(cx, ey, 24, 29, white); disc(cx, ey, 13, 16, ink); disc(cx - 4, ey + 6, 4, 4, white)
         else:
@@ -126,7 +128,11 @@ def face_image(expr, skin):
         else:
             line(cx - 19, ey + 40, cx + 19, ey + 42, 7, ink)
     my = 72
-    if expr in ("smile", "happy", "wink"):
+    if expr == "yawn":
+        disc(128, my + 2, 34, 42, ink); disc(128, my + 1, 27, 35, mouthc); disc(128, my - 18, 19, 13, hexv("#e8808c"))
+    elif expr == "sleep":
+        disc(128, my + 4, 11, 12, ink); disc(128, my + 4, 6, 7, mouthc)
+    elif expr in ("smile", "happy", "wink"):
         arc(128, my + 18, 42, 28, 200, 340, 8, ink)
     elif expr == "grin":
         disc(128, my, 44, 26, mouthc)

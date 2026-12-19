@@ -1073,3 +1073,107 @@ def garden(x0, gy):
     for (x, y) in ((-6, -10), (3, -14), (8, -9), (-1, -18)):
         tree(c, x0 + x, gy + y, 1.1)
     return c
+
+# ---------------- yawn-night: the sun with a face, stars, jail, boring book, coffee, clothespin, high chair, ice, buckets ----------------
+def sun_face(name="SunBall"):
+    """a big blocky sun (8 m) facing -y; swap its face with blocky.face_mat on f"{name}_face"; the body material is sunBody"""
+    from blocky import face_mat
+    c = col("Props"); root = empty(name, coll=c)
+    m = mat("sunBody", "#ffd23a", 0.6, emit=1.0)
+    parts = [block(f"{name}_body", (8, 2, 8), (0, 0, 0), 1.6, m, root, c, segs=5)]
+    for k in range(8):
+        a = k / 8 * 2 * math.pi
+        r = block(f"{name}_ray{k}", (1.3, 0.8, 2.2), (6.0 * math.sin(a), 0.2, 6.0 * math.cos(a)), 0.3, m, root, c); r.rotation_euler[1] = a; parts.append(r)
+    me = bpy.data.meshes.new(f"{name}_faceM")
+    me.from_pydata([(-3.4, -1.1, -3.4), (3.4, -1.1, -3.4), (3.4, -1.1, 3.4), (-3.4, -1.1, 3.4)], [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new()
+    for l, (a, b) in zip(uv.data, ((1, 0), (0, 0), (0, 1), (1, 1))): l.uv = (a, b)
+    f = bpy.data.objects.new(f"{name}_face", me); c.objects.link(f); f.parent = root
+    me.materials.append(face_mat("smile", "sun")); parts.append(f)
+    for p in parts: p.visible_shadow = False
+    return root
+
+def stars(name="Stars", n=90):
+    """a dome of little square stars in front of +y, 75 m out; put the root at the camera"""
+    c = col("Props"); root = empty(name, coll=c); m = mat("starGlow", "#fff6d0", 0.5, emit=3.0)
+    for k in range(n):
+        h = lambda j: (math.sin(k * 127.1 + j * 311.7) * 43758.5453) % 1.0
+        az, el = math.radians(-38 + 76 * h(1)), math.radians(9 + 48 * h(2)); s = 0.18 + 0.32 * h(3) ** 2
+        b = block(f"{name}{k}", (s, s, s), (75 * math.sin(az) * math.cos(el), 75 * math.cos(az) * math.cos(el), 75 * math.sin(el)), 0, m, root, c)
+        b.rotation_euler = (0.6, 0.78, az); b.visible_shadow = False
+    return root
+
+def book(name, title="GRAVEL"):
+    """a fat grey book, 0.5 x 0.62 m, cover toward -y; root at its centre"""
+    c = col("Props"); root = empty(name, coll=c)
+    block(f"{name}_cover", (0.5, 0.04, 0.62), (0, -0.07, 0), 0.015, mat("bookGrey", "#8b8d90", 0.8), root, c)
+    block(f"{name}_back", (0.5, 0.04, 0.62), (0, 0.07, 0), 0.015, mat("bookGrey", "#8b8d90", 0.8), root, c)
+    block(f"{name}_spine", (0.04, 0.17, 0.62), (-0.24, 0, 0), 0.015, mat("bookSpine", "#6f7174", 0.8), root, c)
+    block(f"{name}_pages", (0.45, 0.11, 0.57), (0.01, 0, 0), 0.01, mat("paper", "#f7f3e4", 0.8), root, c)
+    block(f"{name}_label", (0.42, 0.02, 0.17), (0, -0.09, 0.14), 0.01, mat("paper", "#f7f3e4", 0.8), root, c)
+    for txt, z, sz in ((title, 0.14, 0.105), ("VOLUME 1", -0.08, 0.06), ("(OF 90)", -0.17, 0.05)):
+        cu = bpy.data.curves.new(f"{name}_t{z}", "FONT"); cu.body = txt; cu.align_x = cu.align_y = "CENTER"; cu.size = sz; cu.extrude = 0.003
+        o = bpy.data.objects.new(f"{name}_t{z}", cu); c.objects.link(o); o.parent = root
+        o.location = (0, -0.105 if z > 0 else -0.095, z); o.rotation_euler = (math.radians(90), 0, 0)
+        cu.materials.append(mat("ink_#1d1a22", "#1d1a22", 0.5))
+    return root
+
+def jail(x0, y0):
+    """a one-cell town jail whose barred front is at y0 (faces -y); the empty JailBars hinges the bars at the left; book shelf top z 1.0"""
+    c = col("Set"); st, dk = mat("jailStone", "#9a9ca6", 0.9), mat("jailDark", "#5a5d6a", 0.9)
+    block("jail_floor", (3.6, 3, 0.12), (x0, y0 + 1.5, 0.06), 0, dk, coll=c)
+    block("jail_back", (3.6, 0.2, 3.2), (x0, y0 + 3.0, 1.6), 0, dk, coll=c)
+    for sx in (-1, 1):
+        block(f"jail_side{sx}", (0.2, 3, 3.2), (x0 + sx * 1.8, y0 + 1.5, 1.6), 0, dk, coll=c)
+        block(f"jail_front{sx}", (0.8, 0.3, 3.2), (x0 + sx * 1.6, y0, 1.6), 0.04, st, coll=c)
+    block("jail_top", (4.2, 3.4, 0.9), (x0, y0 + 1.45, 3.35), 0.05, st, coll=c)
+    for k in range(5): block(f"jail_cren{k}", (0.5, 0.4, 0.4), (x0 - 1.8 + k * 0.9, y0 - 0.05, 3.95), 0.03, st, coll=c)
+    block("jail_shelf", (0.8, 0.6, 0.9), (x0, y0 + 1.1, 0.56), 0.03, mat("wood", "#8a5a34", 0.6), coll=c)
+    b = empty("JailBars", (x0 - 1.2, y0 - 0.02, 0), coll=c); mt = mat("barMetal", "#3c3f48", 0.3)
+    for k in range(7): block(f"jail_bar{k}", (0.07, 0.07, 2.7), (0.12 + k * 0.36, 0, 1.45), 0.02, mt, b, c)
+    for z in (0.25, 2.72): block(f"jail_rail{z}", (2.4, 0.09, 0.09), (1.2, 0, z), 0.02, mt, b, c)
+    L = bpy.data.lights.new("jail_light", "POINT"); L.energy = 45; L.color = srgb("#ffe2a8"); L.shadow_soft_size = 0.3
+    if hasattr(L, "use_custom_distance"): L.use_custom_distance = True; L.cutoff_distance = 8
+    o = bpy.data.objects.new("jail_light", L); c.objects.link(o); o.location = (x0, y0 + 0.7, 2.6)
+
+def coffee(name):
+    """a mug of coffee ~0.2 m tall; root at its base"""
+    c = col("Props"); r = empty(name, coll=c)
+    block(f"{name}_mug", (0.17, 0.17, 0.2), (0, 0, 0.1), 0.04, mat("mugWhite", "#ffffff", 0.3), r, c)
+    block(f"{name}_cof", (0.13, 0.13, 0.02), (0, 0, 0.2), 0.02, mat("coffeeBrown", "#4a2a16", 0.2), r, c)
+    block(f"{name}_han", (0.06, 0.04, 0.1), (0.11, 0, 0.1), 0.015, mat("mugWhite", "#ffffff", 0.3), r, c)
+    return r
+
+def clothespin(name):
+    """a wooden clothespin biting a mouth: long axis x -> points toward -y; root at the jaws"""
+    c = col("Props"); r = empty(name, coll=c); w = mat("pinWood", "#e0b070", 0.6)
+    for s in (-1, 1):
+        b = block(f"{name}_leg{s}", (0.075, 0.26, 0.032), (0, -0.12, s * 0.034), 0.01, w, r, c); b.rotation_euler[0] = -s * 0.12
+    block(f"{name}_spring", (0.095, 0.035, 0.085), (0, -0.09, 0), 0.012, mat("metalGrey", "#8d949c", 0.25), r, c)
+    return r
+
+def high_chair(name, x, y):
+    """a baby's high chair facing -y, seat z 0.75, tray z 0.92"""
+    c = col("Set"); w = mat("chairMint", "#7fd0c0", 0.5)
+    block(f"{name}_seat", (0.5, 0.45, 0.08), (x, y, 0.71), 0.02, w, coll=c)
+    block(f"{name}_back", (0.5, 0.07, 0.62), (x, y + 0.24, 1.0), 0.04, w, coll=c)
+    block(f"{name}_tray", (0.66, 0.3, 0.05), (x, y - 0.36, 0.9), 0.02, mat("trim_#ffffff", "#ffffff", 0.5), coll=c)
+    for sx in (-1, 1):
+        for sy in (-1, 1): block(f"{name}_leg{sx}{sy}", (0.06, 0.06, 0.72), (x + sx * 0.23, y + sy * 0.2, 0.35), 0.01, w, coll=c)
+        block(f"{name}_arm{sx}", (0.05, 0.5, 0.05), (x + sx * 0.27, y - 0.1, 0.9), 0.01, w, coll=c)
+
+def ice_block(name, size=(0.95, 0.95, 1.0)):
+    """a see-through block of ice; root at its base"""
+    c = col("Props"); r = empty(name, coll=c); m = mat("iceClear", "#a8dcff", 0.08, spec=0.9)
+    m.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.42
+    if hasattr(m, "surface_render_method"): m.surface_render_method = "BLENDED"
+    b = block(f"{name}_b", size, (0, 0, size[2] / 2), 0.07, m, r, c); b.visible_shadow = False
+    for k in range(5): block(f"{name}_ic{k}", (0.07, 0.07, 0.22 + 0.1 * (k % 3)), (-0.4 + 0.2 * k, -size[1] / 2 - 0.03, -0.1), 0.03, mat("icicle", "#d8f1ff", 0.1), r, c)
+    return r
+
+def bucket(name):
+    """a tin bucket, opening up (+z); root at its middle"""
+    c = col("Props"); r = empty(name, coll=c)
+    block(f"{name}_b", (0.36, 0.36, 0.36), (0, 0, 0), 0.04, mat("tinBlue", "#4a7fc0", 0.3), r, c)
+    block(f"{name}_w", (0.3, 0.3, 0.02), (0, 0, 0.18), 0.01, mat("waterBlue", "#7cc8f4", 0.1), r, c)
+    return r

@@ -1,0 +1,1587 @@
+[
+ {
+  "word": "In",
+  "start": 0.01,
+  "end": 0.12
+ },
+ {
+  "word": "this",
+  "start": 0.12,
+  "end": 0.26
+ },
+ {
+  "word": "town,",
+  "start": 0.26,
+  "end": 0.6
+ },
+ {
+  "word": "every",
+  "start": 0.6,
+  "end": 0.88
+ },
+ {
+  "word": "time",
+  "start": 0.88,
+  "end": 1.12
+ },
+ {
+  "word": "you",
+  "start": 1.12,
+  "end": 1.28
+ },
+ {
+  "word": "yawn,",
+  "start": 1.28,
+  "end": 1.66
+ },
+ {
+  "word": "the",
+  "start": 1.79,
+  "end": 1.9
+ },
+ {
+  "word": "sun",
+  "start": 1.9,
+  "end": 2.14
+ },
+ {
+  "word": "goes",
+  "start": 2.14,
+  "end": 2.4
+ },
+ {
+  "word": "out.",
+  "start": 2.4,
+  "end": 2.71
+ },
+ {
+  "word": "You",
+  "start": 2.76,
+  "end": 2.84
+ },
+ {
+  "word": "see,",
+  "start": 2.84,
+  "end": 2.98
+ },
+ {
+  "word": "one",
+  "start": 2.98,
+  "end": 3.22
+ },
+ {
+  "word": "yawn",
+  "start": 3.22,
+  "end": 3.48
+ },
+ {
+  "word": "makes",
+  "start": 3.48,
+  "end": 3.68
+ },
+ {
+  "word": "one",
+  "start": 3.68,
+  "end": 3.9
+ },
+ {
+  "word": "hour",
+  "start": 3.9,
+  "end": 4.06
+ },
+ {
+  "word": "of",
+  "start": 4.06,
+  "end": 4.2
+ },
+ {
+  "word": "night.",
+  "start": 4.2,
+  "end": 4.5
+ },
+ {
+  "word": "Click!",
+  "start": 4.5,
+  "end": 4.74
+ },
+ {
+  "word": "Pitch",
+  "start": 4.74,
+  "end": 5.04
+ },
+ {
+  "word": "dark,",
+  "start": 5.04,
+  "end": 5.38
+ },
+ {
+  "word": "and",
+  "start": 5.38,
+  "end": 5.62
+ },
+ {
+  "word": "yawns",
+  "start": 5.62,
+  "end": 6.04
+ },
+ {
+  "word": "are",
+  "start": 6.04,
+  "end": 6.1
+ },
+ {
+  "word": "catching.",
+  "start": 6.1,
+  "end": 6.45
+ },
+ {
+  "word": "So",
+  "start": 6.55,
+  "end": 6.68
+ },
+ {
+  "word": "nobody",
+  "start": 6.68,
+  "end": 6.94
+ },
+ {
+  "word": "here",
+  "start": 6.94,
+  "end": 7.24
+ },
+ {
+  "word": "yawns,",
+  "start": 7.24,
+  "end": 7.8
+ },
+ {
+  "word": "ever.",
+  "start": 7.8,
+  "end": 8.08
+ },
+ {
+  "word": "The",
+  "start": 8.42,
+  "end": 8.5
+ },
+ {
+  "word": "teacher",
+  "start": 8.5,
+  "end": 8.7
+ },
+ {
+  "word": "drinks",
+  "start": 8.7,
+  "end": 9.0
+ },
+ {
+  "word": "eleven",
+  "start": 9.0,
+  "end": 9.26
+ },
+ {
+  "word": "cups",
+  "start": 9.26,
+  "end": 9.48
+ },
+ {
+  "word": "of",
+  "start": 9.48,
+  "end": 9.62
+ },
+ {
+  "word": "coffee",
+  "start": 9.66,
+  "end": 9.96
+ },
+ {
+  "word": "before",
+  "start": 9.96,
+  "end": 10.24
+ },
+ {
+  "word": "breakfast.",
+  "start": 10.24,
+  "end": 10.68
+ },
+ {
+  "word": "The",
+  "start": 10.68,
+  "end": 10.88
+ },
+ {
+  "word": "mailman",
+  "start": 10.88,
+  "end": 11.22
+ },
+ {
+  "word": "keeps",
+  "start": 11.22,
+  "end": 11.42
+ },
+ {
+  "word": "his",
+  "start": 11.42,
+  "end": 11.58
+ },
+ {
+  "word": "mouth",
+  "start": 11.58,
+  "end": 11.72
+ },
+ {
+  "word": "shut",
+  "start": 11.72,
+  "end": 11.94
+ },
+ {
+  "word": "with",
+  "start": 11.94,
+  "end": 12.08
+ },
+ {
+  "word": "a",
+  "start": 12.08,
+  "end": 12.18
+ },
+ {
+  "word": "clothespin.",
+  "start": 12.18,
+  "end": 12.69
+ },
+ {
+  "word": "And",
+  "start": 12.92,
+  "end": 13.0
+ },
+ {
+  "word": "the",
+  "start": 13.0,
+  "end": 13.08
+ },
+ {
+  "word": "most",
+  "start": 13.08,
+  "end": 13.2
+ },
+ {
+  "word": "boring",
+  "start": 13.2,
+  "end": 13.44
+ },
+ {
+  "word": "book",
+  "start": 13.44,
+  "end": 13.64
+ },
+ {
+  "word": "in",
+  "start": 13.64,
+  "end": 13.76
+ },
+ {
+  "word": "town,",
+  "start": 13.76,
+  "end": 14.06
+ },
+ {
+  "word": "it's",
+  "start": 14.06,
+  "end": 14.36
+ },
+ {
+  "word": "in",
+  "start": 14.36,
+  "end": 14.48
+ },
+ {
+  "word": "jail.",
+  "start": 14.48,
+  "end": 14.77
+ },
+ {
+  "word": "But",
+  "start": 15.0,
+  "end": 15.08
+ },
+ {
+  "word": "my",
+  "start": 15.08,
+  "end": 15.2
+ },
+ {
+  "word": "baby",
+  "start": 15.2,
+  "end": 15.42
+ },
+ {
+  "word": "sister,",
+  "start": 15.42,
+  "end": 15.82
+ },
+ {
+  "word": "Mia,",
+  "start": 15.82,
+  "end": 16.09
+ },
+ {
+  "word": "Mia",
+  "start": 16.21,
+  "end": 16.42
+ },
+ {
+  "word": "is",
+  "start": 16.42,
+  "end": 16.62
+ },
+ {
+  "word": "one.",
+  "start": 16.62,
+  "end": 16.89
+ },
+ {
+  "word": "Babies",
+  "start": 17.14,
+  "end": 17.44
+ },
+ {
+  "word": "can't",
+  "start": 17.44,
+  "end": 17.68
+ },
+ {
+  "word": "read",
+  "start": 17.68,
+  "end": 17.84
+ },
+ {
+  "word": "laws.",
+  "start": 17.84,
+  "end": 18.27
+ },
+ {
+  "word": "Then,",
+  "start": 18.65,
+  "end": 19.0
+ },
+ {
+  "word": "on",
+  "start": 19.0,
+  "end": 19.24
+ },
+ {
+  "word": "my",
+  "start": 19.24,
+  "end": 19.41
+ },
+ {
+  "word": "tenth",
+  "start": 19.42,
+  "end": 19.7
+ },
+ {
+  "word": "birthday,",
+  "start": 19.7,
+  "end": 20.06
+ },
+ {
+  "word": "at",
+  "start": 20.06,
+  "end": 20.26
+ },
+ {
+  "word": "twelve",
+  "start": 20.28,
+  "end": 20.46
+ },
+ {
+  "word": "o'clock",
+  "start": 20.46,
+  "end": 20.73
+ },
+ {
+  "word": "noon,",
+  "start": 20.76,
+  "end": 21.08
+ },
+ {
+  "word": "Mia",
+  "start": 21.08,
+  "end": 21.32
+ },
+ {
+  "word": "opened",
+  "start": 21.32,
+  "end": 21.58
+ },
+ {
+  "word": "her",
+  "start": 21.58,
+  "end": 21.73
+ },
+ {
+  "word": "tiny",
+  "start": 21.74,
+  "end": 21.98
+ },
+ {
+  "word": "little",
+  "start": 21.98,
+  "end": 22.18
+ },
+ {
+  "word": "mouth.",
+  "start": 22.18,
+  "end": 22.45
+ },
+ {
+  "word": "Aaaah",
+  "start": 22.9,
+  "end": 23.51
+ },
+ {
+  "word": "click,",
+  "start": 23.63,
+  "end": 23.96
+ },
+ {
+  "word": "night.",
+  "start": 24.16,
+  "end": 24.53
+ },
+ {
+  "word": "One",
+  "start": 24.93,
+  "end": 25.08
+ },
+ {
+  "word": "hour,",
+  "start": 25.08,
+  "end": 25.39
+ },
+ {
+  "word": "said",
+  "start": 25.6,
+  "end": 25.74
+ },
+ {
+  "word": "Dad.",
+  "start": 25.74,
+  "end": 26.05
+ },
+ {
+  "word": "No",
+  "start": 26.22,
+  "end": 26.36
+ },
+ {
+  "word": "problem.",
+  "start": 26.36,
+  "end": 26.72
+ },
+ {
+  "word": "Then",
+  "start": 26.82,
+  "end": 26.94
+ },
+ {
+  "word": "Dad",
+  "start": 26.94,
+  "end": 27.16
+ },
+ {
+  "word": "yawned.",
+  "start": 27.16,
+  "end": 27.56
+ },
+ {
+  "word": "Click,",
+  "start": 27.58,
+  "end": 27.83
+ },
+ {
+  "word": "two",
+  "start": 27.9,
+  "end": 28.12
+ },
+ {
+  "word": "hours.",
+  "start": 28.12,
+  "end": 28.52
+ },
+ {
+  "word": "Mom",
+  "start": 28.52,
+  "end": 28.8
+ },
+ {
+  "word": "yawned.",
+  "start": 28.8,
+  "end": 29.26
+ },
+ {
+  "word": "Three,",
+  "start": 29.26,
+  "end": 29.52
+ },
+ {
+  "word": "the",
+  "start": 29.52,
+  "end": 29.86
+ },
+ {
+  "word": "mailman.",
+  "start": 29.86,
+  "end": 30.34
+ },
+ {
+  "word": "Four,",
+  "start": 30.34,
+  "end": 30.74
+ },
+ {
+  "word": "then",
+  "start": 30.74,
+  "end": 30.96
+ },
+ {
+  "word": "the",
+  "start": 30.96,
+  "end": 31.06
+ },
+ {
+  "word": "whole",
+  "start": 31.06,
+  "end": 31.2
+ },
+ {
+  "word": "street.",
+  "start": 31.2,
+  "end": 31.49
+ },
+ {
+  "word": "Ten",
+  "start": 31.73,
+  "end": 32.03
+ },
+ {
+  "word": "Fifty",
+  "start": 32.26,
+  "end": 32.62
+ },
+ {
+  "word": "A hundred",
+  "start": 32.74,
+  "end": 33.1
+ },
+ {
+  "word": "nobody",
+  "start": 33.1,
+  "end": 33.42
+ },
+ {
+  "word": "yawn!",
+  "start": 33.42,
+  "end": 34.18
+ },
+ {
+  "word": "yelled",
+  "start": 34.18,
+  "end": 34.28
+ },
+ {
+  "word": "the",
+  "start": 34.28,
+  "end": 34.44
+ },
+ {
+  "word": "mayor.",
+  "start": 34.44,
+  "end": 34.68
+ },
+ {
+  "word": "And",
+  "start": 34.79,
+  "end": 34.98
+ },
+ {
+  "word": "then",
+  "start": 34.98,
+  "end": 35.1
+ },
+ {
+  "word": "he",
+  "start": 35.1,
+  "end": 35.22
+ },
+ {
+  "word": "yawned.",
+  "start": 35.22,
+  "end": 35.6
+ },
+ {
+  "word": "It",
+  "start": 35.6,
+  "end": 35.66
+ },
+ {
+  "word": "got",
+  "start": 35.64,
+  "end": 35.76
+ },
+ {
+  "word": "cold,",
+  "start": 35.76,
+  "end": 36.1
+ },
+ {
+  "word": "the",
+  "start": 36.16,
+  "end": 36.22
+ },
+ {
+  "word": "flowers",
+  "start": 36.22,
+  "end": 36.48
+ },
+ {
+  "word": "closed.",
+  "start": 36.48,
+  "end": 36.89
+ },
+ {
+  "word": "My",
+  "start": 37.12,
+  "end": 37.22
+ },
+ {
+  "word": "birthday",
+  "start": 37.22,
+  "end": 37.48
+ },
+ {
+  "word": "cake",
+  "start": 37.48,
+  "end": 37.78
+ },
+ {
+  "word": "froze",
+  "start": 37.78,
+  "end": 38.0
+ },
+ {
+  "word": "solid,",
+  "start": 38.0,
+  "end": 38.4
+ },
+ {
+  "word": "so",
+  "start": 38.59,
+  "end": 38.7
+ },
+ {
+  "word": "everybody",
+  "start": 38.7,
+  "end": 38.96
+ },
+ {
+  "word": "tried",
+  "start": 38.96,
+  "end": 39.22
+ },
+ {
+  "word": "to",
+  "start": 39.22,
+  "end": 39.36
+ },
+ {
+  "word": "stay",
+  "start": 39.36,
+  "end": 39.5
+ },
+ {
+  "word": "awake.",
+  "start": 39.5,
+  "end": 39.76
+ },
+ {
+  "word": "They",
+  "start": 39.76,
+  "end": 39.98
+ },
+ {
+  "word": "jumped,",
+  "start": 39.98,
+  "end": 40.36
+ },
+ {
+  "word": "they",
+  "start": 40.59,
+  "end": 40.68
+ },
+ {
+  "word": "danced,",
+  "start": 40.68,
+  "end": 41.0
+ },
+ {
+  "word": "they",
+  "start": 41.02,
+  "end": 41.22
+ },
+ {
+  "word": "poured",
+  "start": 41.22,
+  "end": 41.42
+ },
+ {
+  "word": "cold",
+  "start": 41.42,
+  "end": 41.7
+ },
+ {
+  "word": "water",
+  "start": 41.7,
+  "end": 41.96
+ },
+ {
+  "word": "on",
+  "start": 41.96,
+  "end": 42.12
+ },
+ {
+  "word": "their",
+  "start": 42.12,
+  "end": 42.24
+ },
+ {
+  "word": "heads.",
+  "start": 42.24,
+  "end": 42.5
+ },
+ {
+  "word": "But",
+  "start": 42.5,
+  "end": 42.74
+ },
+ {
+  "word": "the",
+  "start": 42.74,
+  "end": 42.84
+ },
+ {
+  "word": "more",
+  "start": 42.84,
+  "end": 43.0
+ },
+ {
+  "word": "tired",
+  "start": 43.0,
+  "end": 43.26
+ },
+ {
+  "word": "they",
+  "start": 43.26,
+  "end": 43.44
+ },
+ {
+  "word": "got,",
+  "start": 43.44,
+  "end": 43.71
+ },
+ {
+  "word": "the",
+  "start": 43.74,
+  "end": 43.82
+ },
+ {
+  "word": "more",
+  "start": 43.82,
+  "end": 43.96
+ },
+ {
+  "word": "they",
+  "start": 43.96,
+  "end": 44.12
+ },
+ {
+  "word": "yawned.",
+  "start": 44.12,
+  "end": 44.58
+ },
+ {
+  "word": "A",
+  "start": 44.64,
+  "end": 44.71
+ },
+ {
+  "word": "thousand",
+  "start": 44.76,
+  "end": 45.14
+ },
+ {
+  "word": "hours",
+  "start": 45.14,
+  "end": 45.6
+ },
+ {
+  "word": "of",
+  "start": 45.6,
+  "end": 45.9
+ },
+ {
+  "word": "night.",
+  "start": 45.9,
+  "end": 46.28
+ },
+ {
+  "word": "Then,",
+  "start": 46.66,
+  "end": 46.92
+ },
+ {
+  "word": "Mia",
+  "start": 46.92,
+  "end": 47.18
+ },
+ {
+  "word": "grabbed",
+  "start": 47.18,
+  "end": 47.46
+ },
+ {
+  "word": "my",
+  "start": 47.46,
+  "end": 47.68
+ },
+ {
+  "word": "finger.",
+  "start": 47.68,
+  "end": 47.99
+ },
+ {
+  "word": "Her",
+  "start": 48.18,
+  "end": 48.26
+ },
+ {
+  "word": "little",
+  "start": 48.26,
+  "end": 48.4
+ },
+ {
+  "word": "hand",
+  "start": 48.4,
+  "end": 48.68
+ },
+ {
+  "word": "was",
+  "start": 48.68,
+  "end": 48.84
+ },
+ {
+  "word": "freezing.",
+  "start": 48.84,
+  "end": 49.27
+ },
+ {
+  "word": "I",
+  "start": 49.48,
+  "end": 49.58
+ },
+ {
+  "word": "ran",
+  "start": 49.58,
+  "end": 49.74
+ },
+ {
+  "word": "to",
+  "start": 49.74,
+  "end": 49.86
+ },
+ {
+  "word": "the",
+  "start": 49.86,
+  "end": 49.95
+ },
+ {
+  "word": "town",
+  "start": 49.96,
+  "end": 50.16
+ },
+ {
+  "word": "law.",
+  "start": 50.16,
+  "end": 50.46
+ },
+ {
+  "word": "And",
+  "start": 50.61,
+  "end": 50.68
+ },
+ {
+  "word": "at",
+  "start": 50.68,
+  "end": 50.75
+ },
+ {
+  "word": "the",
+  "start": 50.76,
+  "end": 50.86
+ },
+ {
+  "word": "very",
+  "start": 50.86,
+  "end": 51.04
+ },
+ {
+  "word": "bottom,",
+  "start": 51.04,
+  "end": 51.28
+ },
+ {
+  "word": "in",
+  "start": 51.28,
+  "end": 51.53
+ },
+ {
+  "word": "tiny",
+  "start": 51.54,
+  "end": 51.76
+ },
+ {
+  "word": "letters,",
+  "start": 51.76,
+  "end": 52.08
+ },
+ {
+  "word": "it",
+  "start": 52.08,
+  "end": 52.18
+ },
+ {
+  "word": "said,",
+  "start": 52.18,
+  "end": 52.41
+ },
+ {
+  "word": "the",
+  "start": 52.56,
+  "end": 52.66
+ },
+ {
+  "word": "sun",
+  "start": 52.66,
+  "end": 52.82
+ },
+ {
+  "word": "wakes",
+  "start": 52.82,
+  "end": 53.02
+ },
+ {
+  "word": "up",
+  "start": 53.02,
+  "end": 53.19
+ },
+ {
+  "word": "when",
+  "start": 53.2,
+  "end": 53.32
+ },
+ {
+  "word": "the",
+  "start": 53.32,
+  "end": 53.41
+ },
+ {
+  "word": "town",
+  "start": 53.42,
+  "end": 53.6
+ },
+ {
+  "word": "wakes",
+  "start": 53.6,
+  "end": 53.8
+ },
+ {
+  "word": "up.",
+  "start": 53.8,
+  "end": 53.96
+ },
+ {
+  "word": "Wait,",
+  "start": 54.24,
+  "end": 54.54
+ },
+ {
+  "word": "we",
+  "start": 54.54,
+  "end": 54.78
+ },
+ {
+  "word": "can't",
+  "start": 54.78,
+  "end": 54.98
+ },
+ {
+  "word": "wake",
+  "start": 54.98,
+  "end": 55.06
+ },
+ {
+  "word": "up.",
+  "start": 55.06,
+  "end": 55.28
+ },
+ {
+  "word": "Nobody",
+  "start": 55.42,
+  "end": 55.62
+ },
+ {
+  "word": "ever",
+  "start": 55.62,
+  "end": 55.8
+ },
+ {
+  "word": "went",
+  "start": 55.8,
+  "end": 55.92
+ },
+ {
+  "word": "to",
+  "start": 55.92,
+  "end": 56.04
+ },
+ {
+  "word": "sleep.",
+  "start": 56.04,
+  "end": 56.26
+ },
+ {
+  "word": "So",
+  "start": 56.7,
+  "end": 56.8
+ },
+ {
+  "word": "I",
+  "start": 56.8,
+  "end": 56.94
+ },
+ {
+  "word": "ran",
+  "start": 56.94,
+  "end": 57.12
+ },
+ {
+  "word": "to",
+  "start": 57.12,
+  "end": 57.26
+ },
+ {
+  "word": "the",
+  "start": 57.26,
+  "end": 57.38
+ },
+ {
+  "word": "jail.",
+  "start": 57.38,
+  "end": 57.7
+ },
+ {
+  "word": "And",
+  "start": 58.12,
+  "end": 58.2
+ },
+ {
+  "word": "I",
+  "start": 58.2,
+  "end": 58.3
+ },
+ {
+  "word": "broke",
+  "start": 58.3,
+  "end": 58.46
+ },
+ {
+  "word": "out",
+  "start": 58.46,
+  "end": 58.62
+ },
+ {
+  "word": "the",
+  "start": 58.62,
+  "end": 58.76
+ },
+ {
+  "word": "book.",
+  "start": 58.76,
+  "end": 58.92
+ },
+ {
+  "word": "I",
+  "start": 58.94,
+  "end": 59.2
+ },
+ {
+  "word": "climbed",
+  "start": 59.2,
+  "end": 59.46
+ },
+ {
+  "word": "on",
+  "start": 59.46,
+  "end": 59.66
+ },
+ {
+  "word": "a",
+  "start": 59.66,
+  "end": 59.78
+ },
+ {
+  "word": "chair",
+  "start": 59.78,
+  "end": 59.98
+ },
+ {
+  "word": "and",
+  "start": 59.98,
+  "end": 60.16
+ },
+ {
+  "word": "I",
+  "start": 60.16,
+  "end": 60.3
+ },
+ {
+  "word": "read",
+  "start": 60.3,
+  "end": 60.48
+ },
+ {
+  "word": "it",
+  "start": 60.48,
+  "end": 60.57
+ },
+ {
+  "word": "to",
+  "start": 60.6,
+  "end": 60.68
+ },
+ {
+  "word": "the",
+  "start": 60.68,
+  "end": 60.78
+ },
+ {
+  "word": "whole",
+  "start": 60.78,
+  "end": 60.98
+ },
+ {
+  "word": "town.",
+  "start": 60.98,
+  "end": 61.43
+ },
+ {
+  "word": "Chapter",
+  "start": 61.9,
+  "end": 62.04
+ },
+ {
+  "word": "one,",
+  "start": 62.04,
+  "end": 62.6
+ },
+ {
+  "word": "gravel,",
+  "start": 62.6,
+  "end": 62.88
+ },
+ {
+  "word": "thud,",
+  "start": 62.88,
+  "end": 63.31
+ },
+ {
+  "word": "the",
+  "start": 63.48,
+  "end": 63.56
+ },
+ {
+  "word": "mailman,",
+  "start": 63.56,
+  "end": 64.05
+ },
+ {
+  "word": "thud,",
+  "start": 64.28,
+  "end": 64.52
+ },
+ {
+  "word": "the",
+  "start": 64.71,
+  "end": 64.78
+ },
+ {
+  "word": "mayor,",
+  "start": 64.78,
+  "end": 65.08
+ },
+ {
+  "word": "Mom,",
+  "start": 65.23,
+  "end": 65.59
+ },
+ {
+  "word": "Dad,",
+  "start": 65.76,
+  "end": 66.12
+ },
+ {
+  "word": "thud,",
+  "start": 66.44,
+  "end": 66.68
+ },
+ {
+  "word": "thud,",
+  "start": 66.9,
+  "end": 67.18
+ },
+ {
+  "word": "thud.",
+  "start": 67.39,
+  "end": 67.64
+ },
+ {
+  "word": "Then",
+  "start": 67.97,
+  "end": 68.14
+ },
+ {
+  "word": "the",
+  "start": 68.14,
+  "end": 68.32
+ },
+ {
+  "word": "book",
+  "start": 68.32,
+  "end": 68.46
+ },
+ {
+  "word": "got",
+  "start": 68.48,
+  "end": 68.68
+ },
+ {
+  "word": "heavy.",
+  "start": 68.68,
+  "end": 69.0
+ },
+ {
+  "word": "And",
+  "start": 69.0,
+  "end": 69.18
+ },
+ {
+  "word": "then,",
+  "start": 69.18,
+  "end": 69.56
+ },
+ {
+  "word": "me,",
+  "start": 69.84,
+  "end": 70.09
+ },
+ {
+  "word": "silence.",
+  "start": 70.62,
+  "end": 70.96
+ },
+ {
+  "word": "Then",
+  "start": 71.13,
+  "end": 71.26
+ },
+ {
+  "word": "Mia",
+  "start": 71.26,
+  "end": 71.42
+ },
+ {
+  "word": "opened",
+  "start": 71.42,
+  "end": 71.7
+ },
+ {
+  "word": "one",
+  "start": 71.7,
+  "end": 71.88
+ },
+ {
+  "word": "eye",
+  "start": 71.88,
+  "end": 72.12
+ },
+ {
+  "word": "and",
+  "start": 72.12,
+  "end": 72.28
+ },
+ {
+  "word": "she",
+  "start": 72.28,
+  "end": 72.4
+ },
+ {
+  "word": "giggled.",
+  "start": 72.4,
+  "end": 72.71
+ },
+ {
+  "word": "Dad",
+  "start": 72.84,
+  "end": 72.98
+ },
+ {
+  "word": "woke",
+  "start": 72.98,
+  "end": 73.12
+ },
+ {
+  "word": "up,",
+  "start": 73.12,
+  "end": 73.31
+ },
+ {
+  "word": "Mom",
+  "start": 73.48,
+  "end": 73.7
+ },
+ {
+  "word": "woke",
+  "start": 73.7,
+  "end": 73.89
+ },
+ {
+  "word": "up,",
+  "start": 73.9,
+  "end": 74.06
+ },
+ {
+  "word": "everybody",
+  "start": 74.19,
+  "end": 74.4
+ },
+ {
+  "word": "woke",
+  "start": 74.4,
+  "end": 74.76
+ },
+ {
+  "word": "up.",
+  "start": 74.76,
+  "end": 74.94
+ },
+ {
+  "word": "And",
+  "start": 75.12,
+  "end": 75.26
+ },
+ {
+  "word": "click,",
+  "start": 75.26,
+  "end": 75.55
+ },
+ {
+  "word": "the",
+  "start": 75.86,
+  "end": 75.94
+ },
+ {
+  "word": "sun",
+  "start": 75.94,
+  "end": 76.12
+ },
+ {
+  "word": "came",
+  "start": 76.12,
+  "end": 76.34
+ },
+ {
+  "word": "back",
+  "start": 76.34,
+  "end": 76.55
+ },
+ {
+  "word": "on.",
+  "start": 76.56,
+  "end": 76.88
+ },
+ {
+  "word": "I",
+  "start": 76.88,
+  "end": 77.08
+ },
+ {
+  "word": "finally",
+  "start": 77.08,
+  "end": 77.32
+ },
+ {
+  "word": "got",
+  "start": 77.32,
+  "end": 77.48
+ },
+ {
+  "word": "my",
+  "start": 77.48,
+  "end": 77.62
+ },
+ {
+  "word": "cake.",
+  "start": 77.62,
+  "end": 77.85
+ },
+ {
+  "word": "Now",
+  "start": 77.91,
+  "end": 78.08
+ },
+ {
+  "word": "every",
+  "start": 78.08,
+  "end": 78.28
+ },
+ {
+  "word": "night,",
+  "start": 78.28,
+  "end": 78.56
+ },
+ {
+  "word": "the",
+  "start": 78.56,
+  "end": 78.64
+ },
+ {
+  "word": "whole",
+  "start": 78.64,
+  "end": 78.82
+ },
+ {
+  "word": "town",
+  "start": 78.82,
+  "end": 79.08
+ },
+ {
+  "word": "yawns",
+  "start": 79.08,
+  "end": 79.46
+ },
+ {
+  "word": "together.",
+  "start": 79.46,
+  "end": 79.8
+ },
+ {
+  "word": "On",
+  "start": 80.03,
+  "end": 80.18
+ },
+ {
+  "word": "purpose.",
+  "start": 80.18,
+  "end": 80.48
+ },
+ {
+  "word": "And",
+  "start": 80.48,
+  "end": 80.64
+ },
+ {
+  "word": "I",
+  "start": 80.64,
+  "end": 80.74
+ },
+ {
+  "word": "read",
+  "start": 80.74,
+  "end": 80.88
+ },
+ {
+  "word": "them",
+  "start": 80.88,
+  "end": 81.08
+ },
+ {
+  "word": "the",
+  "start": 81.08,
+  "end": 81.18
+ },
+ {
+  "word": "gravel",
+  "start": 81.18,
+  "end": 81.38
+ },
+ {
+  "word": "book.",
+  "start": 81.38,
+  "end": 81.6
+ },
+ {
+  "word": "Nobody",
+  "start": 81.6,
+  "end": 81.86
+ },
+ {
+  "word": "has",
+  "start": 81.86,
+  "end": 82.08
+ },
+ {
+  "word": "ever",
+  "start": 82.08,
+  "end": 82.28
+ },
+ {
+  "word": "heard",
+  "start": 82.28,
+  "end": 82.52
+ },
+ {
+  "word": "chapter",
+  "start": 82.52,
+  "end": 82.72
+ },
+ {
+  "word": "two.",
+  "start": 82.74,
+  "end": 83.1
+ },
+ {
+  "word": "Hey,",
+  "start": 83.1,
+  "end": 83.45
+ },
+ {
+  "word": "did",
+  "start": 83.61,
+  "end": 83.7
+ },
+ {
+  "word": "you",
+  "start": 83.7,
+  "end": 83.84
+ },
+ {
+  "word": "just",
+  "start": 83.84,
+  "end": 84.02
+ },
+ {
+  "word": "yawn?",
+  "start": 84.02,
+  "end": 84.41
+ }
+]
