@@ -2,8 +2,9 @@
 
 Format: "In This Town" short (original fiction, target ~80-90 s at 1.35x, vertical 1080x1920, one-word captions, a cut every 1.5-3 s).
 Hero: Leo from town/engine/blocky.py (red hoodie, brown fringe, blue jeans), told in FIRST PERSON (no HERO_READY.md yet).
-Status: daily morning short, 2026-12-15 (scheduled run). SCRIPT ONLY: drive C: had 759 MB free (the render needs 1 GB),
-so the run stopped before the voice take. No ElevenLabs credits spent.
+Status: script written 2026-12-15 (that run stopped: C: was full); produced as the 2026-12-20 morning short (the run started late, 19:57).
+Voice: one Adam take (909 credits), tightened 0.35 s, 1.35x with pitch: 83.0 s. The narration as recorded is in script.txt. 68 cuts, 24 fps, 720x1280 upscaled.
+Props are in drawings_props.py (dragon, eraser, crayons, papers, Scribbles, toothy cat, runaway mustache).
 Earlier rules: lies shrink, complaints rain, no thank-you hair, interrupt colour, bored animals, stuff walks, whistle snow,
 shadow walks, hum plants, brag head, door gravity, five-more-minutes freeze, not-me copies, scared white hair.
 This one is "objects coming alive": every finished drawing pops off the paper. Not on the big channels' list

@@ -1,0 +1,1672 @@
+[
+{
+"word": "In",
+"start": 0.02,
+"end": 0.12
+},
+{
+"word": "this",
+"start": 0.12,
+"end": 0.24
+},
+{
+"word": "town,",
+"start": 0.24,
+"end": 0.58
+},
+{
+"word": "everything",
+"start": 0.79,
+"end": 1.01
+},
+{
+"word": "you",
+"start": 1.04,
+"end": 1.24
+},
+{
+"word": "draw",
+"start": 1.24,
+"end": 1.42
+},
+{
+"word": "comes",
+"start": 1.42,
+"end": 1.64
+},
+{
+"word": "to",
+"start": 1.64,
+"end": 1.8
+},
+{
+"word": "life.",
+"start": 1.8,
+"end": 1.97
+},
+{
+"word": "You",
+"start": 2.1,
+"end": 2.18
+},
+{
+"word": "see,",
+"start": 2.18,
+"end": 2.36
+},
+{
+"word": "the",
+"start": 2.36,
+"end": 2.6
+},
+{
+"word": "second",
+"start": 2.6,
+"end": 2.72
+},
+{
+"word": "you",
+"start": 2.72,
+"end": 2.92
+},
+{
+"word": "finish",
+"start": 2.92,
+"end": 3.1
+},
+{
+"word": "a",
+"start": 3.1,
+"end": 3.24
+},
+{
+"word": "drawing,",
+"start": 3.24,
+"end": 3.55
+},
+{
+"word": "it",
+"start": 3.68,
+"end": 3.77
+},
+{
+"word": "pops",
+"start": 3.78,
+"end": 3.96
+},
+{
+"word": "right",
+"start": 3.98,
+"end": 4.16
+},
+{
+"word": "off",
+"start": 4.16,
+"end": 4.3
+},
+{
+"word": "the",
+"start": 4.3,
+"end": 4.4
+},
+{
+"word": "paper.",
+"start": 4.4,
+"end": 4.71
+},
+{
+"word": "Poof!",
+"start": 4.94,
+"end": 5.25
+},
+{
+"word": "And",
+"start": 5.38,
+"end": 5.46
+},
+{
+"word": "it",
+"start": 5.46,
+"end": 5.56
+},
+{
+"word": "never,",
+"start": 5.56,
+"end": 5.78
+},
+{
+"word": "ever",
+"start": 5.78,
+"end": 5.92
+},
+{
+"word": "goes",
+"start": 5.92,
+"end": 6.1
+},
+{
+"word": "away.",
+"start": 6.1,
+"end": 6.48
+},
+{
+"word": "So",
+"start": 6.66,
+"end": 6.76
+},
+{
+"word": "nobody",
+"start": 6.76,
+"end": 6.98
+},
+{
+"word": "here",
+"start": 6.98,
+"end": 7.2
+},
+{
+"word": "draws",
+"start": 7.2,
+"end": 7.44
+},
+{
+"word": "much.",
+"start": 7.44,
+"end": 7.78
+},
+{
+"word": "Kids",
+"start": 8.01,
+"end": 8.18
+},
+{
+"word": "color",
+"start": 8.18,
+"end": 8.38
+},
+{
+"word": "with",
+"start": 8.38,
+"end": 8.54
+},
+{
+"word": "their",
+"start": 8.54,
+"end": 8.66
+},
+{
+"word": "eyes",
+"start": 8.66,
+"end": 8.9
+},
+{
+"word": "shut,",
+"start": 8.9,
+"end": 9.12
+},
+{
+"word": "so",
+"start": 9.32,
+"end": 9.44
+},
+{
+"word": "nothing",
+"start": 9.44,
+"end": 9.66
+},
+{
+"word": "ever",
+"start": 9.66,
+"end": 9.84
+},
+{
+"word": "gets",
+"start": 9.84,
+"end": 9.99
+},
+{
+"word": "finished.",
+"start": 10.0,
+"end": 10.4
+},
+{
+"word": "The",
+"start": 10.4,
+"end": 10.6
+},
+{
+"word": "art",
+"start": 10.6,
+"end": 10.75
+},
+{
+"word": "teacher",
+"start": 10.76,
+"end": 10.98
+},
+{
+"word": "only",
+"start": 10.98,
+"end": 11.18
+},
+{
+"word": "lets",
+"start": 11.18,
+"end": 11.37
+},
+{
+"word": "us",
+"start": 11.38,
+"end": 11.54
+},
+{
+"word": "draw",
+"start": 11.54,
+"end": 11.7
+},
+{
+"word": "rocks,",
+"start": 11.7,
+"end": 11.98
+},
+{
+"word": "and",
+"start": 12.02,
+"end": 12.24
+},
+{
+"word": "my",
+"start": 12.24,
+"end": 12.36
+},
+{
+"word": "grandpa",
+"start": 12.36,
+"end": 12.7
+},
+{
+"word": "once",
+"start": 12.7,
+"end": 12.94
+},
+{
+"word": "doodled",
+"start": 12.94,
+"end": 13.16
+},
+{
+"word": "a",
+"start": 13.16,
+"end": 13.28
+},
+{
+"word": "mustache",
+"start": 13.28,
+"end": 13.52
+},
+{
+"word": "on",
+"start": 13.52,
+"end": 13.72
+},
+{
+"word": "a",
+"start": 13.72,
+"end": 13.82
+},
+{
+"word": "poster.",
+"start": 13.82,
+"end": 14.06
+},
+{
+"word": "It's",
+"start": 14.06,
+"end": 14.32
+},
+{
+"word": "still",
+"start": 14.32,
+"end": 14.48
+},
+{
+"word": "following",
+"start": 14.48,
+"end": 14.76
+},
+{
+"word": "him",
+"start": 14.76,
+"end": 14.94
+},
+{
+"word": "around,",
+"start": 14.94,
+"end": 15.22
+},
+{
+"word": "but",
+"start": 15.22,
+"end": 15.44
+},
+{
+"word": "me?",
+"start": 15.44,
+"end": 15.74
+},
+{
+"word": "I",
+"start": 15.74,
+"end": 15.92
+},
+{
+"word": "loved",
+"start": 15.92,
+"end": 16.1
+},
+{
+"word": "drawing.",
+"start": 16.1,
+"end": 16.42
+},
+{
+"word": "When",
+"start": 16.42,
+"end": 16.6
+},
+{
+"word": "I",
+"start": 16.6,
+"end": 16.72
+},
+{
+"word": "was",
+"start": 16.72,
+"end": 16.82
+},
+{
+"word": "little,",
+"start": 16.82,
+"end": 17.12
+},
+{
+"word": "I",
+"start": 17.12,
+"end": 17.26
+},
+{
+"word": "drew",
+"start": 17.26,
+"end": 17.36
+},
+{
+"word": "a",
+"start": 17.36,
+"end": 17.5
+},
+{
+"word": "dog.",
+"start": 17.5,
+"end": 17.84
+},
+{
+"word": "Poof!",
+"start": 17.97,
+"end": 18.26
+},
+{
+"word": "That's",
+"start": 18.26,
+"end": 18.47
+},
+{
+"word": "Scribbles.",
+"start": 18.48,
+"end": 18.89
+},
+{
+"word": "He",
+"start": 19.08,
+"end": 19.14
+},
+{
+"word": "has",
+"start": 19.14,
+"end": 19.3
+},
+{
+"word": "five",
+"start": 19.3,
+"end": 19.5
+},
+{
+"word": "legs",
+"start": 19.5,
+"end": 19.78
+},
+{
+"word": "because",
+"start": 19.78,
+"end": 20.0
+},
+{
+"word": "I",
+"start": 20.0,
+"end": 20.15
+},
+{
+"word": "couldn't",
+"start": 20.18,
+"end": 20.34
+},
+{
+"word": "count",
+"start": 20.34,
+"end": 20.52
+},
+{
+"word": "yet.",
+"start": 20.52,
+"end": 20.85
+},
+{
+"word": "Then,",
+"start": 21.06,
+"end": 21.3
+},
+{
+"word": "on",
+"start": 21.3,
+"end": 21.44
+},
+{
+"word": "my",
+"start": 21.44,
+"end": 21.59
+},
+{
+"word": "tenth",
+"start": 21.6,
+"end": 21.84
+},
+{
+"word": "birthday,",
+"start": 21.84,
+"end": 22.2
+},
+{
+"word": "my",
+"start": 22.2,
+"end": 22.34
+},
+{
+"word": "little",
+"start": 22.34,
+"end": 22.5
+},
+{
+"word": "sister",
+"start": 22.5,
+"end": 22.76
+},
+{
+"word": "Mia",
+"start": 22.76,
+"end": 22.98
+},
+{
+"word": "found",
+"start": 22.98,
+"end": 23.24
+},
+{
+"word": "my",
+"start": 23.24,
+"end": 23.44
+},
+{
+"word": "crayons.",
+"start": 23.44,
+"end": 23.98
+},
+{
+"word": "First,",
+"start": 23.98,
+"end": 24.32
+},
+{
+"word": "she",
+"start": 24.33,
+"end": 24.58
+},
+{
+"word": "drew",
+"start": 24.58,
+"end": 24.74
+},
+{
+"word": "a",
+"start": 24.74,
+"end": 24.86
+},
+{
+"word": "cloud.",
+"start": 24.86,
+"end": 25.27
+},
+{
+"word": "Poof!",
+"start": 25.5,
+"end": 25.79
+},
+{
+"word": "A",
+"start": 26.01,
+"end": 26.1
+},
+{
+"word": "purple",
+"start": 26.12,
+"end": 26.34
+},
+{
+"word": "cloud",
+"start": 26.34,
+"end": 26.72
+},
+{
+"word": "raining",
+"start": 26.72,
+"end": 27.0
+},
+{
+"word": "grape",
+"start": 27.0,
+"end": 27.28
+},
+{
+"word": "juice",
+"start": 27.28,
+"end": 27.54
+},
+{
+"word": "all",
+"start": 27.54,
+"end": 27.74
+},
+{
+"word": "over",
+"start": 27.74,
+"end": 27.86
+},
+{
+"word": "the",
+"start": 27.86,
+"end": 27.97
+},
+{
+"word": "kitchen.",
+"start": 27.98,
+"end": 28.29
+},
+{
+"word": "Then",
+"start": 28.51,
+"end": 28.7
+},
+{
+"word": "she",
+"start": 28.7,
+"end": 28.84
+},
+{
+"word": "drew",
+"start": 28.84,
+"end": 29.0
+},
+{
+"word": "a",
+"start": 29.0,
+"end": 29.12
+},
+{
+"word": "cat.",
+"start": 29.12,
+"end": 29.3
+},
+{
+"word": "Poof!",
+"start": 29.3,
+"end": 29.94
+},
+{
+"word": "It",
+"start": 30.12,
+"end": 30.2
+},
+{
+"word": "had",
+"start": 30.2,
+"end": 30.32
+},
+{
+"word": "twelve",
+"start": 30.32,
+"end": 30.54
+},
+{
+"word": "teeth,",
+"start": 30.54,
+"end": 30.88
+},
+{
+"word": "and",
+"start": 30.88,
+"end": 31.08
+},
+{
+"word": "it",
+"start": 31.08,
+"end": 31.18
+},
+{
+"word": "ate",
+"start": 31.18,
+"end": 31.3
+},
+{
+"word": "our",
+"start": 31.3,
+"end": 31.45
+},
+{
+"word": "toaster.",
+"start": 31.46,
+"end": 31.76
+},
+{
+"word": "Then",
+"start": 31.76,
+"end": 31.96
+},
+{
+"word": "she",
+"start": 31.96,
+"end": 32.08
+},
+{
+"word": "drew",
+"start": 32.08,
+"end": 32.22
+},
+{
+"word": "the",
+"start": 32.22,
+"end": 32.36
+},
+{
+"word": "biggest",
+"start": 32.36,
+"end": 32.54
+},
+{
+"word": "thing",
+"start": 32.54,
+"end": 32.74
+},
+{
+"word": "she",
+"start": 32.74,
+"end": 32.88
+},
+{
+"word": "knew,",
+"start": 32.88,
+"end": 33.06
+},
+{
+"word": "a",
+"start": 33.06,
+"end": 33.3
+},
+{
+"word": "dragon.",
+"start": 33.3,
+"end": 33.74
+},
+{
+"word": "Poof!",
+"start": 33.74,
+"end": 34.19
+},
+{
+"word": "It",
+"start": 34.29,
+"end": 34.36
+},
+{
+"word": "was",
+"start": 34.36,
+"end": 34.46
+},
+{
+"word": "as",
+"start": 34.46,
+"end": 34.59
+},
+{
+"word": "tall",
+"start": 34.62,
+"end": 34.82
+},
+{
+"word": "as",
+"start": 34.82,
+"end": 34.96
+},
+{
+"word": "our",
+"start": 34.96,
+"end": 35.1
+},
+{
+"word": "house.",
+"start": 35.1,
+"end": 35.46
+},
+{
+"word": "Orange,",
+"start": 35.63,
+"end": 36.04
+},
+{
+"word": "wobbly,",
+"start": 36.2,
+"end": 36.66
+},
+{
+"word": "and",
+"start": 36.66,
+"end": 36.78
+},
+{
+"word": "very,",
+"start": 36.78,
+"end": 37.06
+},
+{
+"word": "very",
+"start": 37.06,
+"end": 37.28
+},
+{
+"word": "hungry.",
+"start": 37.28,
+"end": 37.58
+},
+{
+"word": "It",
+"start": 37.58,
+"end": 37.77
+},
+{
+"word": "ate",
+"start": 37.78,
+"end": 37.95
+},
+{
+"word": "the",
+"start": 37.96,
+"end": 38.08
+},
+{
+"word": "mailbox.",
+"start": 38.08,
+"end": 38.73
+},
+{
+"word": "Crunch!",
+"start": 38.76,
+"end": 39.14
+},
+{
+"word": "It",
+"start": 39.29,
+"end": 39.4
+},
+{
+"word": "ate",
+"start": 39.4,
+"end": 39.58
+},
+{
+"word": "the",
+"start": 39.58,
+"end": 39.73
+},
+{
+"word": "fence.",
+"start": 39.74,
+"end": 40.07
+},
+{
+"word": "Crunch,",
+"start": 40.26,
+"end": 40.61
+},
+{
+"word": "crunch!",
+"start": 40.77,
+"end": 41.1
+},
+{
+"word": "Then",
+"start": 41.1,
+"end": 41.3
+},
+{
+"word": "it",
+"start": 41.3,
+"end": 41.4
+},
+{
+"word": "looked",
+"start": 41.4,
+"end": 41.53
+},
+{
+"word": "down",
+"start": 41.54,
+"end": 41.86
+},
+{
+"word": "at",
+"start": 41.86,
+"end": 42.34
+},
+{
+"word": "Mia.",
+"start": 42.34,
+"end": 42.66
+},
+{
+"word": "I",
+"start": 42.66,
+"end": 42.88
+},
+{
+"word": "grabbed",
+"start": 42.88,
+"end": 43.08
+},
+{
+"word": "the",
+"start": 43.08,
+"end": 43.28
+},
+{
+"word": "crayon",
+"start": 43.28,
+"end": 43.56
+},
+{
+"word": "box.",
+"start": 43.56,
+"end": 43.94
+},
+{
+"word": "Red,",
+"start": 44.15,
+"end": 44.5
+},
+{
+"word": "broken.",
+"start": 44.61,
+"end": 45.05
+},
+{
+"word": "Blue,",
+"start": 45.21,
+"end": 45.61
+},
+{
+"word": "broken.",
+"start": 45.75,
+"end": 46.18
+},
+{
+"word": "Green,",
+"start": 46.2,
+"end": 46.6
+},
+{
+"word": "broken.",
+"start": 46.6,
+"end": 46.98
+},
+{
+"word": "Only",
+"start": 46.98,
+"end": 47.24
+},
+{
+"word": "one",
+"start": 47.24,
+"end": 47.48
+},
+{
+"word": "crayon",
+"start": 47.48,
+"end": 47.84
+},
+{
+"word": "left.",
+"start": 47.84,
+"end": 48.23
+},
+{
+"word": "White.",
+"start": 48.25,
+"end": 48.57
+},
+{
+"word": "White",
+"start": 48.64,
+"end": 48.8
+},
+{
+"word": "doesn't",
+"start": 48.8,
+"end": 49.04
+},
+{
+"word": "even",
+"start": 49.04,
+"end": 49.2
+},
+{
+"word": "show",
+"start": 49.2,
+"end": 49.38
+},
+{
+"word": "up",
+"start": 49.38,
+"end": 49.49
+},
+{
+"word": "on",
+"start": 49.5,
+"end": 49.66
+},
+{
+"word": "paper.",
+"start": 49.66,
+"end": 50.0
+},
+{
+"word": "I",
+"start": 50.0,
+"end": 50.22
+},
+{
+"word": "drew",
+"start": 50.22,
+"end": 50.38
+},
+{
+"word": "a",
+"start": 50.38,
+"end": 50.54
+},
+{
+"word": "sword.",
+"start": 50.54,
+"end": 50.9
+},
+{
+"word": "Nothing.",
+"start": 50.97,
+"end": 51.29
+},
+{
+"word": "I",
+"start": 51.52,
+"end": 51.62
+},
+{
+"word": "drew",
+"start": 51.62,
+"end": 51.76
+},
+{
+"word": "a",
+"start": 51.76,
+"end": 51.88
+},
+{
+"word": "shield.",
+"start": 51.88,
+"end": 52.19
+},
+{
+"word": "Nothing.",
+"start": 52.39,
+"end": 52.7
+},
+{
+"word": "The",
+"start": 52.7,
+"end": 52.86
+},
+{
+"word": "dragon",
+"start": 52.86,
+"end": 53.12
+},
+{
+"word": "opened",
+"start": 53.12,
+"end": 53.44
+},
+{
+"word": "its",
+"start": 53.44,
+"end": 53.6
+},
+{
+"word": "mouth.",
+"start": 53.6,
+"end": 53.85
+},
+{
+"word": "Mia",
+"start": 53.91,
+"end": 54.06
+},
+{
+"word": "was",
+"start": 54.06,
+"end": 54.24
+},
+{
+"word": "right",
+"start": 54.24,
+"end": 54.42
+},
+{
+"word": "under",
+"start": 54.42,
+"end": 54.62
+},
+{
+"word": "it.",
+"start": 54.62,
+"end": 54.82
+},
+{
+"word": "Five,",
+"start": 54.82,
+"end": 55.1
+},
+{
+"word": "four,",
+"start": 55.1,
+"end": 55.38
+},
+{
+"word": "three,",
+"start": 55.38,
+"end": 55.8
+},
+{
+"word": "wait.",
+"start": 55.98,
+"end": 56.36
+},
+{
+"word": "Drawings",
+"start": 56.36,
+"end": 56.66
+},
+{
+"word": "never",
+"start": 56.66,
+"end": 56.84
+},
+{
+"word": "go",
+"start": 56.84,
+"end": 57.02
+},
+{
+"word": "away,",
+"start": 57.02,
+"end": 57.32
+},
+{
+"word": "unless",
+"start": 57.32,
+"end": 57.58
+},
+{
+"word": "something",
+"start": 57.58,
+"end": 57.84
+},
+{
+"word": "rubs",
+"start": 57.84,
+"end": 58.12
+},
+{
+"word": "them",
+"start": 58.12,
+"end": 58.24
+},
+{
+"word": "out.",
+"start": 58.24,
+"end": 58.44
+},
+{
+"word": "And",
+"start": 58.44,
+"end": 58.64
+},
+{
+"word": "you",
+"start": 58.64,
+"end": 58.72
+},
+{
+"word": "know",
+"start": 58.72,
+"end": 58.82
+},
+{
+"word": "what",
+"start": 58.82,
+"end": 58.92
+},
+{
+"word": "color",
+"start": 58.94,
+"end": 59.1
+},
+{
+"word": "an",
+"start": 59.1,
+"end": 59.26
+},
+{
+"word": "eraser",
+"start": 59.26,
+"end": 59.46
+},
+{
+"word": "is?",
+"start": 59.46,
+"end": 59.82
+},
+{
+"word": "White.",
+"start": 59.88,
+"end": 60.26
+},
+{
+"word": "So",
+"start": 60.42,
+"end": 60.52
+},
+{
+"word": "I",
+"start": 60.52,
+"end": 60.62
+},
+{
+"word": "drew",
+"start": 60.62,
+"end": 60.72
+},
+{
+"word": "the",
+"start": 60.72,
+"end": 60.84
+},
+{
+"word": "biggest",
+"start": 60.84,
+"end": 61.02
+},
+{
+"word": "eraser",
+"start": 61.02,
+"end": 61.34
+},
+{
+"word": "in",
+"start": 61.34,
+"end": 61.46
+},
+{
+"word": "the",
+"start": 61.46,
+"end": 61.54
+},
+{
+"word": "world.",
+"start": 61.54,
+"end": 61.8
+},
+{
+"word": "Poof!",
+"start": 61.99,
+"end": 62.26
+},
+{
+"word": "It",
+"start": 62.48,
+"end": 62.6
+},
+{
+"word": "hopped",
+"start": 62.6,
+"end": 62.75
+},
+{
+"word": "off",
+"start": 62.76,
+"end": 62.92
+},
+{
+"word": "the",
+"start": 62.92,
+"end": 63.02
+},
+{
+"word": "paper.",
+"start": 63.02,
+"end": 63.3
+},
+{
+"word": "Squeak,",
+"start": 63.54,
+"end": 63.81
+},
+{
+"word": "squeak,",
+"start": 64.05,
+"end": 64.33
+},
+{
+"word": "squeak.",
+"start": 64.45,
+"end": 64.7
+},
+{
+"word": "The",
+"start": 64.91,
+"end": 64.98
+},
+{
+"word": "dragon's",
+"start": 64.98,
+"end": 65.32
+},
+{
+"word": "tail?",
+"start": 65.32,
+"end": 65.56
+},
+{
+"word": "Gone.",
+"start": 65.68,
+"end": 66.1
+},
+{
+"word": "Its",
+"start": 66.32,
+"end": 66.42
+},
+{
+"word": "wings?",
+"start": 66.42,
+"end": 66.84
+},
+{
+"word": "Gone.",
+"start": 67.09,
+"end": 67.42
+},
+{
+"word": "Its",
+"start": 67.42,
+"end": 67.62
+},
+{
+"word": "big,",
+"start": 67.62,
+"end": 67.84
+},
+{
+"word": "hungry",
+"start": 67.84,
+"end": 68.06
+},
+{
+"word": "mouth?",
+"start": 68.06,
+"end": 68.4
+},
+{
+"word": "Gone.",
+"start": 68.4,
+"end": 68.9
+},
+{
+"word": "Then",
+"start": 69.36,
+"end": 69.48
+},
+{
+"word": "it",
+"start": 69.48,
+"end": 69.58
+},
+{
+"word": "rubbed",
+"start": 69.58,
+"end": 69.74
+},
+{
+"word": "out",
+"start": 69.74,
+"end": 69.92
+},
+{
+"word": "the",
+"start": 69.92,
+"end": 70.02
+},
+{
+"word": "grape",
+"start": 70.02,
+"end": 70.2
+},
+{
+"word": "cloud,",
+"start": 70.2,
+"end": 70.54
+},
+{
+"word": "and",
+"start": 70.54,
+"end": 70.74
+},
+{
+"word": "the",
+"start": 70.74,
+"end": 70.81
+},
+{
+"word": "cat,",
+"start": 70.84,
+"end": 71.08
+},
+{
+"word": "and",
+"start": 71.08,
+"end": 71.2
+},
+{
+"word": "we",
+"start": 71.2,
+"end": 71.3
+},
+{
+"word": "got",
+"start": 71.3,
+"end": 71.4
+},
+{
+"word": "our",
+"start": 71.4,
+"end": 71.52
+},
+{
+"word": "toaster",
+"start": 71.52,
+"end": 71.78
+},
+{
+"word": "back.",
+"start": 71.78,
+"end": 72.1
+},
+{
+"word": "Mia",
+"start": 72.5,
+"end": 72.62
+},
+{
+"word": "hugged",
+"start": 72.62,
+"end": 72.86
+},
+{
+"word": "me",
+"start": 72.86,
+"end": 73.0
+},
+{
+"word": "so",
+"start": 73.0,
+"end": 73.16
+},
+{
+"word": "hard,",
+"start": 73.16,
+"end": 73.48
+},
+{
+"word": "my",
+"start": 73.48,
+"end": 73.55
+},
+{
+"word": "crayon",
+"start": 73.56,
+"end": 73.86
+},
+{
+"word": "snapped",
+"start": 73.86,
+"end": 74.18
+},
+{
+"word": "in",
+"start": 74.18,
+"end": 74.36
+},
+{
+"word": "half.",
+"start": 74.36,
+"end": 74.65
+},
+{
+"word": "Now",
+"start": 74.91,
+"end": 75.04
+},
+{
+"word": "every",
+"start": 75.04,
+"end": 75.22
+},
+{
+"word": "kid",
+"start": 75.22,
+"end": 75.36
+},
+{
+"word": "in",
+"start": 75.36,
+"end": 75.48
+},
+{
+"word": "town",
+"start": 75.48,
+"end": 75.68
+},
+{
+"word": "keeps",
+"start": 75.68,
+"end": 75.9
+},
+{
+"word": "a",
+"start": 75.9,
+"end": 76.02
+},
+{
+"word": "white",
+"start": 76.02,
+"end": 76.18
+},
+{
+"word": "crayon",
+"start": 76.18,
+"end": 76.52
+},
+{
+"word": "in",
+"start": 76.52,
+"end": 76.62
+},
+{
+"word": "their",
+"start": 76.62,
+"end": 76.76
+},
+{
+"word": "pocket,",
+"start": 76.76,
+"end": 77.09
+},
+{
+"word": "just",
+"start": 77.24,
+"end": 77.34
+},
+{
+"word": "in",
+"start": 77.34,
+"end": 77.48
+},
+{
+"word": "case.",
+"start": 77.48,
+"end": 77.8
+},
+{
+"word": "And",
+"start": 78.11,
+"end": 78.22
+},
+{
+"word": "Mia?",
+"start": 78.22,
+"end": 78.52
+},
+{
+"word": "She",
+"start": 78.8,
+"end": 78.92
+},
+{
+"word": "only",
+"start": 78.92,
+"end": 79.06
+},
+{
+"word": "draws",
+"start": 79.06,
+"end": 79.36
+},
+{
+"word": "erasers",
+"start": 79.36,
+"end": 79.66
+},
+{
+"word": "now,",
+"start": 79.66,
+"end": 80.02
+},
+{
+"word": "and",
+"start": 80.02,
+"end": 80.22
+},
+{
+"word": "every",
+"start": 80.22,
+"end": 80.38
+},
+{
+"word": "time",
+"start": 80.38,
+"end": 80.52
+},
+{
+"word": "she",
+"start": 80.52,
+"end": 80.66
+},
+{
+"word": "picks",
+"start": 80.66,
+"end": 80.8
+},
+{
+"word": "up",
+"start": 80.8,
+"end": 80.92
+},
+{
+"word": "a",
+"start": 80.92,
+"end": 81.02
+},
+{
+"word": "crayon,",
+"start": 81.02,
+"end": 81.42
+},
+{
+"word": "Scribbles",
+"start": 81.61,
+"end": 81.94
+},
+{
+"word": "hides",
+"start": 81.94,
+"end": 82.16
+},
+{
+"word": "under",
+"start": 82.16,
+"end": 82.38
+},
+{
+"word": "the",
+"start": 82.38,
+"end": 82.5
+},
+{
+"word": "bed.",
+"start": 82.5,
+"end": 82.79
+}
+]
