@@ -215,6 +215,16 @@ for kk, (t0, d) in enumerate(getattr(C, "FREEZE", [])):
 for kk, (t0, d) in enumerate(getattr(C, "THAW", [])):
     ev("time start", t0 - 0.3, time_stop(1050 + kk, True), d)
 
+# optional single hand claps (clap-grows): CLAP [(t, rel_db)] - three fast skin slaps and a short cupped-hand body
+def hand_clap(seed):
+    r = rng(seed); n = ns(0.22); tt = np.arange(n) / SR; x = np.zeros(n); fc = r.uniform(1000, 1400)
+    for d0, g0 in ((0.0, 0.5), (0.009, 0.7), (0.019, 1.0)):
+        i0 = ns(d0); u = tt[: n - i0]; x[i0:] += g0 * r.standard_normal(n - i0) * np.exp(-u / (0.05 if d0 > 0.015 else 0.005))
+    y = hp(lp(x, fc * 2.2, 2), fc * 0.55, 2); y = y / (np.max(np.abs(y)) + 1e-9) + 0.25 * hp(x, 3000, 2) / (np.max(np.abs(x)) + 1e-9) * np.exp(-tt / 0.012)
+    return np.stack([y, np.roll(y, 25)])
+for kk, (t0, d) in enumerate(getattr(C, "CLAP", [])):
+    ev("hand clap", t0 - 0.015, hand_clap(1100 + kk), d)
+
 # ---------------- mix ----------------
 def env_db(spans, depth, pre=0.06, post=0.1):
     tt = np.arange(0, DUR, 0.01); g = np.zeros_like(tt)
